@@ -1,0 +1,92 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "entry",
+  "layer": "component",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-entry",
+  "summary": "Entrada de blog, noticias, directorio o resultados de búsqueda. El título es el enlace principal y las acciones se mantienen independientes.",
+  "element": [
+    "article"
+  ],
+  "composes": [
+    "byline",
+    "badge",
+    "button"
+  ],
+  "anatomy": {
+    "root": ".mui-entry distribuye los slots presentes y recupera el espacio de los ausentes.",
+    "media": ".mui-entry__media admite figura, icono, avatar o fecha.",
+    "body": ".mui-entry__body contiene la información principal.",
+    "kicker": ".mui-entry__kicker identifica el tema.",
+    "title": ".mui-entry__title con enlace al detalle.",
+    "excerpt": ".mui-entry__excerpt resume el contenido.",
+    "meta": ".mui-entry__meta agrupa autoría, fecha y conteos.",
+    "status": ".mui-entry__status contiene estado en texto.",
+    "actions": ".mui-entry__actions contiene acciones secundarias.",
+    "related": ".mui-entry__related lista enlaces relacionados."
+  },
+  "variants": {
+    "layout": {
+      "row": "Fila flexible por defecto.",
+      "stacked": ".mui-entry--stacked coloca el medio arriba.",
+      "featured": ".mui-entry--featured destaca título y medio.",
+      "compact": ".mui-entry--compact reduce la miniatura y el espacio."
+    }
+  },
+  "states": {
+    "hidden": "Usar [hidden] en la entrada o su li contenedor al filtrar."
+  },
+  "tokens": [
+    "--space-4",
+    "--text",
+    "--text-sm",
+    "--leading-normal",
+    "--font-body",
+    "--radius-md",
+    "--space-1",
+    "--accent-text",
+    "--text-xs",
+    "--font-mono",
+    "--weight-medium",
+    "--text-lg",
+    "--leading-snug",
+    "--font-heading",
+    "--space-2",
+    "--text-secondary",
+    "--text-muted",
+    "--space-3",
+    "--focus-width",
+    "--focus",
+    "--focus-offset",
+    "--text-2xl",
+    "--tracking-tight",
+    "--text-base",
+    "--space-10",
+    "--dur-fast",
+    "--ease-standard"
+  ],
+  "a11y": {
+    "element": "article",
+    "keyboard": [
+      "Tab avanza por título, autoría y acciones en orden de lectura. El título y los botones tienen objetivos independientes."
+    ],
+    "aria": [
+      "Identificar el artículo mediante su título. Incluir alt o pie en las imágenes informativas. Mantener fuera del enlace los botones y otros enlaces."
+    ]
+  },
+  "motion": {
+    "transitions": "El título cambia de color en --dur-fast. data-motion=\"stagger\" escalona los hijos con data-milpa-key. animateMorph puede desplazar los nodos conservados al reordenar.",
+    "reducedMotion": "Se conserva el estado final sin desplazamiento ni espera.",
+    "patterns": [
+      "feedback",
+      "enter"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Portada editorial",
+      "html": "<article class=\"mui-entry mui-entry--featured\" aria-labelledby=\"n42\"><div class=\"mui-entry__body\"><p class=\"mui-entry__kicker\">Academia</p><h3 class=\"mui-entry__title\" id=\"n42\"><a href=\"/notas/42\">Una pista para el barrio</a></h3><p class=\"mui-entry__excerpt\">El club abre inscripciones.</p><div class=\"mui-entry__meta\"><time datetime=\"2026-12-16\">16 dic</time> · Ana Ruiz</div></div><div class=\"mui-entry__actions\"><button type=\"button\" class=\"mui-btn\" aria-pressed=\"false\">Guardar</button></div></article>"
+    }
+  ]
+}

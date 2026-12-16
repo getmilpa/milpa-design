@@ -21,7 +21,7 @@
 .ml .grano{animation-name:assemble;animation-duration:3.4s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(0.16,1,0.3,1);transform-box:fill-box}
 @keyframes assemble{0%{opacity:0;transform:translateY(14px)}15%{opacity:1;transform:translateY(0)}75%{opacity:1;transform:translateY(0)}88%{opacity:0;transform:translateY(-7px)}100%{opacity:0;transform:translateY(14px)}}
 @media(max-width:640px){.ml .two{grid-template-columns:1fr}.ml .ename{width:120px}}
-@media (prefers-reduced-motion: reduce){.ml .edot,.ml .chip,.ml .grano{animation-duration:1ms!important;animation-iteration-count:infinite!important}}
+@media (prefers-reduced-motion: reduce){.ml .edot,.ml .chip,.ml .grano{animation:none;opacity:1;transform:none}.ml .edot{left:calc(100% - 14px)}}
 </style>
 <h2 class="sr-only">Laboratorio de motion de Milpa en vivo: comparación de curvas de easing, la primitiva germinate, y el logo ensamblándose grano por grano.</h2>
 <div class="ml">

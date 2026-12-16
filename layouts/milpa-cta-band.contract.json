@@ -9,7 +9,8 @@
   "element": [
     "section (.mui-cta-band — con aria-labelledby a su __title; hermana de las .mui-section, nunca hija de un .mui-container)"
   ],
-  "composes": [
+  "composes": ["button", "input"],
+  "compositionNotes": [
     "button (__actions: .mui-btn / .mui-btn--primary / --lg — un solo primario por vista)",
     "page (el .mui-container va ADENTRO de la banda; combina con .mui-section--flush si vive dentro del flujo con respiro propio)",
     "input-group (opcional en __actions: captura de correo con su <label> — nunca placeholder-como-label)"
@@ -37,7 +38,10 @@
     "--space-3",
     "--space-8",
     "--space-12",
-    "--space-20"
+    "--space-20",
+    "--font-heading",
+    "--border-width",
+    "--border-style"
   ],
   "a11y": {
     "element": "<section aria-labelledby> al id del __title; el título suele ser <h2> (elegir nivel por documento)",
@@ -52,7 +56,8 @@
   },
   "motion": {
     "transitions": "ninguna propia — pieza estática; los botones compuestos traen la suya",
-    "reducedMotion": "n/a (el contrato global de milpa-motion.css rige igual)"
+    "reducedMotion": "La franja permanece estable. Sus acciones muestran el estado final al instante.",
+    "patterns": []
   },
   "examples": [
     {

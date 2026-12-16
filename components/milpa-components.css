@@ -10,6 +10,7 @@
 @layer milpa.tokens, milpa.motion, milpa.primitives, milpa.components, milpa.artifacts, milpa.layouts;
 
 @layer milpa.components {
+@layer base {
 
 
 /* ════════════════════════════════════════════════════════════════════
@@ -89,7 +90,6 @@
   transform-origin: top;
   animation: milpa-scale-in var(--dur-fast) var(--ease-grano) both;
 }
-.mui-menu[hidden] { display: none; }         /* al quitar [hidden] la entrada se re-ejecuta */
 
 /* item — <button> o <a>; el estado activo es ARIA, nunca una clase */
 .mui-menu__item {
@@ -221,7 +221,7 @@
 }
 /* si el media NO es el primer hijo (card con header arriba), no redondear */
 .mui-card__header + .mui-card__media,
-.mui-card__body + .mui-card__media { border-start-start-radius: 0; border-start-end-radius: 0; }
+.mui-card__body + .mui-card__media { border-start-start-radius: var(--radius-none); border-start-end-radius: var(--radius-none); }
 
 /* compact — densidad para dashboards */
 .mui-card--compact { --_pad: var(--space-4); }
@@ -249,7 +249,7 @@
 .mui-card--interactive:hover {
   border-color: var(--border);
   box-shadow: var(--shadow-base);
-  transform: translateY(-1px);
+  transform: translateY(var(--_hover-lift, -1px));
 }
 .mui-card--interactive:active { transform: translateY(0); }
 .mui-card--interactive:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
@@ -337,7 +337,7 @@
   height: 1rem;                     /* default; el consumidor dimensiona */
   background: var(--surface-raised);
   border-radius: var(--radius-base);
-  animation: mui-skeleton-pulse var(--dur-deliberate) var(--ease-standard) infinite alternate;
+  animation: var(--_milpa-loop, mui-skeleton-pulse) var(--dur-deliberate) var(--ease-standard) infinite alternate;
 }
 /* regla 2: en light surface-raised == surface (crema, 1.0:1 = invisible)
    → tinte semántico de borde; paridad medida con dark (~1.5:1) */
@@ -405,7 +405,7 @@
 /* ordenable — el estado vive en th[aria-sort]; el botón hereda la voz del th */
 .mui-table__sort {
   display: inline-flex; align-items: center; gap: var(--space-1_5);
-  padding: 0; background: transparent; border: 0;
+  min-height: var(--control-min, 2.5rem); padding: 0; background: transparent; border: 0;
   font: inherit; letter-spacing: inherit; text-transform: inherit;
   color: inherit; cursor: pointer;
   transition: color var(--dur-fast) var(--ease-standard);
@@ -431,7 +431,7 @@
 
 /* cuerpo */
 .mui-table td {
-  padding: var(--space-3) var(--space-4);
+  height: var(--control-min, 2.5rem); padding: var(--space-3) var(--space-4);
   color: var(--text-secondary);
   border-bottom: var(--border-width) var(--border-style) var(--border-subtle);
   transition: background-color var(--dur-fast) var(--ease-standard);
@@ -530,22 +530,22 @@
    Tablist definido por una línea base (border-subtle, regla 1: la
    definición la dan los bordes). La pestaña activa se marca con el
    subrayado oro vía [aria-selected="true"] — nunca una clase de estado.
-   margin-bottom -1px: el indicador de 2px pisa la línea del tablist. */
+   El indicador pisa la línea del tablist en cualquier grosor de borde. */
 .mui-tabs {
+  min-width: 0; overflow-x: auto;
   display: flex; gap: var(--space-1);
-  border-bottom: var(--border-width) var(--border-style) var(--border-subtle);
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--border-subtle);
 }
 .mui-tabs__tab {
-  --_h: 2.5rem;
-  display: inline-flex; align-items: center; gap: var(--space-2);
-  height: var(--_h); padding: 0 var(--space-3);
+  display: inline-flex; flex: none; align-items: center; gap: var(--space-2);
+  min-height: var(--control-min, 2.5rem); padding: var(--space-1) var(--space-3);
   font-family: var(--font-body); font-size: var(--text-sm);
   font-weight: var(--weight-medium); line-height: 1;
   letter-spacing: var(--tracking-normal); white-space: nowrap;
   user-select: none; cursor: pointer;
   background: transparent; color: var(--text-secondary);
-  border: 0; border-bottom: 2px solid transparent;
-  margin-bottom: -1px; /* el indicador se asienta sobre la línea base */
+  border: 0; border-bottom: var(--focus-width) solid transparent;
+  margin: 0;
   -webkit-tap-highlight-color: transparent;
   transition:
     color        var(--dur-fast) var(--ease-standard),
@@ -565,14 +565,13 @@
 /* slot de conteo: compone .mui-badge dentro del tab — el gap lo separa */
 
 .mui-tabs__panel { padding-top: var(--space-5); }
-.mui-tabs__panel[hidden] { display: none; }
 /* panel enfocable (tabindex=0 cuando no tiene contenido focusable) */
 .mui-tabs__panel:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 
 /* variante pill — sin línea base; el fill de la seleccionada ES el indicador (no el
    subrayado). Sirve para tabs de contenido o para filtros (patrón de panel único: ver
    a11y.behavior del contrato). */
-.mui-tabs--pill { border-bottom: 0; }
+.mui-tabs--pill { box-shadow: none; }
 .mui-tabs--pill .mui-tabs__tab {
   border-bottom: 0; margin-bottom: 0;
   border-radius: var(--radius-full);
@@ -581,8 +580,35 @@
 .mui-tabs--pill .mui-tabs__tab:hover { background: var(--surface); color: var(--text); }
 .mui-tabs--pill .mui-tabs__tab[aria-selected="true"] {
   background: var(--accent-subtle); color: var(--accent-text);
+  box-shadow: inset 0 0 0 var(--border-width) var(--accent);
 }
-.mui-tabs--pill .mui-tabs__tab:focus-visible { outline-offset: var(--focus-offset); }
+.mui-tabs--sm .mui-tabs__tab {
+  padding-inline: var(--space-2); gap: var(--space-1); font-size: var(--text-xs);
+}
+.mui-tabs[aria-orientation="vertical"] { flex-direction: column; align-items: stretch; box-shadow: none; }
+.mui-tabs[aria-orientation="vertical"]:not(.mui-tabs--pill) {
+  border-inline-start: var(--border-width) var(--border-style) var(--border-subtle);
+}
+.mui-tabs[aria-orientation="vertical"]:not(.mui-tabs--pill) .mui-tabs__tab {
+  border-block-end: 0; border-inline-start: var(--focus-width) solid transparent;
+}
+.mui-tabs[aria-orientation="vertical"]:not(.mui-tabs--pill) .mui-tabs__tab[aria-selected="true"] {
+  border-inline-start-color: var(--accent);
+}
+.mui-tabs__panel[hidden] { display: none; }
+
+/* Busy no altera el tamaño ni retira el foco. Se admite el atributo
+   en el tablist, el panel o el stack emitido por PrimitivesHtmlRenderer. */
+:is(.mui-card, .mui-table, .mui-table-wrap, .mui-tabs, .mui-tabs__panel)[aria-busy="true"],
+[data-active-tab][aria-busy="true"] > .mui-tabs { position: relative; cursor: progress; }
+:is(.mui-card, .mui-table, .mui-table-wrap, .mui-tabs, .mui-tabs__panel)[aria-busy="true"]::after,
+[data-active-tab][aria-busy="true"] > .mui-tabs::after {
+  content: ""; position: absolute; inset-block-start: 0; inset-inline: var(--space-2);
+  height: var(--focus-width); pointer-events: none; background: var(--accent);
+  border-radius: var(--radius-full); transform-origin: center;
+  z-index: calc(var(--z-base) + 2);
+  animation: var(--_milpa-loop, milpa-busy) var(--dur-deliberate) var(--ease-standard) infinite alternate;
+}
 
 /* ---------- Breadcrumbs · .mui-breadcrumbs ----------
    <nav aria-label="breadcrumb"> + <ol>. El separador "/" es CSS puro
@@ -648,9 +674,6 @@
   color: var(--text); background: var(--surface);
   border: var(--border-width) var(--border-style) var(--border); border-radius: var(--radius-md);
 }
-/* guard: el display:flex de arriba pisaría el [hidden] del UA — el
-   contrato descarta con hidden (o removiendo el nodo) y debe funcionar */
-.mui-alert[hidden] { display: none; }
 .mui-alert__icon {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   inline-size: 1.25em; block-size: 1.25em; line-height: 1;
@@ -716,7 +739,7 @@
   font-family: var(--font-body);
   color: var(--text); background: var(--overlay);
   border: var(--border-width) var(--border-style) var(--border);
-  border-inline-start: 3px solid var(--border); /* la variante la tiñe */
+  border-inline-start: calc(3 * var(--border-width)) solid var(--border); /* la variante la tiñe */
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
   animation: milpa-rise var(--dur-moderate) var(--ease-grano) both;
@@ -757,9 +780,9 @@
 }
 .mui-modal[open] {
   display: flex; flex-direction: column;
-  animation: milpa-scale-in var(--dur-moderate) var(--ease-grano) both;
+  animation: milpa-scale-in var(--dur-moderate) var(--ease-grano) backwards;
 }
-.mui-modal[open]::backdrop { animation: milpa-fade var(--dur-moderate) var(--ease-standard) both; }
+.mui-modal[open]::backdrop { animation: milpa-fade var(--dur-moderate) var(--ease-standard) backwards; }
 .mui-modal:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 .mui-modal__header {
   flex: none; display: flex; align-items: center; justify-content: space-between;
@@ -815,9 +838,9 @@
 }
 .mui-drawer[open] {
   display: flex; flex-direction: column;
-  animation: mui-drawer-in var(--dur-moderate) var(--ease-grano) both;
+  animation: mui-drawer-in var(--dur-moderate) var(--ease-grano) backwards;
 }
-.mui-drawer[open]::backdrop { animation: milpa-fade var(--dur-moderate) var(--ease-standard) both; }
+.mui-drawer[open]::backdrop { animation: milpa-fade var(--dur-moderate) var(--ease-standard) backwards; }
 .mui-drawer:focus-visible {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: calc(-1 * var(--focus-offset)); /* panel al borde del viewport: el anillo va por dentro */
@@ -833,7 +856,8 @@
   margin-inline-start: 0; margin-inline-end: auto;
   border-inline-start: 0; border-inline-end: var(--border-width) var(--border-style) var(--border);
 }
-.mui-drawer--start[open] { animation-name: mui-drawer-in-start; }
+.mui-drawer--start[open], .mui-drawer[open]:dir(rtl) { animation-name: mui-drawer-in-start; }
+.mui-drawer--start[open]:dir(rtl) { animation-name: mui-drawer-in; }
 .mui-drawer__header {
   flex: none; display: flex; align-items: center; justify-content: space-between;
   gap: var(--space-3); padding: var(--space-5);
@@ -904,8 +928,8 @@
 .mui-shell {
   --_sidebar-w: var(--sidebar-w); --_topbar-h: var(--header-h);
   display: grid;
-  grid-template-columns: var(--_sidebar-w) 1fr;
-  grid-template-rows: var(--_topbar-h) 1fr;
+  grid-template-columns: var(--_sidebar-w) minmax(0, 1fr);
+  grid-template-rows: minmax(var(--_topbar-h), auto) 1fr;
   grid-template-areas:
     "sidebar topbar"
     "sidebar main";
@@ -964,6 +988,11 @@
 }
 .mui-sidebar__brand:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 
+/* Mantener el tamaño del vector, incluso cuando el SVG conserva sus dimensiones originales. */
+.mui-sidebar__brand img.mui-sidebar__wordmark {
+  height: var(--space-5); width: auto; max-width: 100%; display: block;
+}
+
 .mui-sidebar__nav {
   flex: 1; min-height: 0; overflow-y: auto;
   padding: var(--space-3);
@@ -982,7 +1011,7 @@
 
 /* item — <a>. El estado actual es aria-current="page", nunca una clase. */
 .mui-sidebar__item {
-  position: relative;
+  position: relative; min-height: var(--control-min, 2.5rem);
   display: flex; align-items: center; gap: var(--space-3);
   padding: var(--space-2) var(--space-3);
   font-family: var(--font-body); font-size: var(--text-sm);
@@ -1017,30 +1046,133 @@
   min-width: 0; overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap;
 }
-/* badge — compone .mui-badge (contrato pendiente, HANDOFF), empujado al final */
+/* El conteo compone .mui-badge. */
 .mui-sidebar__item-badge { margin-inline-start: auto; }
 
-/* footer — slot para user-card mini */
+/* ---------- nest · an item that owns sub-items ----------
+   The gear is positioned INTO the row and the menu stays in flow. The nav scrolls
+   (overflow-y: auto above), so an absolutely positioned menu would be clipped —
+   measured, not assumed. Only the small toggle is positioned; the list never is. */
+.mui-sidebar__nest { position: relative; }
+.mui-sidebar__nest > .mui-sidebar__item { padding-inline-end: calc(var(--control-min, 2.5rem) + var(--space-2)); }
+
+.mui-sidebar__more { display: block; }
+.mui-sidebar__more > summary {
+  position: absolute; inset-inline-end: 0; top: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--control-min, 2.5rem); height: var(--control-min, 2.5rem);
+  border-radius: var(--radius-base);
+  color: var(--text-muted); cursor: pointer;
+  list-style: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color            var(--dur-fast) var(--ease-standard);
+}
+/* the UA's disclosure triangle, in both engines that draw one */
+.mui-sidebar__more > summary::-webkit-details-marker { display: none; }
+.mui-sidebar__more > summary::marker { content: ""; }
+.mui-sidebar__more > summary:hover { color: var(--text); background: var(--bg); }
+.mui-sidebar__more > summary:focus-visible {
+  outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset);
+}
+.mui-sidebar__more[open] > summary { color: var(--accent-text); background: var(--accent-subtle); }
+
+.mui-sidebar__chevron { display: block; transition: rotate var(--dur-fast) var(--ease-settle); }
+.mui-sidebar__more[open] > summary .mui-sidebar__chevron { rotate: 180deg; }
+
+/* the sub-items, indented to the item's icon column (space-3 padding + 1.25rem icon + space-3 gap) */
+.mui-sidebar__nest-menu {
+  display: flex; flex-direction: column;
+  padding-inline-start: calc(var(--space-3) + 1.25rem + var(--space-3));
+}
+.mui-sidebar__subitem {
+  min-height: var(--control-min, 2.5rem);
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-body); font-size: var(--text-xs);
+  color: var(--text-muted); text-decoration: none;
+  border-radius: var(--radius-base);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color            var(--dur-fast) var(--ease-standard);
+}
+.mui-sidebar__subitem:hover { color: var(--text); background: var(--bg); }
+.mui-sidebar__subitem:focus-visible {
+  outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset);
+}
+.mui-sidebar__subitem[aria-current="page"] {
+  color: var(--accent-text); font-weight: var(--weight-medium);
+}
+
+/* footer — slot para user-card mini, o las versiones que corre el panel */
 .mui-sidebar__footer {
   flex: none; padding: var(--space-3);
   border-top: var(--border-width) var(--border-style) var(--border-subtle);
 }
+/* version rows: the name gives, the value takes what it needs — tabular so the numbers line up
+   between rows without a table. Muted: this is provenance, not navigation. */
+.mui-sidebar__version {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-mono); font-size: var(--text-2xs);
+  color: var(--text-muted);
+}
+.mui-sidebar__version-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mui-sidebar__version-value { flex: none; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.mui-sidebar__version-more {
+  display: block; margin: var(--space-1) 0 0;
+  font-family: var(--font-mono); font-size: var(--text-2xs);
+  color: var(--text-muted); text-decoration: none;
+}
+a.mui-sidebar__version-more:hover { color: var(--text); text-decoration: underline; }
+a.mui-sidebar__version-more:focus-visible {
+  outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset);
+}
 
-/* ---------- rail (solo desktop) · .mui-shell--rail ----------
-   La milpa condensada: 4.5rem, íconos centrados. Los labels quedan
-   ocultos accesiblemente (los lectores los siguen anunciando) y el item
-   actual conserva la barra. En ≤960px el rail no aplica: el drawer
-   off-canvas siempre muestra los labels completos. */
+/* El atributo puede ir en html o en el shell. Se conserva --rail de v0.9.
+   En el rail la etiqueta real pasa a ser el tooltip de ratón y teclado. */
 @media (min-width: 961px) {
-  .mui-shell--rail { --_sidebar-w: 4.5rem; }
-  .mui-shell--rail .mui-sidebar__brand { justify-content: center; padding-inline: var(--space-2); }
-  .mui-shell--rail .mui-sidebar__item  { justify-content: center; padding-inline: var(--space-2); }
-  .mui-shell--rail .mui-sidebar__wordmark,
-  .mui-shell--rail .mui-sidebar__section-label,
-  .mui-shell--rail .mui-sidebar__item-label,
-  .mui-shell--rail .mui-sidebar__item-badge {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  .mui-shell[data-nav-style="sidebar"] { --sidebar-w: 16rem; }
+  .mui-shell--rail, [data-nav-style="rail"] { --sidebar-w: 4.5rem; }
+  :is(.mui-shell--rail, [data-nav-style="rail"]) .mui-sidebar {
+    min-width: 0; z-index: var(--z-popover);
+  }
+  :is(.mui-shell--rail, [data-nav-style="rail"]) .mui-sidebar__brand {
+    justify-content: center; padding-inline: 0; gap: 0;
+  }
+  :is(.mui-shell--rail, [data-nav-style="rail"]) .mui-sidebar__nav {
+    --_rail-item: calc(4.5rem - 2 * var(--space-2));
+    padding: var(--space-2); min-width: 0;
+  }
+  :is(.mui-shell--rail, [data-nav-style="rail"]) .mui-sidebar__item {
+    width: var(--_rail-item); justify-content: center; padding-inline: 0; gap: 0;
+  }
+  :is(.mui-shell--rail, [data-nav-style="rail"]) :is(.mui-sidebar__wordmark, .mui-sidebar__section-label,
+    .mui-sidebar__item-label, .mui-sidebar__item-badge, .mui-sidebar__version) {
+    position: absolute; width: var(--space-px); height: var(--space-px); padding: 0; margin: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  /* La ventana de scroll se amplía sólo al leer una etiqueta. El área
+     transparente no intercepta los clics en la aplicación. */
+  :is(.mui-shell--rail, [data-nav-style="rail"]) .mui-sidebar__nav:has(.mui-sidebar__item:is(:hover, :focus-visible)) {
+    width: 18rem; pointer-events: none;
+  }
+  :is(.mui-shell--rail, [data-nav-style="rail"]) .mui-sidebar__nav :is(a, summary) { pointer-events: auto; }
+  :is(.mui-shell--rail, [data-nav-style="rail"]) .mui-sidebar__item:is(:hover, :focus-visible) .mui-sidebar__item-label {
+    inset-inline-start: calc(100% + var(--space-2)); clip-path: none;
+    width: max-content; height: auto; max-width: 12rem;
+    white-space: normal; overflow-wrap: anywhere; padding: var(--space-1) var(--space-2);
+    color: var(--text); background: var(--overlay);
+    border: var(--border-width) var(--border-style) var(--border-strong);
+    border-radius: var(--radius-sm); box-shadow: var(--shadow-md);
+  }
+  :is(.mui-shell--rail, [data-nav-style="rail"]) .mui-sidebar__more > summary {
+    position: static; width: var(--_rail-item);
+  }
+  :is(.mui-shell--rail, [data-nav-style="rail"]) .mui-sidebar__nest-menu { padding-inline-start: 0; }
+  :is(.mui-shell--rail, [data-nav-style="rail"]) .mui-sidebar__subitem {
+    width: var(--_rail-item); justify-content: center; overflow-wrap: anywhere;
+    padding-inline: 0; text-align: center; font-size: var(--text-2xs);
   }
 }
 
@@ -1052,7 +1184,7 @@
   grid-area: topbar;
   position: sticky; top: 0; z-index: var(--z-sticky);
   display: flex; align-items: center; gap: var(--space-4);
-  height: var(--header-h); padding-inline: var(--space-5);
+  min-height: var(--header-h); min-width: 0; padding-inline: var(--space-5);
   background: color-mix(in srgb, var(--bg) 85%, transparent);
   -webkit-backdrop-filter: blur(var(--blur-lg));
   backdrop-filter: blur(var(--blur-lg));
@@ -1060,7 +1192,7 @@
 }
 .mui-topbar__start  { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
 .mui-topbar__search { flex: 1; max-width: 24rem; }
-.mui-topbar__end    { display: flex; align-items: center; gap: var(--space-1); margin-inline-start: auto; }
+.mui-topbar__end    { display: flex; min-width: 0; align-items: center; gap: var(--space-1); margin-inline-start: auto; }
 /* toggle del drawer — compone .mui-btn--ghost --icon; visible solo ≤960px */
 .mui-topbar__nav-toggle { display: none; }
 
@@ -1096,7 +1228,7 @@
 /* ---------- responsive ≤960px ----------
    Una columna; la sidebar se vuelve drawer off-canvas a lo ancho
    completo (16rem, labels visibles — el rail es solo desktop). El
-   toggle es JS del consumidor: alterna .mui-shell--nav-open en el shell
+   toggle es JS del consumidor: alterna data-nav-open en el shell
    y aria-expanded en el botón (ver contratos shell/topbar). */
 @media (max-width: 960px) {
   .mui-shell {
@@ -1111,14 +1243,16 @@
      del consumidor además alterna `inert` (cinturón y tirantes). */
   .mui-shell .mui-sidebar {
     position: fixed; inset-block: 0; inset-inline-start: 0;
-    width: var(--sidebar-w); z-index: var(--z-drawer);
+    width: min(90vw, max(16rem, var(--sidebar-w))); z-index: var(--z-drawer);
     transform: translateX(-100%);
     visibility: hidden;
     transition:
       transform  var(--dur-moderate) var(--ease-grano),
       visibility var(--dur-instant) var(--ease-linear) var(--dur-moderate);
-    /* reduce → transform a 1ms (contrato global): 1 frame estático */
+    /* El modo reducido muestra el estado final de inmediato. */
   }
+  .mui-shell .mui-sidebar:where(:dir(rtl)) { transform: translateX(100%); }
+  .mui-shell[data-nav-open="true"] .mui-sidebar,
   .mui-shell--nav-open .mui-sidebar {
     transform: none; visibility: visible; box-shadow: var(--shadow-md);
     transition:
@@ -1126,6 +1260,53 @@
       visibility var(--dur-instant);
   }
   .mui-topbar__nav-toggle { display: inline-flex; }
+}
+
+/* La misma navegación ocupa la fila de cabecera. En pantallas angostas
+   queda en una segunda línea horizontal, accesible sin abrir un drawer. */
+:is(.mui-shell[data-nav-style="topbar"], [data-nav-style="topbar"] .mui-shell) {
+  --sidebar-w: 0rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "sidebar topbar" "main main";
+}
+[data-nav-style="topbar"] .mui-shell .mui-sidebar,
+.mui-shell[data-nav-style="topbar"] .mui-sidebar {
+  position: sticky; inset: auto; top: 0; z-index: var(--z-sticky);
+  visibility: visible; transform: none; transition: none;
+  width: auto; min-width: 0; height: auto; min-height: var(--header-h);
+  flex-direction: row; align-items: center;
+  border-inline-end: 0; border-bottom: var(--border-width) var(--border-style) var(--border-subtle);
+}
+[data-nav-style="topbar"] .mui-sidebar__nav,
+[data-nav-style="topbar"] .mui-sidebar__section,
+[data-nav-style="topbar"] .mui-sidebar__nest,
+[data-nav-style="topbar"] .mui-sidebar__nest-menu {
+  display: flex; flex-direction: row; align-items: center; gap: var(--space-1);
+  margin: 0; padding: 0; white-space: nowrap;
+}
+[data-nav-style="topbar"] .mui-sidebar__nav {
+  overflow-x: auto; padding: var(--space-1) var(--space-2); min-width: 0;
+}
+[data-nav-style="topbar"] .mui-sidebar__brand { border-bottom: 0; height: auto; }
+[data-nav-style="topbar"] .mui-sidebar__nav > *,
+[data-nav-style="topbar"] .mui-sidebar__item { flex: none; }
+[data-nav-style="topbar"] .mui-sidebar__item { padding-inline: var(--space-2); gap: var(--space-2); }
+[data-nav-style="topbar"] .mui-sidebar__section-label,
+[data-nav-style="topbar"] .mui-sidebar__footer,
+[data-nav-style="topbar"] .mui-topbar__nav-toggle { display: none; }
+[data-nav-style="topbar"] .mui-sidebar__nest > .mui-sidebar__item { padding-inline-end: var(--space-2); }
+[data-nav-style="topbar"] .mui-sidebar__more { display: flex; align-items: center; gap: var(--space-1); }
+[data-nav-style="topbar"] .mui-sidebar__more > summary { position: static; }
+[data-nav-style="topbar"] .mui-sidebar__subitem { padding-inline: var(--space-2); }
+[data-nav-style="topbar"] .mui-topbar { background: var(--surface); }
+@media (max-width: 960px) {
+  :is(.mui-shell[data-nav-style="topbar"], [data-nav-style="topbar"] .mui-shell) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(var(--header-h), auto) 1fr;
+    grid-template-areas: "sidebar" "topbar" "main";
+  }
+  [data-nav-style="topbar"] .mui-sidebar__brand { display: none; }
+  [data-nav-style="topbar"] .mui-topbar { position: static; }
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1195,14 +1376,14 @@ a.mui-product-card__title:focus-visible,
    stretched link (pintan después en el orden del árbol → clickeables) */
 .mui-product-card__actions {
   position: relative;
-  display: flex; gap: var(--space-2);
+  display: flex; flex-wrap: wrap; gap: var(--space-2);
   padding: 0 var(--space-4) var(--space-4);
 }
 /* coreografía SOLO en desktop con hover fino: nacen ocultas y germinan al
    hover/focus-within. Caso legítimo de @media reduce local (abajo): el
    estado por defecto es oculto y nada puede depender de un hover ausente. */
 @media (hover: hover) and (pointer: fine) {
-  .mui-product-card__actions {
+  :where(.mui-product-card:not(:has(.mui-product-card__options))) > .mui-product-card__actions {
     opacity: 0; transform: translateY(4px);
     transition:
       opacity   var(--dur-fast) var(--ease-standard),
@@ -1217,6 +1398,8 @@ a.mui-product-card__title:focus-visible,
 @media (hover: none), (prefers-reduced-motion: reduce) {
   .mui-product-card__actions { opacity: 1; transform: none; }
 }
+
+[data-reduced-motion="true"] .mui-product-card__actions { opacity: 1; transform: none; }
 
 /* agotado — [aria-disabled] en el article atenúa la IMAGEN (no el
    contenedor: el __badge encima sigue AA); los botones internos van
@@ -1389,4 +1572,375 @@ a.mui-rating__count:focus-visible { outline: var(--focus-width) solid var(--focu
 .mui-byline--sm .mui-byline__name { font-size: var(--text-sm); }
 .mui-byline--sm .mui-byline__meta { font-size: var(--text-xs); }
 
+/* ---------- Key / value · dl de detalle ---------- */
+.mui-kv {
+  margin: 0; min-width: 0;
+  font: var(--text-sm)/var(--leading-normal) var(--font-body);
+  container-type: inline-size;
+}
+.mui-kv__row {
+  display: grid; align-items: baseline; gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-2);
+}
+.mui-kv__row:not([hidden]) ~ .mui-kv__row { border-block-start: var(--border-width) solid var(--border-subtle); }
+.mui-kv__label { color: var(--text-muted); overflow-wrap: anywhere; }
+.mui-kv__value { margin: 0; color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@container (min-width: 14rem) {
+  .mui-kv:not(.mui-kv--stacked) > .mui-kv__row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .mui-kv--horizontal .mui-kv__value { text-align: end; }
+}
+.mui-kv--striped > .mui-kv__row { padding-inline: var(--space-3); }
+.mui-kv--striped > .mui-kv__row:nth-child(even of :not([hidden])) { background: var(--surface); }
+
+/* ---------- KPI · la dirección de una métrica y su valoración son independientes ---------- */
+.mui-stat__value { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.mui-stat__delta--flat::before { content: ""; width: 0.65em; height: var(--focus-width); background: currentColor; }
+.mui-stat__subtitle { font-size: var(--text-sm); color: var(--text-secondary); margin: 0; }
+.mui-stat__progress { margin-top: auto; padding-block-start: var(--space-2); }
+.mui-kpi-strip {
+  display: flex; flex-wrap: wrap;
+  gap: var(--border-width); background: var(--border-subtle);
+  border: var(--border-width) var(--border-style) var(--border-subtle);
+  border-radius: var(--radius-lg); overflow: clip;
+}
+.mui-kpi-strip > .mui-stat { flex: 1 1 9.5rem; min-width: 0; background: var(--surface); padding: var(--space-4); }
+
+/* ---------- State track · instantánea de una máquina de estados ---------- */
+.mui-state-track {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2);
+  margin: 0; padding: 0; list-style: none;
+  font: var(--text-sm)/var(--leading-normal) var(--font-body); color: var(--text-muted);
+}
+.mui-state-track__step {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere;
+}
+.mui-state-track__step::before {
+  content: ""; display: inline-grid; place-items: center;
+  flex: none; inline-size: 1.25rem; block-size: 1.25rem;
+  border: var(--border-width) var(--border-style) var(--border);
+  border-radius: var(--radius-full); font-size: var(--text-xs);
+}
+.mui-state-track__step:not([hidden]) ~ .mui-state-track__step::after {
+  content: ""; order: -1; width: var(--space-4); border-block-start: var(--border-width) solid var(--border);
+}
+.mui-state-track__step[data-state="completed"] { color: var(--success); }
+.mui-state-track__step[data-state="completed"]::before {
+  content: "✓" / ""; background: var(--success-bg); border-color: var(--success-border);
+}
+.mui-state-track__step[data-state="available"] { color: var(--text-secondary); }
+.mui-state-track__step[data-state="available"]::before { border-style: dashed; border-color: currentColor; }
+.mui-state-track__step[aria-current="step"] { color: var(--accent-text); font-weight: var(--weight-semibold); }
+.mui-state-track__step[aria-current="step"]::before {
+  border-color: var(--accent); background: var(--accent-subtle);
+  box-shadow: inset 0 0 0 var(--focus-width) var(--accent);
+}
+.mui-state-track__step[data-terminal="true"]::before { border-radius: var(--radius-xs); }
+
+/* ---------- Filter bar · campos, criterios activos y total ---------- */
+.mui-filter-bar, .mui-filter-bar__fields, .mui-filter-bar__active {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0;
+}
+.mui-filter-bar { font: var(--text-sm)/var(--leading-normal) var(--font-body); }
+.mui-filter-bar__fields { flex: 1 1 24rem; align-items: flex-end; }
+.mui-filter-bar__fields > * { min-width: 0; max-width: 100%; }
+.mui-filter-bar__search { flex: 1 1 14rem; }
+.mui-filter-bar__active { flex-basis: 100%; gap: var(--space-1); }
+.mui-filter-bar__active:empty { display: none; }
+.mui-filter-bar__count {
+  margin-inline-start: auto; color: var(--text-secondary);
+  font: var(--text-xs)/var(--leading-normal) var(--font-mono); font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Timeline · bitácora cronológica ---------- */
+.mui-timeline {
+  list-style: none; margin: 0; padding: 0; color: var(--text);
+  font: var(--text-sm)/var(--leading-normal) var(--font-body);
+}
+.mui-timeline__item {
+  position: relative; display: grid; grid-template-columns: var(--space-4) minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3); padding-bottom: var(--space-5);
+}
+.mui-timeline__item:last-child { padding-bottom: 0; }
+.mui-timeline__item:has(~ .mui-timeline__item:not([hidden]))::before {
+  content: ""; position: absolute; inset-inline-start: calc((var(--space-4) - var(--border-width)) / 2);
+  inset-block: 0.75em -0.75em; border-inline-start: var(--border-width) solid var(--border-subtle);
+}
+.mui-timeline__node {
+  position: relative; grid-row: 1; grid-column: 1; justify-self: center;
+  margin-top: 0.375em; width: 0.75em; height: 0.75em;
+  border-radius: var(--radius-full); background: var(--accent);
+}
+.mui-timeline__node[data-tone="success"] { background: var(--success); }
+.mui-timeline__node[data-tone="warning"] { background: var(--warning); }
+.mui-timeline__node[data-tone="danger"] { background: var(--danger); }
+.mui-timeline__node[data-tone="info"] { background: var(--info); }
+.mui-timeline__content { grid-column: 2; overflow-wrap: anywhere; }
+.mui-timeline__actor { font-weight: var(--weight-semibold); }
+.mui-timeline__time {
+  display: block; margin-block-start: var(--space-1);
+  font: var(--text-xs)/var(--leading-normal) var(--font-mono);
+  color: var(--text-muted); font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Board · columnas de estado y listas de tarjetas ---------- */
+.mui-board {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(18rem, 90%), 1fr);
+  align-items: stretch; gap: var(--space-4); overflow-x: auto; padding-block: var(--space-1);
+  scroll-snap-type: inline proximity;
+}
+.mui-board:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.mui-board__column {
+  min-width: 0; padding: var(--space-3); background: var(--surface);
+  border: var(--border-width) var(--border-style) var(--border-subtle); border-radius: var(--radius-lg);
+  scroll-snap-align: start;
+}
+.mui-board__header { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
+.mui-board__title {
+  margin: 0; color: var(--text); overflow-wrap: anywhere;
+  font: var(--weight-medium) var(--text-base)/var(--leading-snug) var(--font-heading);
+}
+.mui-board__count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.mui-board__cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+.mui-board__empty {
+  padding: var(--space-5) var(--space-3); text-align: center;
+  border: var(--border-width) dashed var(--border); border-radius: var(--radius-md);
+  font-size: var(--text-sm); color: var(--text-muted);
+}
+
+/* ---------- Calendar · tabla de consulta y selección opcional ---------- */
+.mui-calendar {
+  min-width: 0; color: var(--text);
+  font: var(--text-sm)/var(--leading-normal) var(--font-body);
+}
+.mui-calendar__header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-2); margin-bottom: var(--space-3);
+}
+.mui-calendar__title {
+  margin: 0;
+  font: var(--weight-medium) var(--text-lg)/var(--leading-snug) var(--font-heading);
+}
+.mui-calendar__viewport { overflow-x: auto; }
+.mui-calendar__viewport:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.mui-calendar__table {
+  width: 100%; min-width: calc(7 * var(--control-min, 2.5rem)); table-layout: fixed;
+  border-spacing: 0; text-align: center; font-variant-numeric: tabular-nums;
+}
+.mui-calendar__table th {
+  padding: var(--space-2) 0; font: var(--text-xs)/var(--leading-snug) var(--font-mono); color: var(--text-muted);
+}
+.mui-calendar__table td { padding: 0; vertical-align: top; }
+.mui-calendar__day {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--space-0_5);
+  min-height: var(--control-min, 2.5rem); width: 100%; padding: var(--space-1) 0;
+  font: inherit; font-variant-numeric: inherit; text-decoration: none;
+  color: var(--text); background: transparent;
+  border: var(--border-width) solid transparent; border-radius: var(--radius-sm);
+}
+.mui-calendar[data-view="week"] .mui-calendar__day { padding-block: var(--space-3); }
+.mui-calendar__day[data-outside-month="true"] { color: var(--text-muted); }
+:is(a, button).mui-calendar__day { cursor: pointer; }
+.mui-calendar__day:is(a, button):hover { background: var(--surface); border-color: var(--border); }
+.mui-calendar__day[aria-current="date"] { text-decoration: underline; text-underline-offset: var(--space-0_5); }
+.mui-calendar__day[aria-pressed="true"] {
+  background: var(--accent-subtle); border-color: var(--accent); color: var(--accent-text);
+  font-weight: var(--weight-bold);
+}
+.mui-calendar__day:focus-visible {
+  outline: var(--focus-width) solid var(--focus); outline-offset: calc(-1 * var(--focus-offset));
+}
+.mui-calendar__day:disabled { cursor: not-allowed; text-decoration: line-through; color: var(--text-muted); }
+.mui-calendar__count { font: var(--text-2xs)/var(--leading-snug) var(--font-mono); color: var(--accent-text); }
+
+/* ---------- Agenda · los eventos mantienen su orden al cambiar de ancho ---------- */
+.mui-agenda { margin: 0; padding: 0; list-style: none; color: var(--text); container-type: inline-size; }
+.mui-agenda__item {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-3);
+  padding-block: var(--space-4);
+}
+.mui-agenda__item:not([hidden]) ~ .mui-agenda__item { border-block-start: var(--border-width) solid var(--border-subtle); }
+.mui-agenda__time { font: var(--text-sm)/var(--leading-normal) var(--font-mono); font-variant-numeric: tabular-nums; }
+.mui-agenda__title { margin: 0; font: var(--weight-medium) var(--text-base)/var(--leading-snug) var(--font-heading); overflow-wrap: anywhere; }
+.mui-agenda__meta {
+  margin: var(--space-1) 0 0; color: var(--text-muted);
+  font: var(--text-sm)/var(--leading-normal) var(--font-body); overflow-wrap: anywhere;
+}
+.mui-agenda__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.mui-agenda__item[data-state="cancelled"] .mui-agenda__title { text-decoration: line-through; }
+@container (min-width: 26rem) {
+  .mui-agenda__item { grid-template-columns: minmax(5rem, auto) minmax(0, 1fr); }
+  .mui-agenda__actions { grid-column: 2; }
+}
+@container (min-width: 36rem) {
+  .mui-agenda__item { grid-template-columns: minmax(6rem, auto) minmax(10rem, 1fr) minmax(0, auto); align-items: center; }
+  .mui-agenda__actions { grid-column: 3; justify-content: flex-end; }
+}
+
+/* ---------- Entry · resultado, artículo o ficha de directorio ---------- */
+.mui-entry {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-4);
+  min-width: 0; color: var(--text); font: var(--text-sm)/var(--leading-normal) var(--font-body);
+}
+.mui-entry__media { flex: 0 1 8rem; margin: 0; max-width: 100%; }
+.mui-entry__media > :is(img, svg, video, picture) {
+  display: block; width: 100%; height: auto; border-radius: var(--radius-md);
+}
+.mui-entry__body { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }
+.mui-entry__kicker {
+  margin: 0 0 var(--space-1); color: var(--accent-text);
+  font: var(--text-xs)/var(--leading-normal) var(--font-mono);
+}
+.mui-entry__title { margin: 0; font: var(--weight-medium) var(--text-lg)/var(--leading-snug) var(--font-heading); }
+.mui-entry__title > a { color: inherit; text-decoration: none; }
+.mui-entry__title > a:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
+.mui-entry__excerpt { margin: var(--space-2) 0 0; color: var(--text-secondary); }
+.mui-entry__meta, .mui-entry__actions, .mui-entry__related {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0;
+}
+.mui-entry__meta { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--text-muted); }
+.mui-entry__status { color: var(--text-secondary); }
+.mui-entry__related { padding: 0; margin-top: var(--space-3); list-style: none; }
+.mui-entry :is(.mui-entry__related, .mui-entry__meta) a { color: var(--accent-text); }
+.mui-entry a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.mui-entry--stacked { flex-direction: column; align-items: stretch; }
+.mui-entry--stacked > :is(.mui-entry__media, .mui-entry__body) { flex-basis: auto; }
+.mui-entry--featured .mui-entry__title { font-size: var(--text-2xl); letter-spacing: var(--tracking-tight); }
+.mui-entry--featured > .mui-entry__media { flex: 1 1 18rem; }
+.mui-entry--compact { gap: var(--space-2); }
+.mui-entry--compact .mui-entry__title { font-size: var(--text-base); }
+.mui-entry--compact > .mui-entry__media { flex-basis: var(--space-10); }
+
+/* ---------- Thread · respuestas finitas con enlace al mensaje padre ---------- */
+.mui-thread, .mui-thread__replies { margin: 0; padding: 0; list-style: none; }
+.mui-thread__item {
+  padding-block: var(--space-4); min-width: 0;
+  border-block-start: var(--border-width) solid var(--border-subtle);
+}
+.mui-thread__post {
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--space-3);
+  scroll-margin-block-start: var(--header-h); color: var(--text); overflow-wrap: anywhere;
+}
+.mui-thread__post:target {
+  outline: var(--border-width) solid var(--accent); outline-offset: var(--space-1);
+}
+.mui-thread__header, .mui-thread__actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  color: var(--text-secondary); font-size: var(--text-sm);
+}
+.mui-thread__body { line-height: var(--leading-normal); }
+.mui-thread__body > p { margin: 0; }
+.mui-thread__post[data-state="removed"] .mui-thread__body { color: var(--text-muted); }
+.mui-thread__post[data-accepted="true"] { padding-inline-start: var(--space-3); border-inline-start: var(--focus-width) solid var(--success); }
+.mui-thread__permalink { color: var(--accent-text); font: var(--text-xs)/var(--leading-normal) var(--font-mono); }
+.mui-thread__permalink:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.mui-thread__replies {
+  margin-top: var(--space-3); padding-inline-start: var(--space-4);
+  border-inline-start: var(--border-width) solid var(--border-subtle);
+}
+.mui-thread__replies .mui-thread__replies .mui-thread__replies { padding-inline-start: 0; border-inline-start: 0; }
+@media (max-width: 48rem) {
+  .mui-thread__replies .mui-thread__replies { padding-inline-start: 0; border-inline-start: 0; }
+}
+
+/* Comparador de prestaciones o productos. Los encabezados siguen siendo
+   celdas de tabla. El desplazamiento pertenece a .mui-table-wrap. */
+.mui-table--compare caption {
+  text-align: start; padding: var(--space-4);
+  color: var(--text); font: var(--weight-medium) var(--text-base)/var(--leading-snug) var(--font-heading);
+}
+.mui-table--compare tbody th {
+  text-align: start; font-weight: var(--weight-medium); color: var(--text);
+  padding: var(--space-3) var(--space-4); border-bottom: var(--border-width) solid var(--border-subtle);
+}
+.mui-table--compare tbody tr:last-child > th { border-bottom: 0; }
+.mui-table--compare :is(th, td) { min-width: 9rem; }
+.mui-table--compare :is(th, td)[data-featured="true"] { background: var(--accent-subtle); color: var(--accent-text); }
+.mui-price { flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.mui-price__prefix, .mui-price__note { font: var(--text-xs)/var(--leading-normal) var(--font-body); color: var(--text-secondary); }
+.mui-price__note { flex-basis: 100%; }
+.mui-product-card__options { position: relative; padding: 0 var(--space-4) var(--space-3); }
+
+/* Cambios de vista, estado y selección producidos por el live wire. */
+.mui-shell {
+  transition: grid-template-columns var(--dur-moderate) var(--ease-settle);
+}
+.mui-tabs--pill .mui-tabs__tab,
+.mui-calendar__day, .mui-state-track__step, .mui-state-track__step::before,
+.mui-timeline__node, .mui-board__column {
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+.mui-entry__title > a { transition: color var(--dur-fast) var(--ease-standard); }
+.mui-entry__title > a:hover { color: var(--accent-text); }
+@media (prefers-reduced-motion: no-preference) {
+  .mui-tabs__panel:not([hidden]), .mui-sidebar__more[open] > .mui-sidebar__nest-menu {
+    animation: milpa-enter var(--dur-base) var(--ease-settle);
+  }
+  .mui-calendar__day[aria-pressed="true"], .mui-state-track__step[aria-current="step"]::before {
+    animation: milpa-confirm var(--dur-base) var(--ease-settle);
+  }
+  .mui-sidebar__item:is(:hover, :focus-visible) .mui-sidebar__item-label {
+    transition: color var(--dur-fast) var(--ease-standard);
+  }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .mui-sidebar__more::details-content {
+      interpolate-size: allow-keywords; block-size: 0; overflow: clip;
+      transition: block-size var(--dur-base) var(--ease-settle),
+                  content-visibility var(--dur-base) allow-discrete;
+    }
+    .mui-sidebar__more[open]::details-content { block-size: auto; }
+  }
+}
+
+
+/* Al cerrar, el navegador ya devolvió el foco y ha liberado el contenido.
+   display y overlay pueden conservar el dibujo durante la salida breve.
+   Sin esas propiedades, dialog conserva su cierre nativo instantáneo. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) and (overlay: auto) {
+    dialog:is(.mui-modal, .mui-drawer):not([open], [hidden]),
+    dialog:is(.mui-modal, .mui-drawer):not([open], [hidden])::backdrop {
+      pointer-events: none;
+      opacity: 0;
+      transition:
+        opacity var(--dur-fast) var(--ease-in),
+        display var(--dur-fast) allow-discrete,
+        overlay var(--dur-fast) allow-discrete;
+    }
+  }
+}
+
+/* Mantener la ubicación, la selección y la espera aunque el sistema
+   sustituya los fondos. El anillo de foco se distingue de la selección. */
+@media (forced-colors: active) {
+  :is(.mui-card, .mui-table, .mui-table-wrap, .mui-tabs, .mui-tabs__panel)[aria-busy="true"]::after,
+  [data-active-tab][aria-busy="true"] > .mui-tabs::after,
+  .mui-sidebar__item[aria-current="page"]::before,
+  .mui-state-track__step[aria-current="step"]::before,
+  .mui-stat__delta--flat::before {
+    forced-color-adjust: none; background: Highlight; border-color: Highlight;
+  }
+  .mui-tabs__tab[aria-selected="true"], .mui-pagination__item[aria-current="page"],
+  .mui-sidebar__subitem[aria-current="page"], .mui-table tbody tr[aria-selected="true"] > td:first-child {
+    text-decoration: underline;
+  }
+  .mui-calendar__day[aria-pressed="true"], .mui-media-gallery__thumb[aria-current="true"] {
+    border-style: dashed;
+  }
+  .mui-calendar__day[aria-pressed="true"]:not(:focus-visible),
+  .mui-media-gallery__thumb[aria-current="true"]:not(:focus-visible) {
+    outline: var(--focus-width) solid Highlight; outline-offset: calc(-2 * var(--focus-width));
+  }
+}
+
+} /* base */
+
+/* Por encima de las reglas de la propia capa, incluso las que cambian
+   display por breakpoint. Sólo afecta a las piezas Milpa. */
+:where([class^="mui-"], [class*=" mui-"])[hidden] { display: none; }
 } /* @layer milpa.components */

@@ -4,7 +4,12 @@
  * (tokens/milpa-tokens.json, DTCG):
  *
  *   dist/milpa-tokens.css       tokens CSS (dark-first + override light)
+ *   dist/package.json           marca el preset .js generado como CommonJS
  *   dist/tailwind.config.js     preset Tailwind (rampas + alias semánticos)
+ *   dist/component-catalog.json índice de componentes y patrones de movimiento
+ *   dist/theme-reference.json  casos de paridad para implementaciones de SafeThemeMorph
+ *   theme.contract.json         ejes, recetas y pares de contraste
+ *   lat/schemas/safe-theme-morph.v1.json  entrada JSON de ui:theme:set
  *
  * DECISIÓN T1: generador propio, cero dependencias — igual que los
  * verificadores. Style Dictionary quedó descartado: su default aplana
@@ -22,10 +27,11 @@
  * vive en el JSON para herramientas; los estilos compuestos se arman con
  * los tokens sueltos (--font-*, --text-*, --leading-*, …).
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { PAIRS, INVARIANTS, LAYER_ORDER } from './contrast-pairs.mjs';
+import { axes, thresholds, densityTokens, normalizeMorph, morphTokens } from '../tokens/theme-morph.mjs';
+import { PAIRS, MORPH_PAIRS, contrastRole, INVARIANTS, LAYER_ORDER } from './contrast-pairs.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tok = JSON.parse(readFileSync(join(root, 'tokens/milpa-tokens.json'), 'utf8'));
@@ -129,6 +135,19 @@ css += themeBlock(
    Regla 2: los acentos se profundizan en light. El primario NO es fill dorado (el oro no
    contrasta como fill sobre crema) — es GHOST: borde var(--accent) + texto var(--accent-text). */`
 );
+// La especificidad de cada selector es 0,1,0. Un morph posterior en
+// milpa.tokens gana con los selectores de SafeThemeMorph sin prioridades extra.
+const overrides = (selector, values) =>
+  '\n' + selector + ' {\n' + Object.entries(values).map(([k, v]) => `  ${k}:${v};`).join('\n') + '\n}\n';
+for (const density of axes.density) {
+  css += overrides(`[data-density="${density}"]`, densityTokens(density));
+}
+for (const mode of axes.mode) {
+  const high = morphTokens({ mode, contrast: 'high' });
+  const colors = entries(tok.theme[mode]).map(([name]) => ['--' + name, high['--' + name]]);
+  const selector = mode === 'dark' ? '[data-contrast="high"]' : ':where([data-theme="light"])[data-contrast="high"]';
+  css += overrides(selector, Object.fromEntries(colors));
+}
 css += '\n} /* @layer milpa.tokens */\n';
 
 // ---------- dist/tailwind.config.js ----------
@@ -190,6 +209,56 @@ ${entries(tok.easing).map(([k, n]) => `        '${k}': ${q(bezier(val(n)))},`).j
 // El quality floor como contrato ejecutable: tokens requeridos + pares AA (de
 // contrast-pairs.mjs) + invariantes. El framework (coa) valida themes de plugin
 // contra esto al instalarlos. Drift-gated igual que dist/.
+const recipeNames = {
+  'tierra-oro': 'Tierra & Oro', 'cal-olivo': 'Cal & Olivo', 'obsidiana-alta': 'Obsidiana Alta',
+  nopal: 'Nopal', cristal: 'Cristal',
+};
+const recipes = Object.entries(recipeNames).map(([id, name]) => {
+  const spec = JSON.parse(readFileSync(join(root, 'tokens/skins', id + '.json'), 'utf8'));
+  return { id, name, spec: normalizeMorph(spec) };
+});
+// Los consumidores de otros lenguajes pueden contrastar resultados exactos
+// sin integrar JavaScript en su runtime. Incluir también el selector continuo
+// y la preferencia de movimiento, ausente en las cinco recetas de marca.
+const reference = recipes.flatMap(({ id, spec }) =>
+  axes.mode.flatMap(mode => axes.contrast.map(contrast => ({
+    id: [id, mode, contrast].join('-'), spec: { ...spec, mode, contrast },
+  }))));
+reference.push({
+  id: 'fractional-reduced',
+  spec: normalizeMorph({
+    palette: { accentHue: 105.25 }, geometry: { radius: 'pill' },
+    chrome: { reducedMotion: true }, typography: { scale: 'sm' },
+  }),
+});
+const vectors = reference.map(({ id, spec }) => ({ id, spec, tokens: morphTokens(spec) }));
+const pair = ([fg, bg, min, themes]) => ({
+  fg: `--${fg}`, bg: `--${bg}`, min, high: thresholds.high[contrastRole(fg, min)],
+  ...(themes ? { themes } : {}),
+});
+
+// La misma lista cerrada alimenta el validador, el formulario y la entrada
+// de herramientas que entienden JSON Schema. Todos los ejes son opcionales.
+function morphSection(section) {
+  const properties = {};
+  for (const [name, values] of entries(section)) {
+    if (Array.isArray(values)) {
+      properties[name] = { type: typeof values[0], enum: values, default: values[0] };
+    } else if (name === 'accentHue') {
+      properties[name] = { type: 'number', minimum: values.min, maximum: values.max, default: values.default };
+    } else {
+      properties[name] = morphSection(values);
+    }
+  }
+  return { type: 'object', additionalProperties: false, properties };
+}
+
+const morphSchema = {
+  $schema: 'https://json-schema.org/draft/2020-12/schema',
+  $id: 'https://milpa.lat/schemas/safe-theme-morph.v1.json',
+  title: 'SafeThemeMorph v1',
+  ...morphSection(axes),
+};
 const themeContract = JSON.stringify({
   name: 'milpa-theme',
   layer: 'theme',
@@ -226,7 +295,7 @@ const themeContract = JSON.stringify({
     effect: entries(tok.effect).map(([k]) => `--${k}`),
   },
   validation: {
-    hard: { contrast: 'WCAG AA pairs (contrast.pairs), gated by threshold in dark+light' },
+    hard: { contrast: 'Check pairs in dark and light. For morphs or high contrast also check morphPairs. Use high instead of min in high contrast.' },
     form: {
       note: 'Non-color tokens the skin sets are validated by FORM (type + non-empty), not by taste. Partial skins are valid.',
       types: {
@@ -241,26 +310,87 @@ const themeContract = JSON.stringify({
   contrast: {
     algorithm: 'WCAG 2.1 relative luminance',
     themes: ['dark', 'light'],
-    pairs: PAIRS.map(([fg, bg, min, themes]) =>
-      ({ fg: `--${fg}`, bg: `--${bg}`, min, ...(themes ? { themes } : {}) })),
+    thresholds,
+    pairs: PAIRS.map(pair),
+    morphPairs: MORPH_PAIRS.map(pair),
+  },
+  safeThemeMorph: {
+    schema: morphSchema.$id, axes, defaults: normalizeMorph(), recipes,
+    attributes: {
+      mode: 'data-theme', density: 'data-density', contrast: 'data-contrast',
+      'chrome.navStyle': 'data-nav-style', 'chrome.reducedMotion': 'data-reduced-motion',
+    },
+    derivation: {
+      reference: 'tokens/theme-morph.mjs',
+      vectors: 'dist/theme-reference.json',
+      secondaryHue: '115 + 3 * sin(accentHue * pi / 180)',
+      successHue: 150,
+      minHueDistance: 30,
+      primaryLight: 'ghost',
+      generatedMutedHigh: thresholds.high.text,
+      glass: 'neutralTint=cool and borderWeight=hairline',
+      density: { compact: 0.8, comfortable: 1, spacious: 1.25 },
+      scale: { sm: 0.92, md: 1, lg: 1.08 },
+    },
   },
   invariants: INVARIANTS,
 }, null, 2) + '\n';
 
+// Índice portátil. Los renderers pueden descubrir los contratos del tarball
+// sin escanear el sistema de archivos ni duplicar sus anatomías y ejemplos.
+const catalog = ['primitives', 'components', 'artifacts', 'layouts'].flatMap(dir =>
+  readdirSync(join(root, dir)).filter(file => file.endsWith('.contract.json')).sort().map(file => {
+    const path = `${dir}/${file}`;
+    const { name, layer, version, status, class: cls, summary, composes = [], motion } =
+      JSON.parse(readFileSync(join(root, path), 'utf8'));
+    if (!Array.isArray(motion.patterns)) throw new Error(name + ' · falta motion.patterns');
+    return { name, layer, version, status, class: cls, path, summary, composes, motion: motion.patterns };
+  }));
+// Un agente puede seguir las referencias sin cargar ejemplos ni interpretar
+// prosa. Rechazar el grafo completo antes de escribir un índice ambiguo.
+const byName = new Map(catalog.map(entry => [entry.name, entry]));
+if (byName.size !== catalog.length) throw new Error('Nombres de contrato repetidos');
+const checked = new Set();
+function checkComposition(name, chain = []) {
+  if (checked.has(name)) return;
+  const entry = byName.get(name);
+  const path = [...chain, name];
+  if (!entry) throw new Error('Referencia inexistente · ' + path.join(' → '));
+  if (chain.includes(name)) throw new Error('Composición cíclica · ' + path.join(' → '));
+  if (!Array.isArray(entry.composes) || new Set(entry.composes).size !== entry.composes.length) {
+    throw new Error(entry.name + ' · composes debe ser una lista de nombres sin duplicados');
+  }
+  for (const child of entry.composes) checkComposition(child, path);
+  checked.add(name);
+}
+for (const entry of catalog) checkComposition(entry.name);
+const catalogJson = '[\n' + catalog.map(entry => '  ' + JSON.stringify(entry)).join(',\n') + '\n]\n';
+
 // ---------- write / check ----------
-const OUT = { 'dist/milpa-tokens.css': css, 'dist/tailwind.config.js': tw, 'theme.contract.json': themeContract };
+const OUT = {
+  'dist/milpa-tokens.css': css,
+  // El paquete raíz es ESM. El preset histórico usa module.exports, que
+  // debe seguir siendo importable desde ESM y require sin cambiar su ruta.
+  'dist/package.json': '{ "type": "commonjs" }\n',
+  'dist/tailwind.config.js': tw,
+  'theme.contract.json': themeContract,
+  'dist/component-catalog.json': catalogJson,
+  'dist/theme-reference.json': '[\n' + vectors.map(v => '  ' + JSON.stringify(v)).join(',\n') + '\n]\n',
+  'lat/schemas/safe-theme-morph.v1.json': JSON.stringify(morphSchema, null, 2) + '\n',
+};
 
 if (process.argv.includes('--check')) {
   let drift = 0;
   for (const [file, content] of Object.entries(OUT)) {
     const disk = readFileSync(join(root, file), 'utf8');
-    if (disk !== content) { drift++; console.log(`DRIFT ${file} — no coincide con tokens/milpa-tokens.json (corré npm run build)`); }
+    if (disk !== content) { drift++; console.log(`DRIFT ${file} — regenera los contratos con npm run build`); }
     else console.log(`OK    ${file}`);
   }
   process.exit(drift ? 1 : 0);
 } else {
   for (const [file, content] of Object.entries(OUT)) {
+    mkdirSync(dirname(join(root, file)), { recursive: true });
     writeFileSync(join(root, file), content);
-    console.log(`escrito ${file} (${content.length} bytes)`);
+    console.log(`escrito ${file} (${Buffer.byteLength(content)} bytes)`);
   }
 }

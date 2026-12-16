@@ -1,0 +1,54 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "meter",
+  "layer": "primitive",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-meter",
+  "summary": "Cantidad acotada en un instante. Útil para ocupación, créditos o inventario.",
+  "element": [
+    "meter"
+  ],
+  "anatomy": {
+    "root": ".mui-meter recibe min, max y value numéricos. Mostrar la cifra también en texto."
+  },
+  "variants": {
+    "tone": {
+      "default": "Marca secundaria",
+      "warning": ".mui-meter--warning acerca al límite.",
+      "danger": ".mui-meter--danger indica un umbral crítico."
+    }
+  },
+  "states": {
+    "value": "El servidor calcula el valor y los umbrales. Si no se conoce el máximo, mostrar sólo el dato disponible."
+  },
+  "tokens": [
+    "--secondary-text",
+    "--radius-full",
+    "--surface-raised",
+    "--warning",
+    "--danger",
+    "--border-width",
+    "--border-strong"
+  ],
+  "a11y": {
+    "element": "meter",
+    "keyboard": [
+      "Lectura sin foco ni controles."
+    ],
+    "aria": [
+      "Asociar label y unidad visible. aria-valuetext explica cantidades. Para una operación en curso usar progress."
+    ]
+  },
+  "motion": {
+    "transitions": "La medida es una instantánea y se actualiza junto con su etiqueta.",
+    "reducedMotion": "La medida y su valor textual se actualizan en el mismo momento.",
+    "patterns": []
+  },
+  "examples": [
+    {
+      "title": "Plazas",
+      "html": "<label for=\"cupos\">Plazas ocupadas · 9 de 12</label><meter class=\"mui-meter\" id=\"cupos\" min=\"0\" max=\"12\" value=\"9\" aria-valuetext=\"9 de 12 plazas\">9 de 12</meter>"
+    }
+  ]
+}

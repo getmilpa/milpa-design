@@ -1,0 +1,84 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "board",
+  "layer": "component",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-board",
+  "summary": "Tablero Kanban con una columna por estado, recuentos, tarjetas y acciones para hacer avanzar cada solicitud o pedido.",
+  "element": [
+    "section"
+  ],
+  "composes": [
+    "card",
+    "badge",
+    "button"
+  ],
+  "anatomy": {
+    "root": ".mui-board es una región desplazable.",
+    "column": ".mui-board__column es una sección identificada.",
+    "header": ".mui-board__header contiene el encabezado y el total.",
+    "title": ".mui-board__title da nombre a la columna.",
+    "count": ".mui-board__count compone un badge.",
+    "cards": ".mui-board__cards es una lista de tarjetas con clave estable.",
+    "empty": ".mui-board__empty explica la ausencia de registros."
+  },
+  "variants": {},
+  "states": {
+    "empty": "El renderer muestra __empty cuando la columna no tiene tarjetas visibles.",
+    "busy": "Al mover una tarjeta, marcarla con aria-busy y confirmar el resultado en una región de estado."
+  },
+  "tokens": [
+    "--space-4",
+    "--space-1",
+    "--focus-width",
+    "--focus",
+    "--focus-offset",
+    "--space-3",
+    "--surface",
+    "--border-width",
+    "--border-style",
+    "--border-subtle",
+    "--radius-lg",
+    "--space-2",
+    "--text",
+    "--weight-medium",
+    "--text-base",
+    "--leading-snug",
+    "--font-heading",
+    "--space-5",
+    "--border",
+    "--radius-md",
+    "--text-sm",
+    "--text-muted",
+    "--dur-fast",
+    "--ease-standard"
+  ],
+  "a11y": {
+    "element": "section",
+    "keyboard": [
+      "Con tabindex=\"0\" la región se desplaza con teclado. Ofrecer un selector o botón para mover cada tarjeta y restaurar el foco tras el cambio."
+    ],
+    "aria": [
+      "Nombrar tablero y columnas. Expresar cantidad y estado en texto. Toda interacción de arrastre debe tener alternativa por teclado."
+    ]
+  },
+  "motion": {
+    "transitions": "data-motion=\"stagger\" escalona los hijos con data-milpa-key. animateMorph([origen, destino], mover) desplaza las tarjetas conservadas y sus vecinas. La función mover conserva el nodo y restaura el foco.",
+    "reducedMotion": "Las filas aparecen y cambian de lugar de inmediato.",
+    "patterns": [
+      "stagger",
+      "reorder"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Columna sin registros",
+      "html": "<section class=\"mui-board\" tabindex=\"0\" aria-label=\"Entregas\"><section class=\"mui-board__column\" aria-labelledby=\"ready\"><header class=\"mui-board__header\"><h3 class=\"mui-board__title\" id=\"ready\">Listo</h3><span class=\"mui-board__count mui-badge\">0</span></header><p class=\"mui-board__empty\">No hay entregas listas</p></section></section>"
+    },
+    {
+      "title": "Tarjeta",
+      "html": "<div class=\"mui-board\" role=\"region\" tabindex=\"0\" aria-label=\"Leads\"><section class=\"mui-board__column\" aria-label=\"Nuevos\"><h3 class=\"mui-board__title\">Nuevos</h3><ul class=\"mui-board__cards\"><li data-milpa-key=\"lead-4\"><article class=\"mui-card\"><div class=\"mui-card__body\">Café Norte</div></article></li></ul></section></div>"
+    }
+  ]
+}

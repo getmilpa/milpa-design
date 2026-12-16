@@ -9,7 +9,8 @@
   "element": [
     "section|div (la grilla; recomendado <section aria-label=\"Testimonios\">); cada __item un <div> que envuelve el <blockquote class=\"mui-quote\">"
   ],
-  "composes": [
+  "composes": ["quote", "avatar"],
+  "compositionNotes": [
     "quote (blockquote.mui-quote con __mark/__text/__attr — anatomía, ARIA y pares en SU contrato; acá NO se redeclara)",
     "avatar (indirecto, vía el __attr del quote)"
   ],
@@ -30,7 +31,9 @@
     "--radius-lg",
     "--space-4",
     "--space-6",
-    "--space-10"
+    "--space-10",
+    "--border-width",
+    "--border-style"
   ],
   "a11y": {
     "element": "la semántica la lleva el quote compuesto: <blockquote> con __mark SIEMPRE aria-hidden (ornamento) y <cite> en el nombre — ver contrato quote. La sección lleva aria-label o heading propio",
@@ -47,7 +50,8 @@
   },
   "motion": {
     "transitions": "ninguna — pieza estática",
-    "reducedMotion": "n/a (el contrato global de milpa-motion.css rige igual)"
+    "reducedMotion": "La cita y el autor se presentan juntos y sin desplazamiento.",
+    "patterns": []
   },
   "examples": [
     {

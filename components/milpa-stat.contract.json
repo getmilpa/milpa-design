@@ -2,10 +2,10 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "stat",
   "layer": "component",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "status": "stable",
   "class": "mui-stat",
-  "summary": "KPI de dashboard: label mono uppercase (la máquina), valor display grande (la cosecha), delta direccional y meta. Pensado para componer dentro de .mui-card__body sobre --surface o --bg — NO dentro de .mui-card--raised en dark (muted/success/danger no alcanzan AA sobre surface-raised; medido 3.88/4.11/3.63).",
+  "summary": "Valor de una métrica con periodo, subtítulo, tendencia y avance opcionales. Componer con kpi-strip para comparar indicadores.",
   "element": [
     "div"
   ],
@@ -14,12 +14,14 @@
     "label": ".mui-stat__label — mono 2xs uppercase tracking-wide, var(--text-muted)",
     "value": ".mui-stat__value — display 3xl medium tracking-tight leading-tight, var(--text)",
     "delta": ".mui-stat__delta (+ --up/--down) — mono xs inline-flex; sin modificador = var(--text-secondary) sin flecha; la flecha es un ::before decorativo de geometría CSS (clip-path + currentColor)",
-    "meta": ".mui-stat__meta — xs, var(--text-muted); contexto tipo \"vs. semana anterior\""
+    "meta": ".mui-stat__meta — xs, var(--text-muted); contexto tipo \"vs. semana anterior\"",
+    "subtitle": ".mui-stat__subtitle da contexto y unidad a la cifra.",
+    "progress": ".mui-stat__progress aloja una .mui-progress--sm para una tarea o .mui-meter para una cantidad acotada."
   },
   "variants": {
     "delta": {
       "default": "sin modificadores — neutro var(--text-secondary), sin flecha",
-      "direccion": "--up / --down — SOLO orientan la flecha ▲/▼ (::before, clip-path, currentColor); no ponen color",
+      "direccion": ".mui-stat__delta--up, --down y --flat expresan subida, bajada y estabilidad. El juicio de valor se elige por separado.",
       "valencia": "--positive (var(--success)) / --negative (var(--danger)) — el color es un juicio, no una dirección: 'tiempo de build a la baja' = --down --positive",
       "nota": "dirección y valencia van desacopladas a propósito (T8.1); combiná una de cada eje. El significado nunca viaja solo en el color: signo en el texto + .mui-sr-only si hace falta ('a la baja, mejora')."
     },
@@ -48,7 +50,12 @@
     "--leading-tight",
     "--tracking-wide",
     "--tracking-tight",
-    "--space-1"
+    "--space-1",
+    "--focus-width",
+    "--text-sm",
+    "--space-2",
+    "--surface",
+    "--space-4"
   ],
   "a11y": {
     "element": "contenedor <div>; los hijos son <span> — el orden del DOM (label → value → delta → meta) ya lee bien en voz",
@@ -62,8 +69,12 @@
     "contrast": "label/meta var(--text-muted), delta var(--success)/var(--danger) y valor var(--text) verificados AA sobre --bg y --surface (npm test). Restricción medida: no componer dentro de .mui-card--raised en dark"
   },
   "motion": {
-    "transitions": "ninguna — el stat es estático; la animación de entrada (count-up, rise) la orquesta el consumidor con las primitivas de milpa-motion",
-    "reducedMotion": "n/a (sin animación propia)"
+    "transitions": "La cifra permanece legible. La microbarra de avance usa el contrato de progress. El dato actualizado admite data-motion=\"change\".",
+    "reducedMotion": "La lectura y el estado se conservan sin desplazamiento.",
+    "patterns": [
+      "change",
+      "progress"
+    ]
   },
   "examples": [
     {
@@ -77,6 +88,14 @@
     {
       "title": "Hero-stat destacado (--lg)",
       "html": "<div class=\"mui-stat mui-stat--lg\"><span class=\"mui-stat__label\">Restore-verified uptime</span><span class=\"mui-stat__value\">99.99%</span><span class=\"mui-stat__delta mui-stat__delta--up mui-stat__delta--positive\">+0.02%<span class=\"mui-sr-only\"> al alza</span></span><span class=\"mui-stat__meta\">last 90 days</span></div>"
+    },
+    {
+      "title": "Avance sin cambio",
+      "html": "<div class=\"mui-stat\"><span class=\"mui-stat__label\">Tareas</span><span class=\"mui-stat__value\">8 de 10</span><p class=\"mui-stat__subtitle\">Esta semana</p><span class=\"mui-stat__delta mui-stat__delta--flat\">Sin cambio</span><div class=\"mui-stat__progress\"><div class=\"mui-progress mui-progress--sm\" role=\"progressbar\" aria-label=\"Tareas completadas\" aria-valuenow=\"80\"><span class=\"mui-progress__bar\" style=\"width:80%\"></span></div></div></div>"
     }
+  ],
+  "composes": [
+    "progress",
+    "meter"
   ]
 }

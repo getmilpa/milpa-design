@@ -23,6 +23,9 @@
  * Cero deps: child_process.spawnSync, mismo estilo que layer-guard.test.mjs.
  */
 import { spawnSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -59,5 +62,39 @@ for (const { skin, expect, why } of cases) {
 if (failures > 0) {
   console.error(`verify-theme.test: ${failures} fixture(s) fuera de contrato`);
   process.exit(1);
+}
+
+// Probar las dos opciones contra el CLI real. Un pase sólo con las cinco
+// recetas no detectaría un umbral ignorado ni una regla high descartada.
+const dir = mkdtempSync(join(tmpdir(), 'milpa-theme-'));
+try {
+  const css = join(dir, 'test.css');
+  const recipe = join(dir, 'test.json');
+  const cli = (status, ...args) => {
+    const result = spawnSync(process.execPath, [bin, ...args], { encoding: 'utf8' });
+    assert.equal(result.status, status, [args.join(' '), result.stdout, result.stderr].join('\n'));
+    return result.stdout + result.stderr;
+  };
+  for (const [name, value, minimum] of [
+    ['text', '#666666', 7], ['text-muted', '#666666', 5.5], ['border-strong', '#838383', 4.5],
+  ]) {
+    writeFileSync(css, `[data-theme="light"] { --${name}: ${value}; }`);
+    cli(0, '--contrast=standard', css);
+    const high = cli(1, '--contrast=high', css);
+    assert.ok(high.includes('mín. ' + minimum + ')'));
+    assert.equal(cli(1, css, '--high-contrast'), high);
+  }
+  writeFileSync(css, '@layer milpa.tokens { [data-theme="dark"][data-contrast="high"] { --text: #151515; } }');
+  cli(0, css);
+  assert.match(cli(1, '--high-contrast', css), /dark · high/);
+  writeFileSync(css, ':root { --bg: #000000aa; }');
+  assert.match(cli(1, css), /opaco/);
+  writeFileSync(recipe, '{"contrast":"high","palette":{"accentHue":55}}');
+  assert.match(cli(0, recipe), /light · high/);
+  writeFileSync(recipe, '{"palette":{"accentHue":361}}');
+  assert.match(cli(1, recipe), /accentHue/);
+  cli(2, '--contrast=aaa');
+} finally {
+  rmSync(dir, { recursive: true, force: true });
 }
 console.log('verify-theme.test: ALL PASS');

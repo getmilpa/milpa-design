@@ -2,7 +2,7 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "footer",
   "layer": "layout",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "status": "stable",
   "class": "mui-footer",
   "summary": "El mega footer — la línea de tierra que cierra la página: hairline superior, marca con mantra (slot __mantra: el tagline PROPIO del producto que consume el layout — opcional, no hardcodeado a Milpa; el propio Milpa lo llena con 'Siembra módulos, cosecha aplicaciones.' en español, pero cualquier otro producto pone el suyo, en su propio idioma) y columnas de links silenciosos sobre var(--bg). margin-block-start auto lo empuja al fondo cuando el wrapper (.mui-page o el body) es flex column con min-height 100dvh. La grilla usa tracks auto-fit de 9rem y la marca ocupa 2 (grid-column: span 2) — el spec de grid no admite fr junto a repeat(auto-fit) en una misma lista de tracks, así que 'brand 2fr' se logra por span: mismo resultado visual. ≤880px cae a una columna con la marca arriba (mismo breakpoint que el drawer de mui-docs).",
@@ -45,7 +45,12 @@
     "--space-10",
     "--space-16",
     "--dur-fast",
-    "--ease-standard"
+    "--ease-standard",
+    "--container-wide",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset"
   ],
   "a11y": {
     "element": "<footer> hijo directo del body (o de .mui-page) expone el landmark contentinfo gratis. Cada columna de links: <nav aria-labelledby={id del __heading}> envolviendo heading + ul — varios nav distinguibles por label; el __heading puede ser <h2> si la jerarquía de la página lo admite, o <p> con el nav etiquetado",
@@ -65,12 +70,15 @@
   },
   "motion": {
     "transitions": "color de los links: --dur-fast --ease-standard; el subrayado aparece sin animar",
-    "reducedMotion": "contrato global de milpa-motion.css: la transición de color cae a 1ms — el hover sobrevive congelado (color final + subrayado inmediatos)"
+    "reducedMotion": "Los cambios de estilo se aplican al instante y conservan el estado final.",
+    "patterns": [
+      "feedback"
+    ]
   },
   "examples": [
     {
       "title": "Mega footer: brand + dos columnas + legal",
-      "html": "<footer class=\"mui-footer\"><div class=\"mui-footer__grid\"><div class=\"mui-footer__brand\"><a href=\"/\"><!-- wordmark Grano SVG + Milpa --></a><p class=\"mui-footer__mantra\">Siembra módulos, cosecha aplicaciones.</p></div><nav aria-labelledby=\"ft-producto\"><p class=\"mui-footer__heading\" id=\"ft-producto\">Producto</p><ul class=\"mui-footer__links\"><li><a href=\"/docs\">Documentación</a></li><li><a href=\"/docs/0.2/tokens\">Tokens</a></li><li><a href=\"/changelog\">Changelog</a></li></ul></nav><nav aria-labelledby=\"ft-comunidad\"><p class=\"mui-footer__heading\" id=\"ft-comunidad\">Comunidad</p><ul class=\"mui-footer__links\"><li><a href=\"https://github.com/milpa\">GitHub</a></li><li><a href=\"/contribuir\">Contribuir</a></li></ul></nav></div><div class=\"mui-footer__legal\"><p>© 2026 Milpa — Apache-2.0</p><p><a href=\"/privacidad\">Privacidad</a></p></div></footer>"
+      "html": "<footer class=\"mui-footer\"><div class=\"mui-footer__grid\"><div class=\"mui-footer__brand\"><a href=\"/\">Milpa</a><p class=\"mui-footer__mantra\">Siembra módulos, cosecha aplicaciones.</p></div><nav aria-labelledby=\"ft-producto\"><p class=\"mui-footer__heading\" id=\"ft-producto\">Producto</p><ul class=\"mui-footer__links\"><li><a href=\"/docs\">Documentación</a></li><li><a href=\"/docs/0.2/tokens\">Tokens</a></li><li><a href=\"/changelog\">Changelog</a></li></ul></nav><nav aria-labelledby=\"ft-comunidad\"><p class=\"mui-footer__heading\" id=\"ft-comunidad\">Comunidad</p><ul class=\"mui-footer__links\"><li><a href=\"https://github.com/milpa\">GitHub</a></li><li><a href=\"/contribuir\">Contribuir</a></li></ul></nav></div><div class=\"mui-footer__legal\"><p>© 2026 Milpa — Apache-2.0</p><p><a href=\"/privacidad\">Privacidad</a></p></div></footer>"
     }
   ]
 }

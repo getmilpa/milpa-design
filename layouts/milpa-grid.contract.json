@@ -1,0 +1,70 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "grid",
+  "layer": "layout",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-grid",
+  "summary": "Cuadrícula adaptable al ancho de su contenedor, con límite de columnas opcional.",
+  "element": [
+    "div"
+  ],
+  "anatomy": {
+    "root": ".mui-grid distribuye los hijos directos. --min-col define el mínimo deseado y cede ante un contenedor más estrecho."
+  },
+  "variants": {
+    "size": {
+      "none": ".mui-grid--none · 0",
+      "xs": ".mui-grid--xs · --space-1",
+      "sm": ".mui-grid--sm · --space-2",
+      "md": ".mui-grid · --space-4 por defecto",
+      "lg": ".mui-grid--lg · --space-6",
+      "xl": ".mui-grid--xl · --space-8"
+    },
+    "columns": {
+      "attribute": "data-cols",
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "auto"
+      ],
+      "default": "auto ajusta las columnas a los hijos. Un número fija el máximo."
+    }
+  },
+  "states": {
+    "hidden": "[hidden] retira una pieza o la cuadrícula completa."
+  },
+  "tokens": [
+    "--space-4",
+    "--space-1",
+    "--space-2",
+    "--space-6",
+    "--space-8",
+    "--min-col"
+  ],
+  "a11y": {
+    "element": "div",
+    "keyboard": [
+      "El contenedor no recibe foco. Tab recorre los controles en el orden del documento."
+    ],
+    "aria": [
+      "Conservar ul y li al enumerar resultados. No añadir role=\"grid\" a una colección de lectura."
+    ]
+  },
+  "motion": {
+    "transitions": "data-motion=\"stagger\" escalona los hijos con data-milpa-key. animateMorph puede desplazar los nodos conservados al reordenar.",
+    "reducedMotion": "Las filas aparecen y cambian de lugar de inmediato.",
+    "patterns": [
+      "stagger",
+      "reorder"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Tres servicios",
+      "html": "<div class=\"mui-grid mui-grid--lg\" data-cols=\"3\"><article>Entrenamiento</article><article>Nutrición</article><article>Recuperación</article></div>"
+    }
+  ]
+}

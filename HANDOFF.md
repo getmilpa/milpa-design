@@ -7,17 +7,35 @@
 
 Este es el **design + motion system** de [Milpa](https://milpa.lat) (el framework PHP modular
 IA-native, CLI `coa`). Vive en su **propio repo/paquete** (`@milpa/design`) porque tiene otra
-cadencia y otro stack (Node / Style Dictionary / Storybook) que el core PHP. **Divergir para
+cadencia y otro stack (Node, DTCG y pruebas de navegador) que el core PHP. **Divergir para
 converger:** el framework y el DS avanzan en paralelo y se reencuentran en una **versión publicada**.
 
-**La costura es un contrato, no un acople.** El DS *publica* dos cosas estables y versionadas:
-1. **Tokens** (`tokens/milpa-tokens.json`, DTCG) → salidas en `dist/`.
-2. **Contratos de componente** (`primitives/*.contract.json`) — spec legible por máquina de cada pieza.
+El paquete versiona los tokens, los contratos de las cuatro capas de piezas, las hojas
+de estilo y las referencias de tema y movimiento. El [catálogo](dist/component-catalog.json)
+indica dónde se encuentra cada contrato.
 
 El framework *consume* `@milpa/design@x.y.z`. **Nadie edita los internals del otro**; se cambian
 cosas vía bump semver + nota de compat. (Esto es Milpa aplicado a sí mismo: contract-first.)
 
-## 2. Estado actual (v0.8)
+## 2. Dynamic UI v2 · 0.10.0
+
+Empezar por [DYNAMIC-UI.md](DYNAMIC-UI.md). El paquete incluye 90 contratos de pieza,
+30 patrones de movimiento y cinco recetas. La demo en `proof/dynamic-ui-v2.html` usa
+datos locales. El runtime PHP dispone de entradas de ejemplo separadas para
+`component:define`, `screen:declare` y `ui:theme:set`.
+
+El builder de Live Web consume las cinco capas. En los repositorios de la familia
+queda alinear la salida de tokens de PHP y registrar nuevas opciones y primitivas.
+El informe de `npm run verify:live-web` lista las diferencias de inventario y valores
+respecto de la instalación local. Para exigir paridad con los 21 casos de
+[`theme-reference.json`](dist/theme-reference.json) se puede añadir la opción
+`--require-theme-parity`. El [traspaso a Live y Live Web](DYNAMIC-UI.md#entrega-a-live-y-live-web)
+documenta las opciones del renderer y los registros que debe incorporar el consumidor.
+
+### Antecedentes hasta 0.8
+
+El registro siguiente conserva las decisiones históricas. Para versiones posteriores
+consultá el [historial de cambios](CHANGELOG.md).
 
 ✅ **Paleta cerrada y verificada.** `oro` (primario/marca) + `olivo` (secundario / la milpa viva,
 OKLCH ~124°) + `tierra` (neutro); `cielo` = `info`. Dark-first. Tokens DTCG + salida CSS + preset
@@ -188,13 +206,20 @@ arquitectónicos aparte:
 
 ## 3. Cómo correr
 
-```bash
-npm install
-npm test               # 193 AA + governance (molde + @layer brace-walk + 68 contratos) + drift
-npm run proof          # sirve el repo en http://localhost:4321 (proof/*.html, landing/)
-npm run build          # genera dist/ + theme.contract.json desde tokens/milpa-tokens.json
-npm run verify:theme -- mi-skin.css   # valida un skin contra theme.contract.json
+```sh
+npm run build
+npm test
+npm run test:palettes
+npm run proof
+npm run proof:offline
+npm run verify:package
+npm run verify:theme -- --contrast=high
+npm run verify:live-web -- ../getmilpa-live-web
+npm run verify:runtime -- ../getmilpa-app-runtime
 ```
+
+Los dos últimos comandos requieren los repositorios PHP locales. Las pruebas
+de navegador y sus dependencias opcionales se explican en [la guía](DYNAMIC-UI.md).
 
 ## 4. Backlog priorizado (bite-size)
 

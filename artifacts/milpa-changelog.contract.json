@@ -9,7 +9,8 @@
   "element": [
     "section (raíz, con aria-label; cada __release como <article aria-labelledby> apuntando al heading de __version)"
   ],
-  "composes": [
+  "composes": ["badge"],
+  "compositionNotes": [
     "badge (slot __badges: .mui-badge--accent 'latest', --since, --deprecated, --experimental)"
   ],
   "anatomy": {
@@ -67,9 +68,12 @@
     "--space-5",
     "--space-6",
     "--space-10",
-    "--radius-xs"
+    "--radius-xs",
+    "--border-width",
+    "--border-style"
   ],
   "a11y": {
+    "keyboard": ["La estructura no necesita foco. Tab recorre los enlaces y controles presentes en el orden de lectura."],
     "element": "<section aria-label=\"Changelog\"> con cada release en <article aria-labelledby> → __version como heading real (h2/h3) y __type como heading un nivel abajo: el changelog entero es navegable por headings desde el AT. La fecha en <time datetime=\"YYYY-MM-DD\">",
     "aria": [
       "el tipo de cambio se comunica en TEXTO ('Added', 'Removed') — [data-type] solo tiñe el label, jamás lo sustituye",
@@ -79,8 +83,12 @@
     "contrast": "cuerpo: text-secondary ≥4.5 sobre bg y surface; fecha y marcadores text-muted ≥4.5; los cuatro colores de tipo (success/info/secondary-text/danger) ≥4.5 sobre bg y surface; BREAKING en danger ≥4.5 (todos pares en el gate). El code inline hereda text-secondary del ítem — ≥4.5 sobre su fondo var(--surface) (par en el gate). El riel border-subtle entre releases y el marco del code inline son decorativos: no portan semántica (precedente card/prose)."
   },
   "motion": {
-    "transitions": "ninguna — pieza estática",
-    "reducedMotion": "n/a (el contrato global de milpa-motion.css rige igual)"
+    "transitions": "Las versiones con clave pueden entrar en secuencia con data-motion=\"stagger\". Al cambiar de orden, usar animateMorph en la lista.",
+    "reducedMotion": "Las versiones se presentan en el orden definitivo y sin demoras.",
+    "patterns": [
+      "stagger",
+      "reorder"
+    ]
   },
   "examples": [
     {

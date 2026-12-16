@@ -44,9 +44,15 @@
     "--text-sm",
     "--weight-medium",
     "--leading-snug",
-    "--accent-text"
+    "--accent-text",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset",
+    "--space-10"
   ],
   "a11y": {
+    "aria": ["Usar nav con nombre propio e incluir el título de destino en el nombre de los enlaces."],
     "element": "envolver los dos .mui-pager__link en <nav aria-label> (p.ej. \"Paginación\") — landmark distinguible de otros nav de la página",
     "keyboard": [
       "cada .mui-pager__link es foco nativo (es un <a>); :focus-visible outline 2px var(--focus) offset 2px"
@@ -55,7 +61,10 @@
   },
   "motion": {
     "transitions": "border-color var(--dur-fast) var(--ease-standard) en __link:hover",
-    "reducedMotion": "contrato global de milpa-motion.css: la transición de color no produce movimiento — no requiere excepción"
+    "reducedMotion": "contrato global de milpa-motion.css: la transición de color no produce movimiento — no requiere excepción",
+    "patterns": [
+      "feedback"
+    ]
   },
   "examples": [
     {

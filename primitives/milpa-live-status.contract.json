@@ -1,0 +1,55 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "live-status",
+  "layer": "primitive",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-live-status",
+  "summary": "Estado breve y persistente de una operación. Reservar la región desde el primer render.",
+  "element": [
+    "div"
+  ],
+  "anatomy": {
+    "root": ".mui-live-status agrupa un mensaje y un indicador de actividad opcional."
+  },
+  "variants": {
+    "lines": "data-lines=\"2|3|4\" reserva ese mínimo de líneas antes del envío. Los textos más largos pueden crecer."
+  },
+  "states": {
+    "busy": "[aria-busy=\"true\"] indica una actualización. Retirarlo al terminar."
+  },
+  "tokens": [
+    "--space-2",
+    "--text-secondary",
+    "--text-sm",
+    "--leading-normal",
+    "--font-body",
+    "--focus-width",
+    "--accent",
+    "--radius-full",
+    "--dur-deliberate",
+    "--ease-linear"
+  ],
+  "a11y": {
+    "element": "div",
+    "keyboard": [
+      "No mover el foco al mensaje."
+    ],
+    "aria": [
+      "Usar role=\"status\" y aria-live=\"polite\". Para anunciar la espera durante el envío, aplicar aria-busy al área actualizada y dejar la región de anuncio fuera."
+    ]
+  },
+  "motion": {
+    "transitions": "El anillo gira con --dur-deliberate y curva lineal.",
+    "reducedMotion": "Anillo estático junto al texto.",
+    "patterns": [
+      "spin"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Confirmación",
+      "html": "<div class=\"mui-live-status\" role=\"status\" aria-live=\"polite\">Sesión guardada</div>"
+    }
+  ]
+}

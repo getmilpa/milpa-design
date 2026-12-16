@@ -1,0 +1,65 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "kv",
+  "layer": "component",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-kv",
+  "summary": "Lista de pares clave y valor para fichas de detalle, perfiles o recibos, con cifras tabulares y términos asociados.",
+  "element": [
+    "dl"
+  ],
+  "anatomy": {
+    "root": ".mui-kv contiene parejas de datos.",
+    "row": ".mui-kv__row agrupa un dt y su dd.",
+    "label": ".mui-kv__label nombra el campo.",
+    "value": ".mui-kv__value contiene el dato y su unidad."
+  },
+  "variants": {
+    "layout": {
+      "horizontal": ".mui-kv--horizontal alinea valores al final a partir de 18rem.",
+      "stacked": ".mui-kv--stacked mantiene etiquetas encima de los valores.",
+      "striped": ".mui-kv--striped alterna superficies entre filas visibles."
+    }
+  },
+  "states": {
+    "hidden": "Ocultar la pareja completa con [hidden] en la fila."
+  },
+  "tokens": [
+    "--text-sm",
+    "--leading-normal",
+    "--font-body",
+    "--space-1",
+    "--space-4",
+    "--space-2",
+    "--border-width",
+    "--border-subtle",
+    "--text-muted",
+    "--text",
+    "--space-3",
+    "--surface"
+  ],
+  "a11y": {
+    "element": "dl",
+    "keyboard": [
+      "El contenedor no recibe foco. Tab recorre los controles en el orden del documento."
+    ],
+    "aria": [
+      "Conservar dt y dd asociados. Las unidades y acciones deben tener nombres comprensibles fuera del contexto visual."
+    ]
+  },
+  "motion": {
+    "transitions": "data-motion=\"stagger\" escalona los hijos con data-milpa-key. animateMorph puede desplazar los nodos conservados al reordenar.",
+    "reducedMotion": "Las filas aparecen y cambian de lugar de inmediato.",
+    "patterns": [
+      "stagger",
+      "reorder"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Recibo",
+      "html": "<dl class=\"mui-kv mui-kv--horizontal mui-kv--striped\"><div class=\"mui-kv__row\"><dt class=\"mui-kv__label\">Sesiones</dt><dd class=\"mui-kv__value\">8</dd></div><div class=\"mui-kv__row\"><dt class=\"mui-kv__label\">Total</dt><dd class=\"mui-kv__value\">$960 MXN</dd></div></dl>"
+    }
+  ]
+}

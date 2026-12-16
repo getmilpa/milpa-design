@@ -113,6 +113,7 @@
       "--space-4",
       "--space-5",
       "--space-6",
+      "--space-7",
       "--space-8",
       "--space-10",
       "--space-12",
@@ -175,9 +176,11 @@
       "--focus-width",
       "--focus-offset",
       "--border-width",
+      "--min-col",
       "--container-max",
       "--container-narrow",
       "--container-wide",
+      "--control-min",
       "--header-h",
       "--sidebar-w",
       "--drawer-width",
@@ -193,7 +196,7 @@
   },
   "validation": {
     "hard": {
-      "contrast": "WCAG AA pairs (contrast.pairs), gated by threshold in dark+light"
+      "contrast": "Check pairs in dark and light. For morphs or high contrast also check morphPairs. Use high instead of min in high contrast."
     },
     "form": {
       "note": "Non-color tokens the skin sets are validated by FORM (type + non-empty), not by taste. Partial skins are valid.",
@@ -215,41 +218,60 @@
       "dark",
       "light"
     ],
+    "thresholds": {
+      "standard": {
+        "text": 4.5,
+        "muted": 4.5,
+        "ui": 3
+      },
+      "high": {
+        "text": 7,
+        "muted": 5.5,
+        "ui": 4.5
+      }
+    },
     "pairs": [
       {
         "fg": "--text",
         "bg": "--bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text-secondary",
         "bg": "--bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text-muted",
         "bg": "--bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 5.5
       },
       {
         "fg": "--text-secondary",
         "bg": "--surface",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text-muted",
         "bg": "--surface",
-        "min": 4.5
+        "min": 4.5,
+        "high": 5.5
       },
       {
         "fg": "--accent-text",
         "bg": "--bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text-on-accent",
         "bg": "--accent",
         "min": 4.5,
+        "high": 7,
         "themes": [
           "dark"
         ]
@@ -257,62 +279,74 @@
       {
         "fg": "--secondary-text",
         "bg": "--bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--on-secondary",
         "bg": "--secondary",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--success",
         "bg": "--bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--warning",
         "bg": "--bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--danger",
         "bg": "--bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--on-danger",
         "bg": "--danger",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--info",
         "bg": "--bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--border",
         "bg": "--bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--border-strong",
         "bg": "--bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--focus",
         "bg": "--bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--accent",
         "bg": "--bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--text-on-accent",
         "bg": "--accent-hover",
         "min": 4.5,
+        "high": 7,
         "themes": [
           "dark"
         ]
@@ -321,6 +355,7 @@
         "fg": "--text-on-accent",
         "bg": "--accent-active",
         "min": 4.5,
+        "high": 7,
         "themes": [
           "dark"
         ]
@@ -328,394 +363,1194 @@
       {
         "fg": "--on-secondary",
         "bg": "--secondary-hover",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--on-secondary",
         "bg": "--secondary-active",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--on-danger",
         "bg": "--danger-hover",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--on-danger",
         "bg": "--danger-active",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--border-strong",
         "bg": "--surface",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--focus",
         "bg": "--surface",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--text",
         "bg": "--surface",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--accent",
         "bg": "--surface",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--accent-text",
         "bg": "--surface",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--secondary-text",
         "bg": "--surface",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--success",
         "bg": "--surface",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--warning",
         "bg": "--surface",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--danger",
         "bg": "--surface",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--info",
         "bg": "--surface",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--accent-text",
         "bg": "--accent-subtle",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--secondary-text",
         "bg": "--secondary-subtle",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text",
         "bg": "--accent-subtle",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--accent",
         "bg": "--accent-subtle",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--text-secondary",
         "bg": "--surface-raised",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text",
         "bg": "--surface-raised",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--success",
         "bg": "--success-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--warning",
         "bg": "--warning-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--danger",
         "bg": "--danger-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--info",
         "bg": "--info-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--accent-active",
         "bg": "--accent-subtle",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--accent",
         "bg": "--surface-raised",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--success",
         "bg": "--surface-raised",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--warning",
         "bg": "--surface-raised",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--danger",
         "bg": "--surface-raised",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--text",
         "bg": "--success-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text",
         "bg": "--warning-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text",
         "bg": "--danger-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text",
         "bg": "--info-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text-secondary",
         "bg": "--success-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text-secondary",
         "bg": "--warning-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text-secondary",
         "bg": "--danger-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text-secondary",
         "bg": "--info-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--border-strong",
         "bg": "--success-bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--border-strong",
         "bg": "--warning-bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--border-strong",
         "bg": "--danger-bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--border-strong",
         "bg": "--info-bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--text",
         "bg": "--overlay",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text-secondary",
         "bg": "--overlay",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--success",
         "bg": "--overlay",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--warning",
         "bg": "--overlay",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--danger",
         "bg": "--overlay",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--info",
         "bg": "--overlay",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--secondary",
         "bg": "--overlay",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--accent",
         "bg": "--overlay",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--syntax-text",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--syntax-keyword",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--syntax-string",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--syntax-comment",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--syntax-function",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--syntax-number",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--syntax-punctuation",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--syntax-variable",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--syntax-tag",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--syntax-attribute",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text-secondary",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--text-muted",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 5.5
       },
       {
         "fg": "--secondary-text",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--border-strong",
         "bg": "--syntax-bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--success",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--danger",
         "bg": "--syntax-bg",
-        "min": 4.5
+        "min": 4.5,
+        "high": 7
       },
       {
         "fg": "--focus",
         "bg": "--syntax-bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--viz-1",
         "bg": "--bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--viz-2",
         "bg": "--bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--viz-3",
         "bg": "--bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--viz-4",
         "bg": "--bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--viz-5",
         "bg": "--bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--viz-6",
         "bg": "--bg",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--viz-1",
         "bg": "--surface",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--viz-2",
         "bg": "--surface",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--viz-3",
         "bg": "--surface",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--viz-4",
         "bg": "--surface",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--viz-5",
         "bg": "--surface",
-        "min": 3
+        "min": 3,
+        "high": 4.5
       },
       {
         "fg": "--viz-6",
         "bg": "--surface",
-        "min": 3
+        "min": 3,
+        "high": 4.5
+      }
+    ],
+    "morphPairs": [
+      {
+        "fg": "--text-muted",
+        "bg": "--surface-raised",
+        "min": 4.5,
+        "high": 5.5
+      },
+      {
+        "fg": "--text-muted",
+        "bg": "--overlay",
+        "min": 4.5,
+        "high": 5.5
+      },
+      {
+        "fg": "--accent-text",
+        "bg": "--surface-raised",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--accent-text",
+        "bg": "--overlay",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--secondary-text",
+        "bg": "--surface-raised",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--secondary-text",
+        "bg": "--overlay",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--success",
+        "bg": "--surface-raised",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--success",
+        "bg": "--overlay",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--warning",
+        "bg": "--surface-raised",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--warning",
+        "bg": "--overlay",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--danger",
+        "bg": "--surface-raised",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--danger",
+        "bg": "--overlay",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--info",
+        "bg": "--surface-raised",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--info",
+        "bg": "--overlay",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--border",
+        "bg": "--surface",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--border",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--border",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--border-strong",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--border-strong",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--focus",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--focus",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--secondary",
+        "bg": "--bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--secondary",
+        "bg": "--surface",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--secondary",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--text-on-accent",
+        "bg": "--accent",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--text-on-accent",
+        "bg": "--accent-hover",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--text-on-accent",
+        "bg": "--accent-active",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--text-secondary",
+        "bg": "--accent-subtle",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--text-secondary",
+        "bg": "--secondary-subtle",
+        "min": 4.5,
+        "high": 7
+      },
+      {
+        "fg": "--text-muted",
+        "bg": "--accent-subtle",
+        "min": 4.5,
+        "high": 5.5
+      },
+      {
+        "fg": "--text-muted",
+        "bg": "--secondary-subtle",
+        "min": 4.5,
+        "high": 5.5
+      },
+      {
+        "fg": "--secondary-border",
+        "bg": "--secondary-subtle",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--focus",
+        "bg": "--accent-subtle",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--focus",
+        "bg": "--secondary-subtle",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--success-border",
+        "bg": "--success-bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--focus",
+        "bg": "--success-bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--warning-border",
+        "bg": "--warning-bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--focus",
+        "bg": "--warning-bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--danger-border",
+        "bg": "--danger-bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--focus",
+        "bg": "--danger-bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--info-border",
+        "bg": "--info-bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--focus",
+        "bg": "--info-bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-1",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-1",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-1-active",
+        "bg": "--bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-1-active",
+        "bg": "--surface",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-1-active",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-1-active",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-2",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-2",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-2-active",
+        "bg": "--bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-2-active",
+        "bg": "--surface",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-2-active",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-2-active",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-3",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-3",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-3-active",
+        "bg": "--bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-3-active",
+        "bg": "--surface",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-3-active",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-3-active",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-4",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-4",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-4-active",
+        "bg": "--bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-4-active",
+        "bg": "--surface",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-4-active",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-4-active",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-5",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-5",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-5-active",
+        "bg": "--bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-5-active",
+        "bg": "--surface",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-5-active",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-5-active",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-6",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-6",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-6-active",
+        "bg": "--bg",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-6-active",
+        "bg": "--surface",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-6-active",
+        "bg": "--surface-raised",
+        "min": 3,
+        "high": 4.5
+      },
+      {
+        "fg": "--viz-6-active",
+        "bg": "--overlay",
+        "min": 3,
+        "high": 4.5
       }
     ]
+  },
+  "safeThemeMorph": {
+    "schema": "https://milpa.lat/schemas/safe-theme-morph.v1.json",
+    "axes": {
+      "mode": [
+        "dark",
+        "light"
+      ],
+      "density": [
+        "comfortable",
+        "compact",
+        "spacious"
+      ],
+      "contrast": [
+        "standard",
+        "high"
+      ],
+      "palette": {
+        "accentHue": {
+          "min": 0,
+          "max": 360,
+          "default": 85
+        },
+        "accentChroma": [
+          "balanced",
+          "muted",
+          "vivid"
+        ],
+        "neutralTint": [
+          "warm",
+          "neutral",
+          "cool"
+        ]
+      },
+      "geometry": {
+        "radius": [
+          "subtle",
+          "none",
+          "rounded",
+          "pill"
+        ],
+        "borderWeight": [
+          "regular",
+          "hairline",
+          "strong"
+        ]
+      },
+      "typography": {
+        "fontPreset": [
+          "grotesk-mono",
+          "system-sans",
+          "editorial-serif"
+        ],
+        "scale": [
+          "md",
+          "sm",
+          "lg"
+        ]
+      },
+      "chrome": {
+        "navStyle": [
+          "sidebar",
+          "rail",
+          "topbar"
+        ],
+        "reducedMotion": [
+          false,
+          true
+        ]
+      }
+    },
+    "defaults": {
+      "mode": "dark",
+      "density": "comfortable",
+      "contrast": "standard",
+      "palette": {
+        "accentHue": 85,
+        "accentChroma": "balanced",
+        "neutralTint": "warm"
+      },
+      "geometry": {
+        "radius": "subtle",
+        "borderWeight": "regular"
+      },
+      "typography": {
+        "fontPreset": "grotesk-mono",
+        "scale": "md"
+      },
+      "chrome": {
+        "navStyle": "sidebar",
+        "reducedMotion": false
+      }
+    },
+    "recipes": [
+      {
+        "id": "tierra-oro",
+        "name": "Tierra & Oro",
+        "spec": {
+          "mode": "dark",
+          "density": "comfortable",
+          "contrast": "standard",
+          "palette": {
+            "accentHue": 85,
+            "accentChroma": "balanced",
+            "neutralTint": "warm"
+          },
+          "geometry": {
+            "radius": "subtle",
+            "borderWeight": "regular"
+          },
+          "typography": {
+            "fontPreset": "grotesk-mono",
+            "scale": "md"
+          },
+          "chrome": {
+            "navStyle": "sidebar",
+            "reducedMotion": false
+          }
+        }
+      },
+      {
+        "id": "cal-olivo",
+        "name": "Cal & Olivo",
+        "spec": {
+          "mode": "light",
+          "density": "comfortable",
+          "contrast": "standard",
+          "palette": {
+            "accentHue": 115,
+            "accentChroma": "muted",
+            "neutralTint": "warm"
+          },
+          "geometry": {
+            "radius": "subtle",
+            "borderWeight": "regular"
+          },
+          "typography": {
+            "fontPreset": "editorial-serif",
+            "scale": "lg"
+          },
+          "chrome": {
+            "navStyle": "topbar",
+            "reducedMotion": false
+          }
+        }
+      },
+      {
+        "id": "obsidiana-alta",
+        "name": "Obsidiana Alta",
+        "spec": {
+          "mode": "dark",
+          "density": "compact",
+          "contrast": "high",
+          "palette": {
+            "accentHue": 225,
+            "accentChroma": "vivid",
+            "neutralTint": "cool"
+          },
+          "geometry": {
+            "radius": "none",
+            "borderWeight": "strong"
+          },
+          "typography": {
+            "fontPreset": "system-sans",
+            "scale": "sm"
+          },
+          "chrome": {
+            "navStyle": "rail",
+            "reducedMotion": false
+          }
+        }
+      },
+      {
+        "id": "nopal",
+        "name": "Nopal",
+        "spec": {
+          "mode": "dark",
+          "density": "comfortable",
+          "contrast": "standard",
+          "palette": {
+            "accentHue": 350,
+            "accentChroma": "vivid",
+            "neutralTint": "neutral"
+          },
+          "geometry": {
+            "radius": "none",
+            "borderWeight": "regular"
+          },
+          "typography": {
+            "fontPreset": "grotesk-mono",
+            "scale": "md"
+          },
+          "chrome": {
+            "navStyle": "sidebar",
+            "reducedMotion": false
+          }
+        }
+      },
+      {
+        "id": "cristal",
+        "name": "Cristal",
+        "spec": {
+          "mode": "light",
+          "density": "spacious",
+          "contrast": "standard",
+          "palette": {
+            "accentHue": 265,
+            "accentChroma": "balanced",
+            "neutralTint": "cool"
+          },
+          "geometry": {
+            "radius": "rounded",
+            "borderWeight": "hairline"
+          },
+          "typography": {
+            "fontPreset": "system-sans",
+            "scale": "md"
+          },
+          "chrome": {
+            "navStyle": "sidebar",
+            "reducedMotion": false
+          }
+        }
+      }
+    ],
+    "attributes": {
+      "mode": "data-theme",
+      "density": "data-density",
+      "contrast": "data-contrast",
+      "chrome.navStyle": "data-nav-style",
+      "chrome.reducedMotion": "data-reduced-motion"
+    },
+    "derivation": {
+      "reference": "tokens/theme-morph.mjs",
+      "vectors": "dist/theme-reference.json",
+      "secondaryHue": "115 + 3 * sin(accentHue * pi / 180)",
+      "successHue": 150,
+      "minHueDistance": 30,
+      "primaryLight": "ghost",
+      "generatedMutedHigh": 7,
+      "glass": "neutralTint=cool and borderWeight=hairline",
+      "density": {
+        "compact": 0.8,
+        "comfortable": 1,
+        "spacious": 1.25
+      },
+      "scale": {
+        "sm": 0.92,
+        "md": 1,
+        "lg": 1.08
+      }
+    }
   },
   "invariants": [
     "reduced-motion parity: every animated affordance has a non-animated equivalent (see motion/milpa-motion.css contract)",

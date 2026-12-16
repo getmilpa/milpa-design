@@ -1,0 +1,84 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "timeline",
+  "layer": "component",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-timeline",
+  "summary": "Historial cronológico de acciones, con fecha, persona y estado semántico.",
+  "element": [
+    "ol"
+  ],
+  "composes": [
+    "badge"
+  ],
+  "anatomy": {
+    "root": ".mui-timeline en orden de lectura.",
+    "item": ".mui-timeline__item identifica un evento con data-milpa-key estable.",
+    "node": ".mui-timeline__node es el indicador decorativo.",
+    "content": ".mui-timeline__content agrupa la descripción.",
+    "time": ".mui-timeline__time es un time con datetime completo.",
+    "actor": ".mui-timeline__actor identifica la persona o el agente."
+  },
+  "variants": {
+    "tone": {
+      "attribute": "data-tone",
+      "values": [
+        "success",
+        "warning",
+        "danger",
+        "info"
+      ]
+    }
+  },
+  "states": {
+    "hidden": "[hidden] excluye eventos sin alterar su orden."
+  },
+  "tokens": [
+    "--text",
+    "--text-sm",
+    "--leading-normal",
+    "--font-body",
+    "--space-4",
+    "--space-1",
+    "--space-3",
+    "--space-5",
+    "--border-width",
+    "--border-subtle",
+    "--radius-full",
+    "--accent",
+    "--success",
+    "--warning",
+    "--danger",
+    "--info",
+    "--weight-semibold",
+    "--text-xs",
+    "--font-mono",
+    "--text-muted",
+    "--dur-fast",
+    "--ease-standard"
+  ],
+  "a11y": {
+    "element": "ol",
+    "keyboard": [
+      "El contenedor no recibe foco. Tab recorre los controles en el orden del documento."
+    ],
+    "aria": [
+      "Nombrar la lista y ocultar el nodo decorativo con aria-hidden. Expresar el estado en texto. Reservar role=\"status\" para novedades breves."
+    ]
+  },
+  "motion": {
+    "transitions": "data-motion=\"stagger\" escalona los hijos con data-milpa-key. animateMorph puede desplazar los nodos conservados al reordenar.",
+    "reducedMotion": "Las filas aparecen y cambian de lugar de inmediato.",
+    "patterns": [
+      "stagger",
+      "reorder"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Actividad auditada",
+      "html": "<ol class=\"mui-timeline\" aria-label=\"Historial\"><li class=\"mui-timeline__item\" data-milpa-key=\"evt-42\"><span class=\"mui-timeline__node\" data-tone=\"success\" aria-hidden=\"true\"></span><div class=\"mui-timeline__content\"><time class=\"mui-timeline__time\" datetime=\"2026-12-16T09:30:00-06:00\">09:30</time> <span class=\"mui-timeline__actor\">Ana</span> confirmó la sesión <span class=\"mui-badge mui-badge--success\">Confirmada</span></div></li></ol>"
+    }
+  ]
+}

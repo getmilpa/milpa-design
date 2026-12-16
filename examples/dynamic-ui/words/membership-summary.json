@@ -1,0 +1,41 @@
+{
+  "name": "membership-summary",
+  "summary": "Resumen mensual de una membresía con precio en MXN y aviso condicional de renovación.",
+  "inputs": {
+    "plan": { "type": "string" },
+    "monthly": { "type": "number" },
+    "state": { "type": "string", "enum": ["active", "expired"], "default": "active" }
+  },
+  "composition": {
+    "type": "stack",
+    "props": {
+      "gap": "md",
+      "children": [
+        {
+          "type": "metric-card",
+          "props": {
+            "title": "$plan",
+            "value": { "$bind": "monthly", "format": "currency", "options": { "currency": "MXN" } }
+          }
+        },
+        { "type": "status-label", "props": { "state": "$state" } },
+        {
+          "type": "callout",
+          "visibleWhen": { "eq": [{ "var": "state" }, "expired"] },
+          "props": { "tone": "warning", "title": "Renovación pendiente", "body": "Consulta en recepción las fechas de renovación." }
+        },
+        {
+          "type": "tabs",
+          "props": {
+            "variant": "pill",
+            "activeTab": "schedule",
+            "tabs": [
+              { "id": "schedule", "label": "Horario", "content": "Lunes a sábado de 7 a 20 h." },
+              { "id": "contact", "label": "Atención", "content": "Recepción de la Academia del Parque." }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

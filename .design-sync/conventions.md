@@ -1,6 +1,8 @@
 # Milpa Design — how to build with it (read this first)
 
-**This is a CSS-only design system. There are NO React components.** `window.MilpaDesign` exports only `motion` (a GSAP timing config) — ignore the generated "Components are then available at `window.MilpaDesign.*`" boilerplate below; there is nothing to import or mount. Build every screen from plain JSX elements (`<button>`, `<div>`, `<section>`, `<dialog>`, `<table>`…) carrying Milpa's `mui-*` classes. Never invent a class name: every valid one is documented in `guidelines/milpa-contracts/` (one doc per component, with verbatim HTML examples) — start at `guidelines/milpa-contracts/catalog.md`.
+**Build Milpa screens with semantic HTML or JSX and the supplied CSS classes.** The package provides no React components. The converter's automatic mount instructions can be ignored. Look up class names, anatomy, states and examples in `guidelines/milpa-contracts/catalog.md`. The motion entry supplies optional JavaScript helpers for the host.
+
+Follow **Composes** to find related pieces by contract name. **Composition notes** explain their intended placement. Pick the parts the view needs and check the host application's registered types before declaring a live screen.
 
 ## Setup (mandatory)
 
@@ -14,18 +16,29 @@ One family per component (`.mui-btn`, `.mui-card`…); parts use `__` (`.mui-car
 
 | need | classes |
 |---|---|
-| layout | `.mui-container` (`--narrow`, `--wide`) · `.mui-section` (`--tight`, `--flush`; `__kicker`, `__title`, `__lede`) · `.mui-stack` (`--sm`, `--lg`) · `.mui-cluster` (`--sm`, `--lg`) |
+| layout | `.mui-container` (`--narrow`, `--wide`) · `.mui-section` (`--tight`, `--flush`; `__kicker`, `__title`, `__lede`) · `.mui-stack` and `.mui-cluster` (`--none`, `--xs`, `--sm`, default md, `--lg`, `--xl`) · `.mui-grid` (`data-cols`) · `.mui-split` (`data-ratio`) |
 | actions | `.mui-btn` + `--primary` (ONE per view) / `--secondary` / `--subtle` / `--danger` / `--ghost`; sizes `--sm` `--lg`; `--icon` (needs `aria-label`), `--full` |
 | surfaces | `.mui-card` (`--raised`, `--compact`, `--interactive`; `__header` `__title` `__body` `__footer` `__media`) |
 | forms | `.mui-field` (`__label` `__hint` `__error` `__required`; `--row`) wrapping `.mui-input` / `.mui-select` / `.mui-textarea` / `.mui-checkbox` / `.mui-radio` / `.mui-switch` (`--sm` `--lg` on input/select) |
-| status | `.mui-badge` (`--accent` `--secondary` `--success` `--warning` `--danger` `--info` `--dot`) · `.mui-alert` (`--info` `--success` `--warning` `--danger`; `__icon` `__content` `__title` `__desc` `__actions` `__dismiss`) |
-| data | `.mui-table` (`--compact`; `__num` `__lead` `__actions` `__sort` `__check`) inside `.mui-table-wrap` · `.mui-stat` (`__label` `__value` `__delta` + `--up`/`--down`) · `.mui-empty` · `.mui-skeleton` · `.mui-progress` |
-| nav | `.mui-tabs` (`__tab` `__panel`; `--pill`) · `.mui-breadcrumbs` · `.mui-pagination` · `.mui-sidebar` (`__nav` `__section` `__item`) · `.mui-topbar` |
+| status | `.mui-badge` (`--sm` `--lg` `--accent` `--secondary` `--success` `--warning` `--danger` `--info` `--dot`) · `.mui-alert` (`--info` `--success` `--warning` `--danger`; `__icon` `__content` `__title` `__desc` `__actions` `__dismiss`) |
+| data | `.mui-table` (`--compact`; `__num` `__lead` `__actions` `__sort` `__check`) inside `.mui-table-wrap` · `.mui-stat` (`__label` `__value` `__delta` + `--up`/`--down`/`--flat`) · `.mui-empty` · `.mui-skeleton` · `.mui-progress` |
+| nav | `.mui-tabs` (`__tab` `__panel`, `--pill`, `--sm`, `aria-orientation="vertical"`) · `.mui-breadcrumbs` · `.mui-pagination` · `.mui-sidebar` (`__nav` `__section` `__item` `__nest` `__more`) · `.mui-topbar` |
 | overlays | `<dialog class="mui-modal">` (`__header` `__title` `__body` `__footer`; `--danger`) · `<dialog class="mui-drawer">` (`--start`, `--docked`) — open with `showModal()` · `.mui-menu` · `.mui-toast` · `.mui-tooltip` |
-| marketing | `.mui-header` (`__brand` `__nav` `__actions`; `--overlay`) · `.mui-hero` (`__kicker` `__title` `__tagline` `__sub` `__cta` `__meta` `__media`; `--center`) · `.mui-feature-grid` · `.mui-pricing` · `.mui-faq` · `.mui-testimonial` · `.mui-cta-band` · `.mui-footer` |
+| marketing | `.mui-header` (`__brand` `__nav` `__actions`; `--overlay`) · `.mui-hero` (`__kicker` `__title` `__tagline` `__sub` `__cta` `__meta` `__media`, `--center`, `--showcase`) · `.mui-feature-grid` · `.mui-pricing` (`--horizontal`) · `.mui-faq` · `.mui-testimonial` · `.mui-cta-band` · `.mui-footer` |
 | content | `.mui-prose` (rich text; `.mui-not-prose` opts out) · `.mui-code` · `.mui-code-group` · `.mui-terminal` · `.mui-callout` · `.mui-quote` · `.mui-steps` · `.mui-chart` |
+| live updates | `.mui-live-status` with `role="status"` · `.mui-live-error` with `role="alert"` · set `aria-busy` on the region being updated |
+| selection | `.mui-chip` · `.mui-segmented` · `details.mui-disclosure` · `.mui-filter-bar` |
+| operations | `.mui-kv` · `.mui-kpi-strip` · `.mui-board` · `.mui-state-track` · `.mui-timeline` |
+| scheduling | `.mui-calendar` · `.mui-agenda` · `meter.mui-meter` for capacity |
+| publishing | `.mui-entry` · `.mui-thread` · `.mui-product-card` · `.mui-price` |
 
-## Your own layout glue: tokens only
+## Dynamic screens and motion
+
+Consult `guidelines/milpa-contracts/motion.md` for triggers, timings and reduced-motion behavior. Use `data-motion="enter"` on new content, `data-motion="change"` on an updated value and `data-motion="stagger"` on a short list at first mount. Keep a stable `data-milpa-key` on each child. The optional `animateMorph` helper wraps a synchronous DOM mutation. Keep focus, keyboard behavior and announcements independent from animation.
+
+Use `data-density`, `data-contrast`, `data-nav-style` and `data-reduced-motion` alongside `data-theme`. Always honor reduced motion from either the device or the app. When targeting a Milpa runtime, consult its registered types before composing a screen.
+
+## Your own layout glue with tokens
 
 For anything no class covers, write inline styles or a few CSS rules using `var(--*)` — never hard-coded colors, px spacing or font names:
 

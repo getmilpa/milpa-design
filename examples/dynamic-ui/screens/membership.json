@@ -1,0 +1,8 @@
+{
+  "name": "membership",
+  "type": "membership-summary",
+  "props": {
+    "plan": "Ritmo · Cuota mensual",
+    "monthly": 840
+  }
+}

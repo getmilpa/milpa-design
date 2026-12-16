@@ -36,7 +36,11 @@
     "--space-2",
     "--space-3",
     "--dur-fast",
-    "--ease-standard"
+    "--ease-standard",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset"
   ],
   "a11y": {
     "element": "cada thumb es <button type=\"button\"> nativo con aria-label que nombra la vista (\"Ver imagen 2: espalda\"); su img interno con alt=\"\" (el label ya la nombra)",
@@ -58,7 +62,11 @@
   },
   "motion": {
     "transitions": "__thumb: opacity y border-color en --dur-fast --ease-standard",
-    "reducedMotion": "contrato global (1ms): el cambio queda instantáneo — reposo .75 y activa 1 son ESTADOS, no animación: nada se pierde congelado"
+    "reducedMotion": "El cambio de selección es inmediato. La opacidad final sigue indicando la imagen activa.",
+    "patterns": [
+      "feedback",
+      "select"
+    ]
   },
   "examples": [
     {

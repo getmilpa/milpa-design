@@ -1,0 +1,80 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "thread",
+  "layer": "component",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-thread",
+  "summary": "Hilo de conversación para foros, preguntas o comentarios, con respuestas anidadas y acciones por mensaje.",
+  "element": [
+    "ol"
+  ],
+  "composes": [
+    "byline",
+    "prose",
+    "badge",
+    "button",
+    "disclosure"
+  ],
+  "anatomy": {
+    "root": ".mui-thread contiene una lista ordenada con una clave estable por hijo.",
+    "item": ".mui-thread__item en li agrupa mensaje y posibles respuestas.",
+    "post": ".mui-thread__post en article con id estable.",
+    "header": ".mui-thread__header reúne autor, fecha y estado.",
+    "permalink": ".mui-thread__permalink enlaza al mensaje o a su padre.",
+    "body": ".mui-thread__body contiene el texto ya autorizado para lectura.",
+    "actions": ".mui-thread__actions contiene botones de respuesta o moderación.",
+    "replies": ".mui-thread__replies en ol anidada con sangría acotada."
+  },
+  "variants": {},
+  "states": {
+    "accepted": "data-accepted=\"true\" marca una respuesta. Escribir también Respuesta aceptada.",
+    "removed": "data-state=\"removed\" acompaña al texto de sustitución. El cuerpo retirado no viaja en el HTML.",
+    "closed": "El servidor entrega las acciones disponibles y el aviso de cierre. No crear ciclos en component:define."
+  },
+  "tokens": [
+    "--space-4",
+    "--border-width",
+    "--border-subtle",
+    "--space-3",
+    "--header-h",
+    "--text",
+    "--accent",
+    "--space-1",
+    "--space-2",
+    "--text-secondary",
+    "--text-sm",
+    "--leading-normal",
+    "--text-muted",
+    "--focus-width",
+    "--success",
+    "--accent-text",
+    "--text-xs",
+    "--font-mono",
+    "--focus",
+    "--focus-offset"
+  ],
+  "a11y": {
+    "element": "ol",
+    "keyboard": [
+      "Tab recorre enlaces y acciones. Al responder, enfocar el campo. Al cancelar, regresar al botón correspondiente."
+    ],
+    "aria": [
+      "Nombrar el mensaje por su autor y fecha. Enlazar al padre si la profundidad es alta. Anunciar sólo los mensajes nuevos en un estado separado."
+    ]
+  },
+  "motion": {
+    "transitions": "data-motion=\"stagger\" escalona los hijos con data-milpa-key. animateMorph puede desplazar los nodos conservados al reordenar.",
+    "reducedMotion": "Las filas aparecen y cambian de lugar de inmediato.",
+    "patterns": [
+      "stagger",
+      "reorder"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Respuesta aceptada",
+      "html": "<ol class=\"mui-thread\" aria-label=\"Comentarios\"><li class=\"mui-thread__item\" data-milpa-key=\"c4\"><article id=\"c4\" class=\"mui-thread__post\" data-accepted=\"true\" aria-labelledby=\"meta4\"><header class=\"mui-thread__header\" id=\"meta4\">Luz <a href=\"#c4\" class=\"mui-thread__permalink\"><time datetime=\"2026-12-16\">16 dic</time></a> <span class=\"mui-badge\">Respuesta aceptada</span></header><div class=\"mui-thread__body\">Abren a las ocho.</div><footer class=\"mui-thread__actions\"><button type=\"button\" class=\"mui-btn\">Responder</button></footer></article></li></ol>"
+    }
+  ]
+}

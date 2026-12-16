@@ -1,0 +1,54 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "kpi-strip",
+  "layer": "component",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-kpi-strip",
+  "summary": "Franja de indicadores para un panel de SaaS, ventas o actividad deportiva. Distribuye las métricas en filas según el ancho disponible.",
+  "element": [
+    "section"
+  ],
+  "composes": [
+    "stat"
+  ],
+  "anatomy": {
+    "root": ".mui-kpi-strip utiliza el borde sutil como separación entre métricas.",
+    "item": "Cada hijo directo es una .mui-stat con sus propios slots."
+  },
+  "variants": {},
+  "states": {
+    "hidden": "Cada métrica puede ocultarse con [hidden]."
+  },
+  "tokens": [
+    "--border-width",
+    "--border-subtle",
+    "--border-style",
+    "--radius-lg",
+    "--surface",
+    "--space-4"
+  ],
+  "a11y": {
+    "element": "section",
+    "keyboard": [
+      "El contenedor no recibe foco. Tab recorre los controles en el orden del documento."
+    ],
+    "aria": [
+      "Nombrar la sección por el periodo y el concepto. La cifra y el sentido de cada cambio deben leerse en texto."
+    ]
+  },
+  "motion": {
+    "transitions": "data-motion=\"stagger\" escalona los hijos con data-milpa-key. animateMorph puede desplazar los nodos conservados al reordenar.",
+    "reducedMotion": "Las filas aparecen y cambian de lugar de inmediato.",
+    "patterns": [
+      "stagger",
+      "reorder"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Corte semanal",
+      "html": "<section class=\"mui-kpi-strip\" aria-label=\"Semana actual\"><div class=\"mui-stat\"><span class=\"mui-stat__label\">Atletas</span><span class=\"mui-stat__value\">48</span></div><div class=\"mui-stat\"><span class=\"mui-stat__label\">Ausencias</span><span class=\"mui-stat__value\">3</span><span class=\"mui-stat__delta mui-stat__delta--down mui-stat__delta--positive\">−2 ausencias</span></div></section>"
+    }
+  ]
+}

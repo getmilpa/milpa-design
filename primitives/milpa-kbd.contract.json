@@ -25,9 +25,12 @@
     "--leading-snug",
     "--space-0_5",
     "--space-1_5",
-    "--radius-xs"
+    "--radius-xs",
+    "--border-width",
+    "--border-style"
   ],
   "a11y": {
+    "keyboard": ["El elemento describe una tecla. El consumidor implementa el atajo indicado."],
     "element": "usar el elemento nativo <kbd> — semántica de entrada de teclado gratis",
     "aria": [
       "una tecla por <kbd>; el separador '+' queda fuera, como texto, para que el lector lo lea natural",
@@ -37,7 +40,8 @@
   },
   "motion": {
     "transitions": "ninguna — pieza estática",
-    "reducedMotion": "n/a (contrato global vigente)"
+    "reducedMotion": "El nombre de la tecla permanece fijo junto a la acción.",
+    "patterns": []
   },
   "examples": [
     {

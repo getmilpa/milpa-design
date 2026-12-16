@@ -1,0 +1,27 @@
+{
+  "name": "status-label",
+  "summary": "Estado de una reserva o membresía con texto y tono independientes.",
+  "inputs": {
+    "state": { "type": "string", "enum": ["confirmed", "waiting", "active", "expired"] },
+    "tone": { "type": "string", "enum": ["success", "warning", "danger", "info"], "default": "info" }
+  },
+  "composition": {
+    "type": "badge",
+    "props": {
+      "dot": true,
+      "tone": "$tone",
+      "label": {
+        "$bind": "state",
+        "format": "badgeMap",
+        "options": {
+          "map": {
+            "confirmed": "Reserva confirmada",
+            "waiting": "En espera",
+            "active": "Membresía activa",
+            "expired": "Membresía vencida"
+          }
+        }
+      }
+    }
+  }
+}

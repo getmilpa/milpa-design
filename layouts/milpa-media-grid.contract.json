@@ -5,11 +5,12 @@
   "version": "0.6.0",
   "status": "stable",
   "class": "mui-media-grid",
-  "summary": "La parcela de imágenes — grid de media uniforme (auto-fill minmax(14rem,1fr), celdas 4/3 o 1/1 con --square) o masonry por columnas (--masonry: proporción natural, 3→2→1 columnas). Cada item es un <a> (navega — figure/figcaption conformes) o <button> (abre el lightbox — puente span.mui-media-grid__figure: el content model de <button> solo admite phrasing, ver a11y) con reset idioma .mui-card--interactive. La caption es un velo inferior color-mix + blur SIEMPRE visible — nada de opacity 0→1 en hover: touch y reduced-motion ven lo mismo; el hover solo intensifica el velo y el zoom de la imagen es decorativo.",
+  "summary": "Galería adaptable de imágenes. Admite proporciones uniformes, columnas de alturas variables, títulos y acceso al visor de cada elemento.",
   "element": [
     "div (o <ul> semántica con cada item dentro de <li>); los items son <a> (navegan) o <button type=\"button\"> (abren el lightbox)"
   ],
-  "composes": [
+  "composes": ["lightbox"],
+  "compositionNotes": [
     "lightbox (los items <button> con aria-haspopup=\"dialog\" abren el visor dialog.mui-modal.mui-lightbox)"
   ],
   "anatomy": {
@@ -45,7 +46,12 @@
     "--dur-fast",
     "--dur-moderate",
     "--ease-standard",
-    "--ease-settle"
+    "--ease-settle",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset",
+    "--blur-base"
   ],
   "a11y": {
     "element": "items interactivos reales: <a href> para navegar, <button type=\"button\"> para abrir el lightbox — nunca un <div> con listener. Content model: <button> solo acepta phrasing content, así que <figure>/<figcaption> adentro es HTML NO conforme (falla validadores de markup) aunque en la práctica el DOM no se re-anide y el name-from-content funcione; con caption visible preferir el item <a> (content model transparente: figure/figcaption conformes) y en el camino <button> usar span.mui-media-grid__figure + span.mui-media-grid__caption — la caption sigue siendo texto real dentro del botón y porta el nombre. Colecciones semánticas: <ul> + <li> envolviendo cada item",
@@ -66,7 +72,11 @@
   },
   "motion": {
     "transitions": "img: transform --dur-moderate --ease-settle (zoom 1.03, decorativo — germina y se asienta); borde del item y velo de la caption: --dur-fast --ease-standard",
-    "reducedMotion": "contrato global de milpa-motion.css (1ms): el zoom queda congelado en 1 frame y la caption — siempre visible — no pierde nada; ningún contenido depende del movimiento ni del hover"
+    "reducedMotion": "Se omite el zoom. El pie de foto permanece visible.",
+    "patterns": [
+      "zoom",
+      "feedback"
+    ]
   },
   "examples": [
     {

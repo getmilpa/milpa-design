@@ -46,7 +46,12 @@
     "--space-0_5",
     "--space-2",
     "--dur-fast",
-    "--ease-standard"
+    "--ease-standard",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset",
+    "--control-min"
   ],
   "a11y": {
     "label": "SIEMPRE con label: envolver en .mui-choice (label implícito) o asociar con <label for>; si el diseño lo oculta (tablas, toolbars), aria-label + .mui-sr-only",
@@ -65,7 +70,11 @@
   },
   "motion": {
     "transitions": "background-color/border-color en --dur-fast --ease-standard; el glifo aparece con el estado, sin animación propia — germina y se asienta",
-    "reducedMotion": "contrato global de milpa-motion.css (transiciones a 1ms): el toggle degrada a 1 frame estático — la semántica la lleva :checked, no la transición"
+    "reducedMotion": "La caja y su marca cambian de estado al instante.",
+    "patterns": [
+      "feedback",
+      "select"
+    ]
   },
   "examples": [
     {

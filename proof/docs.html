@@ -65,11 +65,11 @@ body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font
   <div class="mui-docs__topbar-actions">
     <button type="button" class="mui-search-trigger" id="search-trigger" aria-keyshortcuts="Control+K Meta+K">
       <svg class="mui-search-trigger__icon" aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
-      Search docs…
+      <span>Search<span class="mui-search-trigger__detail"> docs…</span></span>
       <kbd class="mui-kbd">⌘K</kbd>
     </button>
 
-    <div style="position:relative">
+    <div class="mui-docs__versions">
       <button type="button" class="mui-version-switcher" id="vs-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="vs-menu">v0.1.0</button>
       <div class="mui-menu" id="vs-menu" role="menu" aria-labelledby="vs-trigger" hidden>
         <a class="mui-menu__item mui-version-switcher__item" role="menuitem" href="/docs/0.2.0/module-contracts">v0.2.0<span class="mui-badge mui-badge--accent">latest</span></a>
@@ -88,12 +88,12 @@ body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font
 
 <!-- ============ MOBILE MENU: <dialog class="mui-drawer mui-drawer--start"> ============ -->
 <dialog class="mui-drawer mui-drawer--start" id="docsMenu" aria-labelledby="docsMenu-title">
-  <header class="mui-drawer__header">
+  <div class="mui-drawer__header">
     <h2 class="mui-drawer__title" id="docsMenu-title">Docs</h2>
     <button class="mui-btn mui-btn--ghost mui-btn--icon" id="docsMenuClose" type="button" aria-label="Close menu">✕</button>
-  </header>
+  </div>
   <div class="mui-drawer__body">
-    <nav aria-label="Documentation">
+    <nav aria-label="Mobile documentation">
       <div class="mui-docs__nav-group">
         <p class="mui-docs__nav-heading">Sections</p>
         <a class="mui-docs__nav-item" href="/docs/0.1.0/installation">Guide</a>
@@ -509,28 +509,30 @@ body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font
 <dialog class="mui-modal mui-search" id="search-dialog" aria-label="Search documentation">
   <input id="docs-search-input" name="q" class="mui-search__input" type="search" role="combobox" aria-expanded="true" aria-controls="search-results" aria-activedescendant="search-opt-1" aria-autocomplete="list" aria-label="Search documentation" placeholder="Search docs…">
   <ul class="mui-search__results" id="search-results" role="listbox" aria-label="Results">
-    <li class="mui-search__result" id="search-opt-1" role="option" aria-selected="true">
-      <a href="#module-contracts">
+    <li class="mui-search__result" role="presentation">
+      <a id="search-opt-1" role="option" aria-selected="true" tabindex="-1" href="#module-contracts">
         <span class="mui-search__crumb">Core concepts / Module contracts</span>
         <span class="mui-search__title-line">Module contracts</span>
         <span class="mui-search__excerpt">Every module ships with a machine-readable manifest: provides, consumes, emits…</span>
       </a>
     </li>
-    <li class="mui-search__result" id="search-opt-2" role="option" aria-selected="false">
-      <a href="#api-contract-validate">
+    <li class="mui-search__result" role="presentation">
+      <a id="search-opt-2" role="option" aria-selected="false" tabindex="-1" href="#api-contract-validate">
         <span class="mui-search__crumb">API / Contract</span>
         <span class="mui-search__title-line">Contract::validate()</span>
         <span class="mui-search__excerpt">Checks a module manifest against the contract schema and the wiring rules…</span>
       </a>
     </li>
-    <li class="mui-search__result" id="search-opt-3" role="option" aria-selected="false">
-      <a href="/docs/0.1.0/quick-start">
+    <li class="mui-search__result" role="presentation">
+      <a id="search-opt-3" role="option" aria-selected="false" tabindex="-1" href="/docs/0.1.0/quick-start">
         <span class="mui-search__crumb">Getting started / Quick start</span>
         <span class="mui-search__title-line">coa siembra</span>
         <span class="mui-search__excerpt">Scaffold your first module with the coa CLI: module class, contract, tests…</span>
       </a>
     </li>
   </ul>
+  <p id="search-count" class="mui-sr-only" role="status"></p>
+  <p id="search-empty" class="mui-search__empty" hidden>No results</p>
   <div class="mui-search__footer">
     <span class="mui-search__hint"><kbd class="mui-kbd">↑↓</kbd> navigate</span>
     <span class="mui-search__hint"><kbd class="mui-kbd">↵</kbd> open</span>
@@ -563,6 +565,43 @@ body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font
   docsMenu.querySelector('#docsMenuClose').addEventListener('click', () => docsMenu.close());
   docsMenu.addEventListener('click', (e) => { if (e.target === docsMenu) docsMenu.close(); }); // backdrop light-dismiss
 
+  /* ---------- version menu: one tab stop, arrow keys, Escape ---------- */
+  const version = $('#vs-trigger'), menu = $('#vs-menu');
+  const versions = $$('[role="menuitem"]', menu);
+  for (const item of versions) item.tabIndex = -1;
+  function setVersions(open, index = 0) {
+    version.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    if (open) versions[index].focus();
+  }
+  version.addEventListener('click', () => setVersions(menu.hidden));
+  version.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    setVersions(true, event.key === 'ArrowDown' ? 0 : versions.length - 1);
+  });
+  menu.addEventListener('keydown', event => {
+    const i = versions.indexOf(document.activeElement);
+    const next = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: versions.length - 1 }[event.key];
+    if (next != null) {
+      event.preventDefault();
+      versions[(next + versions.length) % versions.length].focus();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      setVersions(false);
+      version.focus();
+    } else if (event.key === 'Tab') {
+      // Allow the browser to choose the next tab stop before hiding the menu.
+      requestAnimationFrame(() => setVersions(false));
+    } else if (event.key === ' ' && i >= 0) {
+      event.preventDefault();
+      versions[i].click();
+    }
+  });
+  for (const type of ['click', 'focusin']) document.addEventListener(type, event => {
+    if (!menu.hidden && !version.parentElement.contains(event.target)) setVersions(false);
+  });
+
   /* ---------- TOC scroll-spy: aria-current="location" (aside + inline, one per nav) ---------- */
   const tocLinks = $$('.mui-toc__link');
   const byId = new Map();
@@ -586,7 +625,50 @@ body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font
   /* ---------- search dialog: ⌘K / Ctrl+K, click, esc (native <dialog>) ---------- */
   const searchDlg = $('#search-dialog'), searchTrigger = $('#search-trigger');
   const searchInput = $('.mui-search__input', searchDlg);
-  const openSearch = () => { if (!searchDlg.open) { searchDlg.showModal(); searchInput.select(); } };
+  const results = $$('.mui-search__result a[role="option"]', searchDlg);
+  const box = $('#search-results');
+  let visible = results;
+  let active;
+  function choose(option) {
+    active = option;
+    for (const link of results) link.setAttribute('aria-selected', String(link === active));
+    if (!active) return searchInput.removeAttribute('aria-activedescendant');
+    searchInput.setAttribute('aria-activedescendant', active.id);
+    active.scrollIntoView({ block: 'nearest' });
+  }
+  function filterSearch() {
+    const words = searchInput.value.trim().toLowerCase().split(/\s+/);
+    visible = results.filter(link => {
+      const match = words.every(word => link.textContent.toLowerCase().includes(word));
+      link.parentElement.hidden = !match;
+      return match;
+    });
+    box.hidden = !visible.length;
+    $('#search-empty').hidden = Boolean(visible.length);
+    $('#search-count').textContent = visible.length + (visible.length === 1 ? ' result' : ' results');
+    searchInput.setAttribute('aria-expanded', String(Boolean(visible.length)));
+    choose(visible[0]);
+  }
+  searchInput.addEventListener('input', filterSearch);
+  searchInput.addEventListener('keydown', event => {
+    if (event.isComposing || !active) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      active.click();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const delta = event.key === 'ArrowDown' ? 1 : -1;
+      choose(visible[(visible.indexOf(active) + delta + visible.length) % visible.length]);
+    }
+  });
+  const openSearch = () => {
+    if (!searchDlg.open) {
+      searchDlg.showModal();
+      searchInput.focus();
+      searchInput.select();
+      filterSearch();
+    }
+  };
   searchTrigger.addEventListener('click', openSearch);
   document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {

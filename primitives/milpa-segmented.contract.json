@@ -1,0 +1,73 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "segmented",
+  "layer": "primitive",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-segmented",
+  "summary": "Elección única para periodicidad, variante o vista de un mismo conjunto de datos.",
+  "element": [
+    "fieldset"
+  ],
+  "anatomy": {
+    "root": ".mui-segmented agrupa radios con un legend y el mismo name.",
+    "options": ".mui-segmented__options permite varias líneas.",
+    "option": ".mui-segmented__option es un label que contiene un radio y su texto visible."
+  },
+  "variants": {},
+  "states": {
+    "selected": ":checked conserva la selección en el formulario.",
+    "disabled": ":disabled excluye la opción. Mostrar la razón en texto.",
+    "focus": ":focus-visible marca la etiqueta completa."
+  },
+  "tokens": [
+    "--text-secondary",
+    "--text-sm",
+    "--space-1",
+    "--bg",
+    "--border-width",
+    "--border-style",
+    "--border",
+    "--radius-md",
+    "--control-min",
+    "--space-3",
+    "--radius-sm",
+    "--weight-medium",
+    "--leading-snug",
+    "--font-body",
+    "--surface",
+    "--accent-subtle",
+    "--accent-text",
+    "--accent",
+    "--focus-width",
+    "--focus",
+    "--focus-offset",
+    "--dur-fast",
+    "--ease-standard",
+    "--ease-settle"
+  ],
+  "a11y": {
+    "element": "fieldset",
+    "keyboard": [
+      "Tab entra al grupo. Las flechas cambian de opción. Espacio selecciona. Conservar el control activo al actualizar."
+    ],
+    "aria": [
+      "Usar legend descriptivo, etiquetas y radios nativos. Para paneles con contenido distinto usar tabs."
+    ]
+  },
+  "motion": {
+    "transitions": "Cambio de color y contorno en --dur-fast con presión breve de 0.98.",
+    "reducedMotion": "Se conserva el estado final sin desplazamiento ni espera.",
+    "patterns": [
+      "feedback",
+      "press",
+      "select"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Periodicidad",
+      "html": "<fieldset class=\"mui-segmented\"><legend>Facturación</legend><div class=\"mui-segmented__options\"><label class=\"mui-segmented__option\"><input type=\"radio\" name=\"period\" value=\"month\" checked>Mensual</label><label class=\"mui-segmented__option\"><input type=\"radio\" name=\"period\" value=\"year\">Anual</label></div></fieldset>"
+    }
+  ]
+}

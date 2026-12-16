@@ -76,9 +76,13 @@
     "--viz-3-active",
     "--viz-4-active",
     "--viz-5-active",
-    "--viz-6-active"
+    "--viz-6-active",
+    "--border-width",
+    "--border-style",
+    "--radius-none"
   ],
   "a11y": {
+    "keyboard": ["Proporcionar el equivalente en texto o tabla. Cualquier dato interactivo también debe poder consultarse mediante foco."],
     "element": "<figure> con <figcaption class=\"mui-chart__title\"> ata título y gráfico semánticamente. El canvas es la imagen: role=\"img\" + aria-label con el RESUMEN de los datos ('Cosechas por mes: enero 40, febrero 62, …'). Si el dataset es largo, mejor canvas aria-hidden=\"true\" + <table> .mui-sr-only hermana con los datos completos",
     "aria": [
       "role=\"img\" oculta los hijos del canvas al lector: el aria-label ES el dato para tecnologías de asistencia — actualizarlo junto con --_v, nunca solo el visual",
@@ -95,7 +99,11 @@
   },
   "motion": {
     "transitions": "height/width de las barras en --dur-moderate --ease-grano (el dato germina y se asienta, nunca rebota); opacity del canvas en --dur-fast --ease-standard al entrar/salir de aria-busy. Sin @keyframes propios ni animación continua",
-    "reducedMotion": "contrato global de milpa-motion.css: todo cae a 1ms — la barra salta directo a su valor final. Sin pérdida semántica: el estado final ES el dato"
+    "reducedMotion": "Las barras muestran el valor final sin interpolación.",
+    "patterns": [
+      "chart",
+      "feedback"
+    ]
   },
   "examples": [
     {

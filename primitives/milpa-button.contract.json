@@ -2,11 +2,14 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "button",
   "layer": "primitive",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "stable",
   "class": "mui-btn",
-  "summary": "Acción. Default = neutral outline (definido por borde). El primario es oro y hay uno por vista; en light el primario es ghost (regla 2: el oro no contrasta como fill sobre crema).",
-  "element": ["button", "a"],
+  "summary": "Botón de acción con variantes para una operación principal, secundaria, destructiva o de bajo énfasis. Admite iconos y estado de espera.",
+  "element": [
+    "button",
+    "a"
+  ],
   "anatomy": {
     "root": ".mui-btn — contenido inline-flex; admite texto, íconos SVG (1em) y ambos"
   },
@@ -20,9 +23,9 @@
       "ghost": ".mui-btn--ghost — sin borde; hover var(--surface-raised)"
     },
     "size": {
-      "sm": ".mui-btn--sm — 2rem / text-xs / radius-sm",
-      "md": "default — 2.5rem / text-sm / radius-base",
-      "lg": ".mui-btn--lg — 3rem / text-base / radius-md"
+      "sm": ".mui-btn--sm utiliza text-xs y radius-sm.",
+      "md": "Por defecto usa text-sm y --control-min según densidad.",
+      "lg": ".mui-btn--lg utiliza text-base y añade space-2 a la altura."
     },
     "layout": {
       "icon": ".mui-btn--icon — cuadrado (width = height), padding 0; requiere aria-label",
@@ -32,40 +35,104 @@
   "states": {
     "hover": ":hover — translateY(-1px) + cambio de fill/borde según intent",
     "active": ":active — vuelve a translateY(0); fill al token -active",
-    "focus": ":focus-visible — outline 2px var(--focus) offset 2px",
+    "focus": ":focus-visible usa --focus, --focus-width y --focus-offset.",
     "disabled": "[disabled] o [aria-disabled=\"true\"] — opacity .5, sin interacción",
-    "loading": "[aria-busy=\"true\"] — spinner ::before (anillo currentColor), pointer-events none; el texto permanece visible"
+    "loading": "aria-busy=\"true\" añade un indicador sin alterar las dimensiones. El consumidor evita envíos repetidos por teclado y puntero.",
+    "pressed": "aria-pressed=\"true|false\" para una acción conmutable de nombre estable."
   },
   "tokens": [
-    "--accent", "--accent-hover", "--accent-active", "--accent-subtle", "--accent-text",
-    "--text-on-accent", "--secondary", "--secondary-hover", "--secondary-active",
-    "--secondary-subtle", "--secondary-border", "--secondary-text", "--on-secondary",
-    "--danger", "--danger-hover", "--danger-active", "--on-danger",
-    "--border", "--border-strong", "--surface-raised", "--text", "--text-secondary",
-    "--focus", "--font-body", "--text-xs", "--text-sm", "--text-base",
-    "--weight-medium", "--tracking-normal", "--space-2", "--space-3", "--space-4", "--space-5",
-    "--radius-sm", "--radius-base", "--radius-md", "--radius-full",
-    "--dur-fast", "--dur-deliberate", "--ease-standard", "--ease-settle"
+    "--accent",
+    "--accent-hover",
+    "--accent-active",
+    "--accent-subtle",
+    "--accent-text",
+    "--text-on-accent",
+    "--secondary",
+    "--secondary-hover",
+    "--secondary-active",
+    "--secondary-subtle",
+    "--secondary-border",
+    "--secondary-text",
+    "--on-secondary",
+    "--danger",
+    "--danger-hover",
+    "--danger-active",
+    "--on-danger",
+    "--border",
+    "--border-strong",
+    "--surface-raised",
+    "--text",
+    "--text-secondary",
+    "--focus",
+    "--font-body",
+    "--text-xs",
+    "--text-sm",
+    "--text-base",
+    "--weight-medium",
+    "--tracking-normal",
+    "--space-2",
+    "--space-3",
+    "--space-4",
+    "--space-5",
+    "--radius-sm",
+    "--radius-base",
+    "--radius-md",
+    "--radius-full",
+    "--dur-fast",
+    "--dur-deliberate",
+    "--ease-standard",
+    "--ease-settle",
+    "--control-min",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset",
+    "--space-1"
   ],
   "a11y": {
     "element": "usar <button type=\"button|submit\"> para acciones, <a class=\"mui-btn\"> solo para navegación",
-    "keyboard": ["Enter/Space activan (nativo de <button>)", "focus visible obligatorio vía :focus-visible"],
+    "keyboard": [
+      "Enter/Space activan (nativo de <button>)",
+      "focus visible obligatorio vía :focus-visible"
+    ],
     "aria": [
       ".mui-btn--icon requiere aria-label",
       "estado cargando = aria-busy=\"true\" (no quitar el label)",
       "deshabilitado con tooltip: envolver en un wrapper focusable, no usar pointer-events del propio botón"
     ],
-    "contrast": "todos los pares verificados en scripts/verify-contrast.mjs (npm test)"
+    "contrast": "todos los pares verificados en scripts/verify-contrast.mjs (npm test)",
+    "density": "Altura mínima de 32px en compact, 40px en comfortable y 50px en spacious."
   },
   "motion": {
-    "transitions": "background/border/color en --dur-fast --ease-standard; transform en --ease-settle. Germina y se asienta: nunca rebota.",
-    "loading": "spinner mui-spin --dur-deliberate linear infinite",
-    "reducedMotion": "contrato global de milpa-motion.css: transiciones a 1ms y el spinner queda como anillo estático (la semántica la lleva aria-busy)"
+    "transitions": "Presión breve, tono y contorno en --dur-fast. milpa-busy oscila con --dur-deliberate en un área reservada.",
+    "reducedMotion": "Línea estática y nombre visible durante la espera.",
+    "patterns": [
+      "feedback",
+      "press",
+      "select",
+      "busy"
+    ]
   },
   "examples": [
-    { "title": "Primario", "html": "<button type=\"button\" class=\"mui-btn mui-btn--primary\">Sembrar plugin</button>" },
-    { "title": "Neutral + danger", "html": "<button type=\"button\" class=\"mui-btn\">Cancelar</button> <button type=\"button\" class=\"mui-btn mui-btn--danger\">Eliminar</button>" },
-    { "title": "Icon-only", "html": "<button type=\"button\" class=\"mui-btn mui-btn--ghost mui-btn--icon\" aria-label=\"Ajustes\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\"><!-- … --></svg></button>" },
-    { "title": "Cargando", "html": "<button type=\"button\" class=\"mui-btn mui-btn--primary\" aria-busy=\"true\">Cosechando…</button>" }
+    {
+      "title": "Primario",
+      "html": "<button type=\"button\" class=\"mui-btn mui-btn--primary\">Sembrar plugin</button>"
+    },
+    {
+      "title": "Neutral + danger",
+      "html": "<button type=\"button\" class=\"mui-btn\">Cancelar</button> <button type=\"button\" class=\"mui-btn mui-btn--danger\">Eliminar</button>"
+    },
+    {
+      "title": "Icon-only",
+      "html": "<button type=\"button\" class=\"mui-btn mui-btn--ghost mui-btn--icon\" aria-label=\"Ajustes\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\"><!-- … --></svg></button>"
+    },
+    {
+      "title": "Cargando",
+      "html": "<button type=\"button\" class=\"mui-btn mui-btn--primary\" aria-busy=\"true\">Cosechando…</button>"
+    },
+    {
+      "title": "Guardar como favorito",
+      "html": "<button type=\"button\" class=\"mui-btn mui-btn--ghost\" aria-pressed=\"true\">Favorito</button>"
+    }
   ]
 }

@@ -2,27 +2,29 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "product-card",
   "layer": "component",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "status": "stable",
   "class": "mui-product-card",
-  "summary": "El puesto del mercado: card de producto para grillas de catálogo. Marco de card (var(--surface) + borde sutil + radius-lg, overflow hidden), media retrato 4/5 edge-to-edge y cuerpo compacto que compone badge, precio y rating. La interactividad la trae el <a> del __title como stretched link (::after inset 0); el afford de hover (borde strong + sombra) SOLO existe cuando ese link existe (:has) — una card sin link no finge ser clickeable. Las acciones germinan al hover únicamente en desktop con puntero fino; en touch y bajo reduced-motion viven SIEMPRE visibles.",
+  "summary": "Tarjeta de producto para una tienda o catálogo con imagen, precio y opciones de compra. El enlace del título puede ocupar la tarjeta sin interferir con las variantes ni las acciones.",
   "element": [
     "article (root — un producto por article; el título con el <h*> correcto para el outline)"
   ],
-  "composes": [
+  "composes": ["badge", "price", "rating", "button", "select"],
+  "compositionNotes": [
     "badge (__badge ES un .mui-badge: --info \"New\" · --danger \"Sale\" · --warning \"Low stock\" — acá solo se posiciona sobre la media)",
     "price (.mui-price dentro de __body)",
     "rating (.mui-rating dentro de __body; con stretched link el __count va como texto, no como <a>: quedaría debajo del overlay)",
     "button (__actions compone .mui-btn — p. ej. --secondary --sm --full para \"Agregar al carrito\")"
   ],
   "anatomy": {
-    "root": ".mui-product-card — position:relative (ancla del stretched link); card: var(--surface), borde 1px var(--border-subtle), radius-lg, overflow hidden (la media respeta el radio)",
+    "root": ".mui-product-card sobre --surface, con --border-width y --radius-lg. Recorta la imagen y sirve de referencia al enlace extendido.",
     "media": ".mui-product-card__media — position:relative, aspect-ratio 4/5; :is(img, svg, picture) cover edge-to-edge (display block, 100%/100%). El slot acepta img, svg inline token-driven o picture; un svg debe portar su propio viewBox/dimensioning para llenar la celda 4/5 igual que un img. Combinador (0.6.0): la media es HIJA DIRECTA del slot — `.mui-product-card__media > :is(img, svg, picture)` — un <picture> slotea como esa hija directa, así su <img> interno no vuelve a matchear la misma regla (mismo guard cubre el opacity .5 de [aria-disabled])",
     "badge": ".mui-product-card__badge — SOLO posicionamiento: absolute, top var(--space-2), inset-inline-start var(--space-2); la pieza es un .mui-badge con su propia semántica de color",
     "body": ".mui-product-card__body — padding var(--space-4); flex column gap var(--space-1): título, meta, precio/rating",
     "title": ".mui-product-card__title — display sm/medium var(--text); si es <a> (o contiene un <a> hijo directo): sin subrayado + ::after inset 0 = stretched link, toda la card navega",
     "meta": ".mui-product-card__meta — text-xs var(--text-muted): material, colores, colección",
-    "actions": ".mui-product-card__actions — padding 0 space-4 space-4, flex gap space-2; position:relative para pintar ENCIMA del stretched link (orden del árbol). Desktop puntero fino: nace oculta (opacity 0, translateY(4px)) y germina en :hover/:focus-within; touch y reduced-motion: siempre visible"
+    "actions": ".mui-product-card__actions admite varias filas. En tarjetas con selector de variantes las acciones siempre se muestran. En las demás, un puntero fino puede revelarlas con hover o foco.",
+    "options": ".mui-product-card__options contiene controles independientes del enlace del título. Cada variante tiene nombre, disponibilidad y precio en texto."
   },
   "variants": {
     "behavior": {
@@ -54,7 +56,12 @@
     "--space-4",
     "--dur-fast",
     "--ease-standard",
-    "--ease-settle"
+    "--ease-settle",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset",
+    "--space-3"
   ],
   "a11y": {
     "element": "un <article> por producto (dentro de <ul>/<li> si la grilla es lista); el título con <h3>/<h4> según el documento. El img de __media con alt=\"\" cuando el título visible ya nombra el producto (evita lectura doble); alt descriptivo si aporta información propia (color, vista)",
@@ -64,13 +71,16 @@
       "el __badge es un .mui-badge con texto real: el estado nunca viaja solo en color"
     ],
     "keyboard": [
-      "Tab → link del título (ring en :focus-visible) → botones de __actions; el :focus-within del root revela las acciones ocultas en desktop: nada queda inalcanzable"
+      "Tab recorre el enlace, las opciones y los botones en orden. El foco dentro de la tarjeta revela las acciones."
     ],
     "contrast": "título var(--text) ≥4.5 y meta var(--text-muted) ≥4.5 sobre --surface (gate); el badge y los botones traen sus propios pares. El paso subtle→strong del borde en hover es refuerzo decorativo: el afford nunca depende solo del borde (sombra + motion lo acompañan, precedente de card --interactive)"
   },
   "motion": {
-    "transitions": "marco: border-color/box-shadow en --dur-fast --ease-standard. Acciones (solo @media hover:hover + pointer:fine): opacity --ease-standard + transform --ease-settle en --dur-fast — germinan 4px y se asientan, nunca rebotan",
-    "reducedMotion": "el contrato global congela las transiciones (1ms); además un @media reduce LOCAL fuerza las acciones a opacity 1 / translate none — caso legítimo: el estado por defecto es oculto y nada puede depender de un hover que no existe. En touch (@media hover:none) idéntico"
+    "transitions": "El contorno cambia en --dur-fast. Las acciones que aparecen al enfocar la tarjeta se desplazan 4px con --ease-settle.",
+    "reducedMotion": "Las acciones permanecen visibles tanto con movimiento reducido como en pantallas táctiles.",
+    "patterns": [
+      "feedback"
+    ]
   },
   "examples": [
     {
@@ -80,6 +90,10 @@
     {
       "title": "Agotado ([aria-disabled] + badge + botón [disabled])",
       "html": "<article class=\"mui-product-card\" aria-disabled=\"true\"><div class=\"mui-product-card__media\"><img src=\"/img/huipil.jpg\" alt=\"\"><span class=\"mui-badge mui-badge--warning mui-product-card__badge\">Agotado</span></div><div class=\"mui-product-card__body\"><h3 class=\"mui-product-card__title\"><a href=\"/tienda/huipil\">Huipil bordado</a></h3><p class=\"mui-product-card__meta\">Pieza única · hecho a mano</p><span class=\"mui-price\"><span class=\"mui-price__amount\">$120</span></span></div><div class=\"mui-product-card__actions\"><button type=\"button\" class=\"mui-btn mui-btn--sm mui-btn--full\" disabled>Sin stock</button></div></article>"
+    },
+    {
+      "title": "Variantes del producto",
+      "html": "<article class=\"mui-product-card\"><div class=\"mui-product-card__body\"><h3 class=\"mui-product-card__title\"><a href=\"/playera\">Playera</a></h3></div><div class=\"mui-product-card__options\"><label>Talla<select class=\"mui-select\" name=\"talla\"><option>M</option><option disabled>L · agotada</option></select></label></div></article>"
     }
   ]
 }

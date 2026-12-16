@@ -2,7 +2,7 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "plot",
   "layer": "artifact",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "status": "stable",
   "class": "mui-plot",
   "summary": "La parcela didáctica: módulos como celdas con su contrato visible (provee/requiere) y estado de siembra. Enseña grafos de dependencias sin decir 'grafo': una celda germina cuando sus requires están satisfechos, se marchita cuando no. Pieza del cluster almácigo — la lógica (validación de capacidades, Kahn, ciclos) es del CONSUMIDOR; referencia viva: academy/artifacts/artifacts-core.js.",
@@ -66,9 +66,10 @@
     "--ease-grano"
   ],
   "a11y": {
+    "keyboard": ["La estructura no necesita foco. Tab recorre los enlaces y controles presentes en el orden de lectura."],
     "element": "las celdas interactivas son <button> reales — foco, teclado y estados nativos gratis. El contenedor lleva role=\"group\" + aria-label del consumidor",
     "aria": [
-      "el accessible name de la celda ES su contrato: 'Sembrar Correo. Provee correo. Requiere cola.' — un lector de pantalla (o un agente) recibe el grafo completo sin ver colores",
+      "El nombre accesible parte del texto visible de la celda. Explicar las abreviaturas y el estado en texto para lectores de pantalla.",
       "el resultado de cada intento de siembra se anuncia en un role=\"status\" del consumidor ('Correo germinó' / 'Tienda se marchitó: falta pagos') — el estado JAMÁS se comunica solo por color",
       "__note nombra en texto el motivo del estado"
     ],
@@ -77,12 +78,15 @@
   },
   "motion": {
     "transitions": "background/border-color con dur-fast ease-standard; translate reservado con dur-base ease-grano (germina y se asienta — sin rebote)",
-    "reducedMotion": "contrato global de milpa-motion.css: los cambios de estado son instantáneos; el estado final es idéntico"
+    "reducedMotion": "contrato global de milpa-motion.css: los cambios de estado son instantáneos; el estado final es idéntico",
+    "patterns": [
+      "feedback"
+    ]
   },
   "examples": [
     {
       "title": "Parcela con núcleo y tres estados",
-      "html": "<div class=\"mui-plot\" role=\"group\" aria-label=\"La milpa de la tienda\"><div class=\"mui-plot__core\"><strong>core</strong> provee: config</div><button class=\"mui-plot__cell\" data-state=\"sown\" aria-label=\"Base de datos sembrada. Provee bd.\"><span class=\"mui-plot__name\">Base de datos</span><span class=\"mui-plot__contract\">+ bd · ← nada</span></button><button class=\"mui-plot__cell\" data-state=\"germinating\" aria-label=\"Sembrar Correo. Provee correo. Requiere cola.\"><span class=\"mui-plot__name\">Correo</span><span class=\"mui-plot__contract\">+ correo · ← cola</span></button><button class=\"mui-plot__cell\" data-state=\"wilted\" aria-label=\"Tienda marchita. Falta: pagos.\"><span class=\"mui-plot__name\">Tienda</span><span class=\"mui-plot__contract\">+ tienda · ← correo, pagos</span><p class=\"mui-plot__note\">falta: pagos</p></button></div>"
+      "html": "<div class=\"mui-plot\" role=\"group\" aria-label=\"La milpa de la tienda\"><div class=\"mui-plot__core\"><strong>core</strong> provee: config</div><button class=\"mui-plot__cell\" data-state=\"sown\"><span class=\"mui-plot__name\">Base de datos</span><span class=\"mui-plot__contract\" aria-hidden=\"true\">+ bd · ← nada</span><span class=\"mui-sr-only\">Sembrada. Provee bd. Sin dependencias.</span></button><button class=\"mui-plot__cell\" data-state=\"germinating\"><span class=\"mui-plot__name\">Correo</span><span class=\"mui-plot__contract\" aria-hidden=\"true\">+ correo · ← cola</span><span class=\"mui-sr-only\">Germinando. Provee correo. Requiere cola.</span></button><button class=\"mui-plot__cell\" data-state=\"wilted\"><span class=\"mui-plot__name\">Tienda</span><span class=\"mui-plot__contract\" aria-hidden=\"true\">+ tienda · ← correo, pagos</span><span class=\"mui-sr-only\">Marchita. Provee tienda. Requiere correo y pagos.</span><span class=\"mui-plot__note\">Falta pagos</span></button></div>"
     }
   ]
 }

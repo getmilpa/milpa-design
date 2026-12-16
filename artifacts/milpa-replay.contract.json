@@ -52,6 +52,7 @@
     "--ease-standard"
   ],
   "a11y": {
+    "keyboard": ["La estructura no necesita foco. Tab recorre los enlaces y controles presentes en el orden de lectura."],
     "element": "el range NATIVO es el control (flechas/Home/End gratis); lleva label del consumidor ('Corte del log: evento 4 de 7'). __projection es role=\"status\": al mover el corte se anuncia el estado proyectado",
     "aria": [
       "aria-current=\"step\" marca el evento del corte — semántica real, no clase",
@@ -63,7 +64,10 @@
   },
   "motion": {
     "transitions": "eventos: background/color con dur-fast al cruzar el corte — entra y se asienta",
-    "reducedMotion": "contrato global: cambio instantáneo; el estado final es idéntico"
+    "reducedMotion": "contrato global: cambio instantáneo; el estado final es idéntico",
+    "patterns": [
+      "feedback"
+    ]
   },
   "examples": [
     {

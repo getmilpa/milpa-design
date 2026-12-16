@@ -1,0 +1,93 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "disclosure",
+  "layer": "primitive",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-disclosure",
+  "summary": "Detalle desplegable de ancho fluido. El navegador administra la apertura local y el renderer puede asumir su control.",
+  "element": [
+    "details"
+  ],
+  "composes": [
+    "badge"
+  ],
+  "anatomy": {
+    "root": ".mui-disclosure ocupa el contenedor. Compartir name para un acordeón exclusivo.",
+    "trigger": ".mui-disclosure__trigger en el primer summary. El título da nombre al control.",
+    "meta": ".mui-disclosure__meta admite badge o conteo antes de la flecha.",
+    "chevron": ".mui-disclosure__chevron es decorativo. Si se omite, CSS dibuja la flecha.",
+    "body": ".mui-disclosure__body acepta texto o una composición acotada."
+  },
+  "variants": {
+    "appearance": {
+      "bordered": "Borde y radio base por defecto.",
+      "ghost": ".mui-disclosure--ghost deja una línea inferior.",
+      "card": ".mui-disclosure--card añade superficie elevada."
+    }
+  },
+  "states": {
+    "open": "[open] muestra el cuerpo y gira el chevron.",
+    "controlled": "data-milpa-controlled=\"true\" indica que live-web sincroniza open con la respuesta. Omitirlo para preservar el estado local.",
+    "hidden": "[hidden] oculta el conjunto."
+  },
+  "tokens": [
+    "--text",
+    "--text-sm",
+    "--leading-normal",
+    "--font-body",
+    "--border-width",
+    "--border-style",
+    "--border",
+    "--radius-base",
+    "--border-subtle",
+    "--radius-none",
+    "--surface",
+    "--shadow-base",
+    "--radius-lg",
+    "--surface-backdrop",
+    "--space-2",
+    "--control-min",
+    "--space-3",
+    "--space-4",
+    "--weight-medium",
+    "--dur-fast",
+    "--ease-standard",
+    "--accent-text",
+    "--focus-width",
+    "--focus",
+    "--focus-offset",
+    "--text-secondary",
+    "--ease-settle",
+    "--space-1",
+    "--dur-base"
+  ],
+  "a11y": {
+    "element": "details",
+    "keyboard": [
+      "Tab enfoca summary. Enter y Espacio alternan la apertura nativa.",
+      "Si el servidor cierra el cuerpo que contiene el foco, devolverlo al summary."
+    ],
+    "aria": [
+      "Usar summary con nombre visible, sin controles anidados, role ni aria-expanded redundantes. En modo controlado evitar un doble toggle."
+    ]
+  },
+  "motion": {
+    "transitions": "El chevron gira en --dur-fast y el cuerpo aparece en --dur-base. Si el navegador interpola auto, abre y cierra en --ease-settle.",
+    "reducedMotion": "La posición final del chevron y el cuerpo visible indican el estado al instante.",
+    "patterns": [
+      "feedback",
+      "expand"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Acordeón local",
+      "html": "<details class=\"mui-disclosure\" name=\"perfil\"><summary class=\"mui-disclosure__trigger\">Sesiones<span class=\"mui-disclosure__meta\"><span class=\"mui-badge\">2</span></span><span class=\"mui-disclosure__chevron\" aria-hidden=\"true\"></span></summary><div class=\"mui-disclosure__body\">Lunes y jueves</div></details>"
+    },
+    {
+      "title": "Detalle controlado",
+      "html": "<details class=\"mui-disclosure mui-disclosure--card\" open data-milpa-controlled=\"true\"><summary class=\"mui-disclosure__trigger\">Datos de pago</summary><div class=\"mui-disclosure__body\">Pago recibido</div></details>"
+    }
+  ]
+}

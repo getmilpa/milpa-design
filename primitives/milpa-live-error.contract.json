@@ -1,0 +1,65 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "live-error",
+  "layer": "primitive",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-live-error",
+  "summary": "Error local con explicación y una vía de recuperación.",
+  "element": [
+    "div"
+  ],
+  "composes": [
+    "button"
+  ],
+  "anatomy": {
+    "root": ".mui-live-error admite texto y un botón que reintenta la acción."
+  },
+  "variants": {
+    "lines": "data-lines=\"2|3|4\" reserva ese mínimo de líneas para errores de texto.",
+    "retry": ".mui-live-error--retry reserva dos líneas y una fila para una acción de reintento. Mantener el modificador desde el primer render, incluso con la región vacía."
+  },
+  "states": {
+    "empty": "La región vacía conserva su sitio sin marco.",
+    "error": "El contenido activa el tratamiento danger."
+  },
+  "tokens": [
+    "--control-min",
+    "--space-2",
+    "--text-secondary",
+    "--text-sm",
+    "--leading-normal",
+    "--font-body",
+    "--danger",
+    "--danger-bg",
+    "--space-3",
+    "--border-width",
+    "--border-style",
+    "--danger-border",
+    "--radius-sm",
+    "--dur-base",
+    "--ease-settle"
+  ],
+  "a11y": {
+    "element": "div",
+    "keyboard": [
+      "Mantener el foco en el control que originó la acción. Tab permite llegar a Reintentar."
+    ],
+    "aria": [
+      "role=\"alert\" anuncia el mensaje. No incluir el formulario completo en la región ni repetir el error en otro aviso."
+    ]
+  },
+  "motion": {
+    "transitions": "Entrada breve con milpa-enter en --dur-base al aparecer el mensaje.",
+    "reducedMotion": "Se conserva el estado final sin desplazamiento ni espera.",
+    "patterns": [
+      "reveal"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Reintento",
+      "html": "<div class=\"mui-live-error mui-live-error--retry\" role=\"alert\">No se pudo guardar. <button class=\"mui-btn mui-btn--sm\" type=\"button\">Reintentar</button></div>"
+    }
+  ]
+}

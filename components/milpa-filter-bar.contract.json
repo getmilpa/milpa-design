@@ -1,0 +1,64 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "filter-bar",
+  "layer": "component",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-filter-bar",
+  "summary": "Barra de búsqueda con filtros, criterios activos y contador de resultados. Los controles conservan sus nombres entre actualizaciones.",
+  "element": [
+    "form"
+  ],
+  "composes": [
+    "input",
+    "select",
+    "button",
+    "chip"
+  ],
+  "anatomy": {
+    "root": ".mui-filter-bar representa una consulta. El renderer valida campos, operadores y valores contra milpa/filtered-queries.",
+    "fields": ".mui-filter-bar__fields agrupa campos nativos con name estable.",
+    "search": ".mui-filter-bar__search reserva espacio flexible al texto.",
+    "active": ".mui-filter-bar__active reúne criterios individuales que se pueden retirar.",
+    "count": ".mui-filter-bar__count informa el total de coincidencias."
+  },
+  "variants": {},
+  "states": {
+    "loading": "Aplicar aria-busy a los resultados mientras cambia la consulta.",
+    "empty": "Mostrar el total 0 y una acción de limpiar filtros.",
+    "active": "El botón para quitar un filtro identifica campo y valor. Dar una clave estable al criterio."
+  },
+  "tokens": [
+    "--space-2",
+    "--text-sm",
+    "--leading-normal",
+    "--font-body",
+    "--space-1",
+    "--text-secondary",
+    "--text-xs",
+    "--font-mono"
+  ],
+  "a11y": {
+    "element": "form",
+    "keyboard": [
+      "Etiquetas y controles nativos. Enter envía el formulario. Tras retirar un filtro, dirigir el foco al siguiente chip o al campo asociado."
+    ],
+    "aria": [
+      "Nombrar la búsqueda y cada control. Usar una única región role=\"status\" para el total y evitar anunciar de nuevo la lista."
+    ]
+  },
+  "motion": {
+    "transitions": "La estructura permanece estable. Los controles conservan sus propias transiciones.",
+    "reducedMotion": "Lectura y controles disponibles en el mismo orden.",
+    "patterns": [
+      "stagger",
+      "reorder"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Búsqueda por sede",
+      "html": "<form class=\"mui-filter-bar\" role=\"search\" aria-label=\"Sesiones\"><div class=\"mui-filter-bar__fields\"><input class=\"mui-filter-bar__search mui-input\" name=\"q\" type=\"search\" aria-label=\"Buscar sesión\"><select name=\"sede\" class=\"mui-select\" aria-label=\"Sede\"><option>Norte</option></select><button class=\"mui-btn\">Buscar</button></div><span class=\"mui-filter-bar__count\" role=\"status\">3 sesiones</span><div class=\"mui-filter-bar__active\"><button type=\"button\" class=\"mui-chip mui-chip--remove\" aria-label=\"Quitar sede Norte\" data-milpa-key=\"sede-norte\">Norte</button></div></form>"
+    }
+  ]
+}

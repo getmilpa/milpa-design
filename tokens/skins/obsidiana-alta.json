@@ -1,0 +1,22 @@
+{
+  "mode": "dark",
+  "density": "compact",
+  "contrast": "high",
+  "palette": {
+    "accentHue": 225,
+    "accentChroma": "vivid",
+    "neutralTint": "cool"
+  },
+  "geometry": {
+    "radius": "none",
+    "borderWeight": "strong"
+  },
+  "typography": {
+    "fontPreset": "system-sans",
+    "scale": "sm"
+  },
+  "chrome": {
+    "navStyle": "rail",
+    "reducedMotion": false
+  }
+}

@@ -18,9 +18,11 @@
   },
   "tokens": [
     "--radius-full",
-    "--dur-deliberate"
+    "--dur-deliberate",
+    "--focus-width"
   ],
   "a11y": {
+    "keyboard": ["La actividad se anuncia sin mover el foco ni añadir paradas de tabulación."],
     "element": "<span class=\"mui-spinner\" aria-hidden=\"true\"> dentro de un contenedor con role=\"status\"",
     "behavior": "montar el contenedor role=\"status\" y poblar su texto al iniciar la actividad (los live regions anuncian cambios, no contenido inicial); al terminar, vaciar o remover",
     "aria": [
@@ -32,7 +34,10 @@
   },
   "motion": {
     "transitions": "animation: mui-spin var(--dur-deliberate) linear infinite (keyframe del molde — no se redefine)",
-    "reducedMotion": "contrato global: queda en 1 frame — anillo estático con el cuarto abierto, legible como 'cargando'; el anuncio lo hace role=\"status\""
+    "reducedMotion": "contrato global: queda en 1 frame — anillo estático con el cuarto abierto, legible como 'cargando'; el anuncio lo hace role=\"status\"",
+    "patterns": [
+      "spin"
+    ]
   },
   "examples": [
     {

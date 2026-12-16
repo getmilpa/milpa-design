@@ -33,6 +33,7 @@
     "--ease-standard"
   ],
   "a11y": {
+    "keyboard": ["El marcador no recibe foco. Mantener el foco en el control que inició la carga."],
     "element": "<span> o <div> vacíos — jamás contienen texto ni controles, jamás reciben foco",
     "aria": [
       "cada .mui-skeleton lleva aria-hidden=\"true\" — es pintura, no contenido",
@@ -47,7 +48,10 @@
   },
   "motion": {
     "pulse": "mui-skeleton-pulse — opacidad 1 ↔ 0.55, --dur-deliberate --ease-standard infinite alternate: respira lento, no parpadea",
-    "reducedMotion": "contrato global de milpa-motion.css: 1 iteración de 1ms → el hueso queda estático a opacidad plena (degradación perfecta, sigue visible)"
+    "reducedMotion": "La superficie permanece estable, sin pulso.",
+    "patterns": [
+      "skeleton"
+    ]
   },
   "examples": [
     {

@@ -9,7 +9,8 @@
   "element": [
     "div (header opcional + body; el código SIEMPRE dentro de <pre><code>)"
   ],
-  "composes": [
+  "composes": ["button"],
+  "compositionNotes": [
     "button (slot __actions: .mui-btn mui-btn--ghost mui-btn--sm para copiar)"
   ],
   "anatomy": {
@@ -72,7 +73,12 @@
     "--space-3",
     "--space-4",
     "--radius-lg",
-    "--radius-full"
+    "--radius-full",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset",
+    "--radius-none"
   ],
   "a11y": {
     "element": "el código SIEMPRE en <pre><code> (bloque preformateado semántico). Con título visible, envolver en <figure> + <figcaption>. Si el body scrollea (overflow-x), lleva role=\"region\" + aria-label (o aria-labelledby al __file) + tabindex=\"0\" — mismo patrón que .mui-table-wrap",
@@ -92,7 +98,8 @@
   },
   "motion": {
     "transitions": "ninguna — pieza estática (los botones compuestos traen la suya)",
-    "reducedMotion": "n/a (el contrato global de milpa-motion.css rige igual)"
+    "reducedMotion": "El bloque permanece estable. La confirmación de copia se muestra al instante.",
+    "patterns": []
   },
   "examples": [
     {

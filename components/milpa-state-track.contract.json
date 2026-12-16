@@ -1,0 +1,78 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "state-track",
+  "layer": "component",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-state-track",
+  "summary": "Estado de un proceso y sus transiciones disponibles. La máquina de estados del servidor decide las acciones permitidas.",
+  "element": [
+    "ol"
+  ],
+  "composes": [
+    "button"
+  ],
+  "anatomy": {
+    "root": ".mui-state-track contiene la secuencia conocida.",
+    "step": ".mui-state-track__step en li, con etiqueta, estado en texto y acción opcional. Las ramas alternativas pueden agruparse en una lista."
+  },
+  "variants": {
+    "terminal": "data-terminal=\"true\" da forma cuadrada a un destino final. Se combina con el estado actual o disponible."
+  },
+  "states": {
+    "completed": "data-state=\"completed\" muestra una marca de finalización.",
+    "current": "aria-current=\"step\" identifica un solo paso actual.",
+    "available": "data-state=\"available\" señala un destino permitido con borde discontinuo.",
+    "future": "Sin atributo para los pasos futuros de lectura."
+  },
+  "tokens": [
+    "--space-2",
+    "--text-sm",
+    "--leading-normal",
+    "--font-body",
+    "--text-muted",
+    "--border-width",
+    "--border-style",
+    "--border",
+    "--radius-full",
+    "--text-xs",
+    "--space-4",
+    "--success",
+    "--success-bg",
+    "--success-border",
+    "--text-secondary",
+    "--accent-text",
+    "--weight-semibold",
+    "--accent",
+    "--accent-subtle",
+    "--focus-width",
+    "--radius-xs",
+    "--dur-fast",
+    "--ease-standard",
+    "--dur-base",
+    "--ease-settle"
+  ],
+  "a11y": {
+    "element": "ol",
+    "keyboard": [
+      "Solo los enlaces y botones de transiciones permitidas reciben foco. Tab recorre las acciones."
+    ],
+    "aria": [
+      "Usar lista ordenada para una secuencia y no ordenada para alternativas. Conservar el nombre de cada paso y un único aria-current. Indicar en texto los estados finales."
+    ]
+  },
+  "motion": {
+    "transitions": "El marcador actual se asienta en --dur-base. Las transiciones de tono usan --dur-fast.",
+    "reducedMotion": "Se conserva el estado final sin desplazamiento ni espera.",
+    "patterns": [
+      "select",
+      "confirm"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Entrega",
+      "html": "<ol class=\"mui-state-track\" aria-label=\"Envío\"><li class=\"mui-state-track__step\" data-state=\"completed\">En cola · listo</li><li class=\"mui-state-track__step\" aria-current=\"step\">Enviado</li><li class=\"mui-state-track__step\" data-state=\"available\" data-terminal=\"true\">Entregado · final disponible</li></ol>"
+    }
+  ]
+}

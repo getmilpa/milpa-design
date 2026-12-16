@@ -11,6 +11,7 @@
     "a",
     "span (wrapper con un focusable dentro — lo cubre :focus-within)"
   ],
+  "composes": ["button"],
   "anatomy": {
     "root": ".mui-tooltip — el host: lleva data-tip=\"texto\" y position:relative; puede ser el propio control interactivo o un wrapper",
     "::after": "el tooltip — content: attr(data-tip); width max-content, max-width 16rem, white-space normal (envuelve), pointer-events none, z var(--z-tooltip)"
@@ -62,7 +63,10 @@
   },
   "motion": {
     "transitions": "opacity + transform (rise 2px) en --dur-fast --ease-settle; germina y se asienta. transition-delay --dur-base solo en el estado visible: la entrada espera intención, la salida es inmediata.",
-    "reducedMotion": "contrato global de milpa-motion.css: la transición cae a 1ms (1 frame estático). El delay de entrada se conserva a propósito: es intención de hover (timing), no movimiento."
+    "reducedMotion": "La etiqueta y su posición final aparecen sin demora.",
+    "patterns": [
+      "hint"
+    ]
   },
   "examples": [
     {

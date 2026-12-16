@@ -2,10 +2,10 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "price",
   "layer": "component",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "stable",
   "class": "mui-price",
-  "summary": "El número del puesto: precio en mono (dígitos estables entre estados) con el monto protagonista y moneda/unidad como susurro. El precio anterior (__compare) va tachado en <s> — el tachado visual NO viaja a los lectores: el contrato exige nombre accesible (sr-only \"antes \" dentro del <s>, o aria-label). --lg para el protagonista de la PDP.",
+  "summary": "Precio de producto o servicio con moneda, unidad y precio anterior opcional. Usa dígitos tabulares para comparar importes.",
   "element": [
     "span (inline — dentro de card bodies, cart lines; en PDP el bloque lo aporta el layout)"
   ],
@@ -14,7 +14,9 @@
     "amount": ".mui-price__amount — text-base bold var(--text): el monto con su símbolo pegado ($29)",
     "currency": ".mui-price__currency — text-xs var(--text-secondary): código ISO (USD, MXN) cuando el símbolo es ambiguo",
     "compare": ".mui-price__compare — text-xs var(--text-muted) line-through: precio anterior, SIEMPRE con nombre accesible (ver a11y)",
-    "unit": ".mui-price__unit — text-xs var(--text-muted): la unidad (\"/mo\", \"/kg\")"
+    "unit": ".mui-price__unit — text-xs var(--text-muted): la unidad (\"/mo\", \"/kg\")",
+    "prefix": ".mui-price__prefix indica un precio inicial o aproximado.",
+    "note": ".mui-price__note explica vigencia, impuestos o condiciones en otra línea."
   },
   "variants": {
     "size": {
@@ -35,9 +37,14 @@
     "--text-3xl",
     "--weight-bold",
     "--leading-tight",
-    "--space-1_5"
+    "--space-1_5",
+    "--leading-normal",
+    "--font-body"
   ],
   "a11y": {
+    "keyboard": [
+      "La estructura no necesita foco. Tab recorre los enlaces y controles presentes en el orden de lectura."
+    ],
     "element": "__compare como <s> (semántica de \"ya no vigente\") — pero <s> NO se anuncia de forma consistente entre lectores: el nombre accesible es obligatorio",
     "aria": [
       "__compare: anteponer <span class=\"mui-sr-only\">antes </span> dentro del <s> (preferido — aria-label sobre <span>/<s> es inconsistente entre lectores); sin esto el lector anuncia dos precios sin distinción",
@@ -47,8 +54,11 @@
     "contrast": "amount var(--text) ≥4.5; currency var(--text-secondary) ≥4.5; compare/unit var(--text-muted) ≥4.5 — todos sobre --bg y --surface (gate). LÍMITE heredado del contrato de card: sobre --surface-raised var(--text-muted) NO alcanza AA — los precios con compare/unit van en cards default, no en --raised"
   },
   "motion": {
-    "transitions": "ninguna — pieza estática",
-    "reducedMotion": "n/a (el contrato global de milpa-motion.css rige igual)"
+    "transitions": "La cifra admite un solo resalte con data-motion=\"change\" al actualizar el importe.",
+    "reducedMotion": "La cifra y su unidad cambian juntas, sin destello.",
+    "patterns": [
+      "change"
+    ]
   },
   "examples": [
     {
@@ -58,6 +68,10 @@
     {
       "title": "PDP (--lg)",
       "html": "<span class=\"mui-price mui-price--lg\"><span class=\"mui-price__amount\">$120</span><span class=\"mui-price__currency\">MXN</span></span>"
+    },
+    {
+      "title": "Importe condicionado",
+      "html": "<span class=\"mui-price\"><span class=\"mui-price__prefix\">Desde</span><span class=\"mui-price__amount\">$200</span><span class=\"mui-price__currency\">MXN</span><span class=\"mui-price__unit\">por clase</span><span class=\"mui-price__note\">En paquetes de ocho</span></span>"
     }
   ]
 }

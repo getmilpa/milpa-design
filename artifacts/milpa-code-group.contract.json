@@ -51,7 +51,8 @@
   },
   "motion": {
     "transitions": "heredadas de tabs: color y border-color de la pestaña en --dur-fast --ease-standard; el grupo no anima nada propio",
-    "reducedMotion": "contrato global de milpa-motion.css: cae a 1ms sin pérdida semántica (la lleva aria-selected)"
+    "reducedMotion": "El panel seleccionado se muestra al instante y conserva su estado ARIA.",
+    "patterns": []
   },
   "examples": [
     {

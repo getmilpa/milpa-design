@@ -19,7 +19,7 @@
      :focus-visible. Jamás outline:none sin reemplazo.
    · Motion: transition con --dur-* / --ease-*; germina y se asienta,
      nunca rebota. El reduce lo cubre milpa-motion.css globalmente.
-   · Alturas de control: sm 2rem · md 2.5rem · lg 3rem (props privadas --_h).
+   · Controles: --control-min por densidad (32/40/50 px). Las variantes ajustan el ritmo.
    · Cascada: este archivo vive en @layer — el CSS del consumidor/plugin
      gana sin !important (THEMING.md).
    ════════════════════════════════════════════════════════════════════ */
@@ -27,6 +27,7 @@
 @layer milpa.tokens, milpa.motion, milpa.primitives, milpa.components, milpa.artifacts, milpa.layouts;
 
 @layer milpa.primitives {
+@layer base {
 
 /* ---------- base · box model + utilidades compartidas ---------- */
 [class^="mui-"], [class*=" mui-"],
@@ -59,10 +60,10 @@
    Default (sin variante) = neutral outline: definido por borde, funciona
    sobre cualquier superficie. El primario es oro y hay UNO por vista. */
 .mui-btn {
-  --_h: 2.5rem; --_px: var(--space-4); --_fs: var(--text-sm);
+  --_h: var(--control-min, calc(2 * var(--space-5))); --_px: var(--space-4); --_fs: var(--text-sm);
   display: inline-flex; align-items: center; justify-content: center;
   gap: var(--space-2);
-  height: var(--_h); padding: 0 var(--_px);
+  min-height: var(--_h); padding: 0 var(--_px);
   font-family: var(--font-body); font-size: var(--_fs);
   font-weight: var(--weight-medium); line-height: 1;
   letter-spacing: var(--tracking-normal); white-space: nowrap;
@@ -74,9 +75,10 @@
     background-color var(--dur-fast) var(--ease-standard),
     border-color     var(--dur-fast) var(--ease-standard),
     color            var(--dur-fast) var(--ease-standard),
-    transform        var(--dur-fast) var(--ease-settle);
+    transform        var(--dur-fast) var(--ease-settle),
+    scale            var(--dur-fast) var(--ease-settle);
 }
-.mui-btn:hover  { color: var(--text); border-color: var(--border-strong); transform: translateY(-1px); }
+.mui-btn:hover  { color: var(--text); border-color: var(--border-strong); transform: translateY(var(--_hover-lift, -1px)); }
 .mui-btn:active { transform: translateY(0); }
 .mui-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 .mui-btn[disabled], .mui-btn[aria-disabled="true"] {
@@ -129,18 +131,23 @@
 .mui-btn--ghost:hover { background: var(--surface-raised); border-color: transparent; }
 
 /* tamaños */
-.mui-btn--sm { --_h: 2rem;  --_px: var(--space-3); --_fs: var(--text-xs); border-radius: var(--radius-sm); }
-.mui-btn--lg { --_h: 3rem;  --_px: var(--space-5); --_fs: var(--text-base); border-radius: var(--radius-md); }
+.mui-btn--sm { --_px: var(--space-3); --_fs: var(--text-xs); border-radius: var(--radius-sm); }
+.mui-btn--lg { --_h: calc(var(--control-min, 2.5rem) + var(--space-2)); --_px: var(--space-5); --_fs: var(--text-base); border-radius: var(--radius-md); }
 .mui-btn--icon { width: var(--_h); padding: 0; flex: none; }
 .mui-btn--full { width: 100%; }
 
-/* loading — la semántica es aria-busy; el spinner es consecuencia */
-.mui-btn[aria-busy="true"] { pointer-events: none; }
-.mui-btn[aria-busy="true"]::before {
-  content: ""; width: 1em; height: 1em; flex: none;
-  border-radius: var(--radius-full);
-  border: 2px solid currentColor; border-inline-end-color: transparent;
-  animation: mui-spin var(--dur-deliberate) linear infinite;
+/* El nombre accesible de una acción conmutable se mantiene estable. */
+.mui-btn[aria-pressed="true"] {
+  color: var(--accent-text); background: var(--accent-subtle); border-color: var(--accent);
+  box-shadow: inset 0 0 0 var(--border-width) var(--accent);
+}
+
+/* La señal vive fuera del flujo y conserva el ancho incluso en botones de icono. */
+.mui-btn[aria-busy="true"] { position: relative; cursor: progress; }
+.mui-btn[aria-busy="true"]::after {
+  content: ""; position: absolute; pointer-events: none; inset-inline: 22%; bottom: var(--space-1);
+  height: var(--focus-width); background: currentColor; border-radius: var(--radius-full);
+  animation: var(--_milpa-loop, milpa-busy) var(--dur-deliberate) var(--ease-standard) infinite alternate;
 }
 
 /* ---------- Field · .mui-field ----------
@@ -162,8 +169,8 @@
    bg = var(--bg): un paso hundido respecto a la superficie (inset sutil,
    la definición la da el borde — regla 1). */
 .mui-input {
-  --_h: 2.5rem;
-  width: 100%; height: var(--_h); padding: 0 var(--space-3);
+  --_h: var(--control-min, calc(2 * var(--space-5)));
+  width: 100%; min-width: 0; height: var(--_h); padding: 0 var(--space-3);
   font-family: var(--font-body); font-size: var(--text-sm);
   color: var(--text); background: var(--bg);
   border: var(--border-width) var(--border-style) var(--border-strong); border-radius: var(--radius-base);
@@ -173,15 +180,15 @@
 }
 .mui-input::placeholder { color: var(--text-muted); opacity: 1; }
 .mui-input:focus-visible {
-  outline: var(--focus-width) solid var(--focus); outline-offset: 1px;
+  outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset);
   border-color: var(--focus);
 }
 .mui-input[aria-invalid="true"] { border-color: var(--danger); }
 .mui-input[aria-invalid="true"]:focus-visible { outline-color: var(--danger); border-color: var(--danger); }
 .mui-input[disabled] { opacity: 0.5; cursor: not-allowed; }
 .mui-input[readonly] { background: var(--surface); }
-.mui-input--sm { --_h: 2rem; font-size: var(--text-xs); border-radius: var(--radius-sm); }
-.mui-input--lg { --_h: 3rem; font-size: var(--text-base); }
+.mui-input--sm { font-size: var(--text-xs); border-radius: var(--radius-sm); }
+.mui-input--lg { --_h: calc(var(--control-min, 2.5rem) + var(--space-2)); font-size: var(--text-base); }
 
 /* input-group — prefijo/sufijo (ícono, unidad, kbd) superpuesto al input */
 .mui-input-group { position: relative; display: block; }
@@ -207,7 +214,7 @@
 }
 .mui-input-group--stepper:focus-within { border-color: var(--focus); }
 .mui-input-group--stepper > .mui-input {
-  border: 0; border-radius: 0; background: transparent;
+  border: 0; border-radius: var(--radius-none); background: transparent;
   width: 3rem; text-align: center; padding-inline: 0;
 }
 .mui-input-group--stepper > .mui-input:focus-visible { outline: 0; } /* el grupo es el control */
@@ -260,7 +267,7 @@
 }
 .mui-textarea::placeholder { color: var(--text-muted); opacity: 1; }
 .mui-textarea:focus-visible {
-  outline: var(--focus-width) solid var(--focus); outline-offset: 1px;
+  outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset);
   border-color: var(--focus);
 }
 .mui-textarea[aria-invalid="true"] { border-color: var(--danger); }
@@ -280,16 +287,16 @@
   top: 50%; inset-inline-end: var(--space-3);
   width: 0.5rem; height: 0.5rem;
   color: var(--text-muted);
-  border-inline-end: 2px solid currentColor;
-  border-block-end:  2px solid currentColor;
+  border-inline-end: var(--focus-width) solid currentColor;
+  border-block-end:  var(--focus-width) solid currentColor;
   /* -75%: compensa el centro óptico del chevrón rotado */
   transform: translateY(-75%) rotate(45deg);
   pointer-events: none;
 }
 
 .mui-select {
-  --_h: 2.5rem;
-  width: 100%; height: var(--_h);
+  --_h: var(--control-min, calc(2 * var(--space-5)));
+  width: 100%; min-width: 0; height: var(--_h);
   padding-block: 0; padding-inline: var(--space-3) var(--space-8);
   font-family: var(--font-body); font-size: var(--text-sm);
   color: var(--text); background: var(--bg);
@@ -300,7 +307,7 @@
     background-color var(--dur-fast) var(--ease-standard);
 }
 .mui-select:focus-visible {
-  outline: var(--focus-width) solid var(--focus); outline-offset: 1px;
+  outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset);
   border-color: var(--focus);
 }
 .mui-select[aria-invalid="true"] { border-color: var(--danger); }
@@ -310,8 +317,8 @@
 .mui-select-wrap:has(.mui-select[disabled])::after { opacity: 0.5; }
 
 /* tamaños — mismas alturas de control que .mui-input */
-.mui-select--sm { --_h: 2rem; font-size: var(--text-xs); border-radius: var(--radius-sm); }
-.mui-select--lg { --_h: 3rem; font-size: var(--text-base); }
+.mui-select--sm { font-size: var(--text-xs); border-radius: var(--radius-sm); }
+.mui-select--lg { --_h: calc(var(--control-min, 2.5rem) + var(--space-2)); font-size: var(--text-base); }
 
 /* multiple — listbox inline: altura libre, sin chevrón (no hay popup) */
 .mui-select[multiple] {
@@ -358,7 +365,7 @@
 }
 .mui-checkbox:hover, .mui-radio:hover { border-color: var(--text-muted); }
 .mui-checkbox:focus-visible, .mui-radio:focus-visible {
-  outline: var(--focus-width) solid var(--focus); outline-offset: 1px;
+  outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset);
 }
 .mui-checkbox:checked, .mui-checkbox:indeterminate, .mui-radio:checked {
   background: var(--accent); border-color: var(--accent-active);
@@ -371,7 +378,7 @@
 [data-theme="light"] .mui-checkbox:indeterminate,
 [data-theme="light"] .mui-radio:checked {
   background: var(--bg);
-  border-width: 2px; border-color: var(--accent);
+  border-width: max(var(--border-width), var(--focus-width)); border-color: var(--accent);
   color: var(--accent-text);
 }
 .mui-checkbox[aria-invalid="true"], .mui-radio[aria-invalid="true"] { border-color: var(--danger); }
@@ -440,7 +447,7 @@
 /* thumb — decorativo (content:""); el estado es :checked */
 .mui-switch::before {
   content: ""; position: absolute;
-  top: 50%; inset-inline-start: var(--space-0_5);
+  top: 50%; inset-inline-start: calc((var(--_h) - var(--_thumb)) / 2 - var(--border-width));
   width: var(--_thumb); height: var(--_thumb);
   background: var(--text-secondary); border-radius: var(--radius-full);
   transform: translateY(-50%);
@@ -449,15 +456,15 @@
     background-color var(--dur-fast) var(--ease-standard);
 }
 .mui-switch:hover { border-color: var(--text-secondary); }
-.mui-switch:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: 1px; }
+.mui-switch:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 .mui-switch:checked { background: var(--accent); border-color: var(--accent-active); }
 .mui-switch:checked::before {
   background: var(--text-on-accent);
-  transform: translate(var(--space-4), -50%); /* recorrido exacto = 1rem */
+  transform: translate(calc(var(--_w) - var(--_h)), -50%); /* recorrido exacto = 1rem */
 }
 /* transform no es lógico: :dir() resuelve la direccionalidad COMPUTADA
    (atributo dir o CSS direction), incluidos islotes ltr dentro de rtl */
-.mui-switch:checked:dir(rtl)::before { transform: translate(calc(-1 * var(--space-4)), -50%); }
+.mui-switch:checked:dir(rtl)::before { transform: translate(calc(var(--_h) - var(--_w)), -50%); }
 /* regla 2: en light el oro no es fill sólido → track var(--accent-subtle)
    + borde var(--accent) + thumb var(--accent-text), espejo del primario
    ghost light (mismo esquema que su hover). Medido: thumb 5.10 sobre el
@@ -473,6 +480,8 @@
    envuelve control + texto (+ hint) — click en cualquier parte activa. */
 .mui-choice {
   display: inline-flex; align-items: flex-start; gap: var(--space-2);
+  min-height: var(--control-min, 2.5rem);
+  padding-block: max(0px, (var(--control-min, 2.5rem) - var(--text-sm) * var(--leading-normal)) / 2);
   cursor: pointer; user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -515,14 +524,16 @@
    pares cableados en el gate), el borde es refuerzo decorativo. */
 .mui-badge {
   display: inline-flex; align-items: center; gap: var(--space-1);
-  padding: 0.2em 0.55em;
-  font-family: var(--font-mono); font-size: var(--text-2xs);
+  padding: var(--space-0_5) var(--space-2);
+  font-family: var(--font-mono); font-size: var(--text-xs); font-variant-numeric: tabular-nums;
   font-weight: var(--weight-regular); line-height: var(--leading-snug);
   white-space: nowrap;
   color: var(--text-secondary);
   background: transparent;
   border: var(--border-width) var(--border-style) var(--border); border-radius: var(--radius-full);
 }
+.mui-badge--sm { padding-inline: var(--space-1_5); font-size: var(--text-2xs); }
+.mui-badge--lg { padding: var(--space-1) var(--space-3); font-size: var(--text-sm); }
 .mui-badge--accent    { color: var(--accent-text);    background: var(--accent-subtle);    border-color: var(--accent-active); }
 .mui-badge--secondary { color: var(--secondary-text); background: var(--secondary-subtle); border-color: var(--secondary-border); }
 .mui-badge--success   { color: var(--success); background: var(--success-bg); border-color: var(--success-border); }
@@ -547,7 +558,7 @@
   line-height: var(--leading-snug);
   color: var(--text);
   background: var(--surface-raised);
-  border: var(--border-width) var(--border-style) var(--border); border-bottom-width: 2px;
+  border: var(--border-width) var(--border-style) var(--border); border-bottom-width: calc(2 * var(--border-width));
   border-radius: var(--radius-xs);
   vertical-align: middle;
 }
@@ -593,9 +604,9 @@
    reduced-motion queda en 1 frame (anillo estático, cuarto abierto). */
 .mui-spinner {
   display: inline-block; width: 1em; height: 1em; flex: none;
-  border: 2px solid currentColor; border-inline-end-color: transparent;
+  border: var(--focus-width) solid currentColor; border-inline-end-color: transparent;
   border-radius: var(--radius-full);
-  animation: mui-spin var(--dur-deliberate) linear infinite;
+  animation: var(--_milpa-loop, mui-spin) var(--dur-deliberate) linear infinite;
   vertical-align: middle;
 }
 
@@ -605,9 +616,10 @@
    el indicador — pares fill/track ≥3:1 cableados en el gate. El
    consumidor pone width inline y aria-valuenow (mismo valor). */
 .mui-progress {
-  display: block; width: 100%; height: var(--space-2);
+  display: block; width: 100%; height: 0.5rem;
   background: var(--surface-raised);
-  border: var(--border-width) var(--border-style) var(--border);
+  /* El borde interior no consume los 4 px de la pista con borderWeight=strong. */
+  box-shadow: inset 0 0 0 var(--border-width) var(--border);
   border-radius: var(--radius-full);
   overflow: hidden;
 }
@@ -620,6 +632,28 @@
 .mui-progress--success .mui-progress__bar { background: var(--success); }
 .mui-progress--warning .mui-progress__bar { background: var(--warning); }
 .mui-progress--danger  .mui-progress__bar { background: var(--danger); }
+
+.mui-progress--sm { height: 4px; }
+.mui-progress--lg { height: 10px; }
+/* El renderer puede emitir width:100% en la barra. La fracción es visual. */
+.mui-progress[data-indeterminate="true"] .mui-progress__bar {
+  width: 100%; transform: scaleX(0.36); transition: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mui-progress[data-indeterminate="true"] .mui-progress__bar {
+    animation: var(--_milpa-loop, milpa-indeterminate) calc(2 * var(--dur-deliberate)) var(--ease-standard) infinite;
+  }
+}
+.mui-progress-group {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2); align-items: baseline; color: var(--text-secondary);
+  font: var(--text-sm)/var(--leading-snug) var(--font-body);
+}
+.mui-progress-group__label { overflow-wrap: anywhere; }
+.mui-progress-group__value {
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text);
+}
+.mui-progress-group > .mui-progress { grid-column: 1 / -1; }
 
 /* ---------- Divider · .mui-divider ----------
    Separación = una línea sutil, sin peso visual. <hr> para el caso
@@ -668,4 +702,203 @@
 .mui-badge--deprecated   { color: var(--danger);  background: var(--danger-bg);  border-color: var(--danger-border); }
 .mui-badge--experimental { color: var(--warning); background: var(--warning-bg); border-color: var(--warning-border); }
 
+/* ---------- Disclosure · details nativo, sin límite editorial ---------- */
+.mui-disclosure {
+  width: 100%; min-width: 0; color: var(--text);
+  font: var(--text-sm)/var(--leading-normal) var(--font-body);
+  border: var(--border-width) var(--border-style) var(--border);
+  border-radius: var(--radius-base);
+}
+.mui-disclosure--ghost {
+  border: 0; border-block-end: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-none);
+}
+.mui-disclosure--card {
+  background: var(--surface); box-shadow: var(--shadow-base);
+  border-color: var(--border-subtle); border-radius: var(--radius-lg);
+  backdrop-filter: var(--surface-backdrop);
+}
+.mui-disclosure__trigger {
+  display: flex; align-items: center; gap: var(--space-2);
+  min-height: var(--control-min, 2.5rem); padding: var(--space-3) var(--space-4);
+  overflow-wrap: anywhere; cursor: pointer; list-style: none;
+  font-weight: var(--weight-medium); border-radius: inherit;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+.mui-disclosure__trigger::-webkit-details-marker { display: none; }
+.mui-disclosure__trigger::marker { content: ""; }
+.mui-disclosure__trigger:hover { color: var(--accent-text); }
+.mui-disclosure__trigger:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.mui-disclosure__meta { margin-inline-start: auto; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.mui-disclosure__chevron, .mui-disclosure__trigger:not(:has(> .mui-disclosure__chevron))::after {
+  content: ""; flex: none; margin-inline-start: auto;
+  width: 0.55em; height: 0.55em;
+  border-right: var(--focus-width) solid currentColor; border-bottom: var(--focus-width) solid currentColor;
+  transform: rotate(45deg); transition: transform var(--dur-fast) var(--ease-settle);
+}
+.mui-disclosure__meta + .mui-disclosure__chevron,
+.mui-disclosure__trigger:has(> .mui-disclosure__meta)::after { margin-inline-start: var(--space-1); }
+.mui-disclosure[open] > .mui-disclosure__trigger > .mui-disclosure__chevron,
+.mui-disclosure[open] > .mui-disclosure__trigger:not(:has(> .mui-disclosure__chevron))::after {
+  transform: rotate(225deg);
+}
+.mui-disclosure__body {
+  min-width: 0; padding: 0 var(--space-4) var(--space-4);
+  color: var(--text-secondary); overflow-wrap: anywhere;
+}
+.mui-disclosure__body > p { margin-block: 0 var(--space-2); }
+.mui-disclosure--ghost > :is(.mui-disclosure__trigger, .mui-disclosure__body) { padding-inline: 0; }
+
+/* ---------- Live · regiones persistentes de estado y recuperación ---------- */
+.mui-live-status, .mui-live-error {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  min-width: 0; min-height: 1.5em; color: var(--text-secondary);
+  font: var(--text-sm)/var(--leading-normal) var(--font-body);
+  overflow-wrap: anywhere;
+}
+/* Reserva de líneas, sin truncar un mensaje más largo o traducido. El área
+   de reintento admite también un botón en otra fila al estrechar la vista. */
+:is(.mui-live-status, .mui-live-error)[data-lines="2"] { min-block-size: 2lh; }
+:is(.mui-live-status, .mui-live-error)[data-lines="3"] { min-block-size: 3lh; }
+:is(.mui-live-status, .mui-live-error)[data-lines="4"] { min-block-size: 4lh; }
+.mui-live-error.mui-live-error--retry {
+  min-block-size: calc(2lh + var(--control-min, 2.5rem) + 3 * var(--space-2) + 2 * var(--border-width));
+}
+.mui-live-status[aria-busy="true"]::before {
+  content: ""; flex: none; width: 0.75em; height: 0.75em;
+  border: var(--focus-width) solid var(--accent); border-inline-end-color: transparent;
+  border-radius: var(--radius-full);
+  animation: var(--_milpa-loop, mui-spin) var(--dur-deliberate) var(--ease-linear) infinite;
+}
+.mui-live-error:not(:empty) {
+  color: var(--danger); background: var(--danger-bg);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) var(--border-style) var(--danger-border);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Segmented · elección excluyente, radios nativos ---------- */
+.mui-segmented { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.mui-segmented > legend { padding: 0; color: var(--text-secondary); font-size: var(--text-sm); }
+.mui-segmented__options {
+  display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--space-1);
+  width: fit-content; max-width: 100%; padding: var(--space-1);
+  background: var(--bg); border: var(--border-width) var(--border-style) var(--border);
+  border-radius: var(--radius-md);
+}
+.mui-segmented__option {
+  position: relative; display: flex; flex: 1 0 auto; align-items: center; justify-content: center;
+  max-width: 100%; min-height: var(--control-min, 2.5rem);
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm);
+  font: var(--weight-medium) var(--text-sm)/var(--leading-snug) var(--font-body);
+  text-align: center; color: var(--text-secondary); overflow-wrap: anywhere; cursor: pointer;
+}
+.mui-segmented__option > input[type="radio"] {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit;
+}
+.mui-segmented__option:hover { background: var(--surface); }
+.mui-segmented__option:has(:checked) {
+  background: var(--accent-subtle); color: var(--accent-text);
+  box-shadow: inset 0 0 0 var(--border-width) var(--accent);
+}
+.mui-segmented__option:has(:focus-visible) {
+  outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset);
+}
+.mui-segmented__option:has(:disabled) { opacity: 0.6; cursor: not-allowed; }
+@media (forced-colors: active) {
+  .mui-segmented__option:has(:checked) {
+    outline: var(--focus-width) solid Highlight; text-decoration: underline;
+  }
+}
+
+/* ---------- Chip · alternar un criterio o retirar un filtro ---------- */
+.mui-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--control-min, 2.5rem); max-width: 100%;
+  padding: var(--space-1) var(--space-3);
+  background: transparent; color: var(--text-secondary); cursor: pointer;
+  border: var(--border-width) var(--border-style) var(--border); border-radius: var(--radius-full);
+  font: var(--text-sm)/var(--leading-snug) var(--font-body); overflow-wrap: anywhere;
+}
+.mui-chip:hover { border-color: var(--border-strong); color: var(--text); }
+.mui-chip[aria-pressed="true"], .mui-chip--remove {
+  color: var(--accent-text); background: var(--accent-subtle); border-color: var(--accent);
+}
+.mui-chip[aria-pressed="true"]::before { content: "✓" / ""; }
+.mui-chip--remove::after { content: "×" / ""; font-size: var(--text-lg); line-height: 1; }
+.mui-chip:disabled { opacity: 0.5; cursor: not-allowed; }
+.mui-chip:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+/* ---------- Meter · medida acotada (cupo, cuota, capacidad) ---------- */
+.mui-meter {
+  --_meter-fill: var(--secondary-text);
+  display: block; width: 100%; height: 0.5rem;
+  border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-full); appearance: none;
+  background: var(--surface-raised); overflow: hidden;
+}
+.mui-meter--warning { --_meter-fill: var(--warning); }
+.mui-meter--danger { --_meter-fill: var(--danger); }
+.mui-meter::-webkit-meter-bar { height: 100%; border: 0; background: var(--surface-raised); }
+.mui-meter::-webkit-meter-optimum-value,
+.mui-meter::-webkit-meter-suboptimum-value,
+.mui-meter::-webkit-meter-even-less-good-value { background: var(--_meter-fill); }
+.mui-meter::-moz-meter-bar { background: var(--_meter-fill); }
+@media (forced-colors: active) {
+  .mui-meter { appearance: auto; }
+}
+
+/* Microinteracciones. El pulso sólo dura mientras el control está pulsado. */
+.mui-chip, .mui-segmented__option, .mui-badge {
+  transition:
+    color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard),
+    scale var(--dur-fast) var(--ease-settle);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.mui-btn, .mui-chip):active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]),
+  .mui-segmented__option:active:not(:has(:disabled)) { scale: var(--_press-scale, 0.98); }
+  .mui-live-error:not(:empty) { animation: milpa-enter var(--dur-base) var(--ease-settle); }
+  .mui-disclosure[open] > .mui-disclosure__body {
+    animation: milpa-fade var(--dur-base) var(--ease-standard);
+  }
+}
+
+/* Los motores que interpolan auto también pueden cerrar suavemente.
+   El estado abierto y el orden del foco dependen siempre de details. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .mui-disclosure::details-content {
+      interpolate-size: allow-keywords; block-size: 0; overflow: clip;
+      transition: block-size var(--dur-base) var(--ease-settle),
+                  content-visibility var(--dur-base) allow-discrete;
+    }
+    .mui-disclosure[open]::details-content { block-size: auto; }
+  }
+}
+
+/* Los colores forzados suprimen fondos y sombras. Usar la paleta del
+   sistema sólo en las marcas de estado, sin fijar la tinta del texto. */
+@media (forced-colors: active) {
+  .mui-progress { outline: var(--border-width) solid CanvasText; }
+  .mui-progress .mui-progress__bar,
+  .mui-btn[aria-busy="true"]::after,
+  .mui-checkbox:is(:checked, :indeterminate)::before,
+  .mui-radio:checked::after,
+  .mui-switch::before, .mui-switch:checked::before,
+  [data-theme="light"] .mui-switch:checked::before {
+    forced-color-adjust: none; background: Highlight;
+  }
+  .mui-switch:not(:checked)::before { background: ButtonText; }
+  .mui-btn[aria-pressed="true"] {
+    border-style: dashed; text-decoration: underline;
+  }
+}
+
+} /* base */
+
+/* Por encima de las reglas de la propia capa, incluso las que cambian
+   display por breakpoint. Sólo afecta a las piezas Milpa. */
+:where([class^="mui-"], [class*=" mui-"])[hidden] { display: none; }
 } /* @layer milpa.primitives */

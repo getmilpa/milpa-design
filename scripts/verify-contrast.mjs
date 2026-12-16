@@ -4,6 +4,7 @@
  * leyendo los valores reales de tokens/milpa-tokens.json (DTCG). Sin dependencias.
  * Sale con código 1 si algún par falla → sirve como test de CI.
  */
+import { luminance, parseColor, ratio } from '../tokens/color.mjs';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -20,10 +21,7 @@ const prim = (ref) => {
 const role = (theme, name) => prim(tok.theme[theme][name].$value);
 
 // --- WCAG ---
-const hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-const Y = (h) => { const [r, g, b] = hx(h).map(lin); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-const CR = (f, b) => { const a = Y(f), c = Y(b), hi = Math.max(a, c), lo = Math.min(a, c); return (hi + 0.05) / (lo + 0.05); };
+const CR = (f, b) => ratio(luminance(parseColor(f)), luminance(parseColor(b)));
 
 // [ fg-role, bg-role, min, themes? ]  (bg-role resuelto desde el mismo tema)
 // Los pares viven en contrast-pairs.mjs — datos compartidos con theme.contract.json.

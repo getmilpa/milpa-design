@@ -38,9 +38,14 @@
     "--space-4",
     "--radius-xs",
     "--dur-fast",
-    "--ease-standard"
+    "--ease-standard",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset"
   ],
   "a11y": {
+    "keyboard": ["La estructura no necesita foco. Tab recorre los enlaces y controles presentes en el orden de lectura."],
     "element": "div[role=\"status\"]: se expone como región de estado (aria-live polite implícito) — correcto para un hecho de la página que los AT deben poder encontrar; renderizado server-side con la página, nunca inyectado después (evita el anuncio en frío)",
     "aria": [
       "el ícono lleva aria-hidden=\"true\": es refuerzo — ambas versiones se nombran EN TEXTO dentro de __text",
@@ -54,7 +59,10 @@
   },
   "motion": {
     "transitions": "solo el trazo del link: text-decoration-thickness con --dur-fast --ease-standard",
-    "reducedMotion": "el contrato global de milpa-motion.css rige igual (1ms)"
+    "reducedMotion": "El estado final de los enlaces se muestra de inmediato.",
+    "patterns": [
+      "feedback"
+    ]
   },
   "examples": [
     {

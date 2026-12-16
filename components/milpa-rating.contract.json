@@ -39,7 +39,9 @@
     "--text-sm",
     "--text-xs",
     "--space-1_5",
-    "--space-0_5"
+    "--space-0_5",
+    "--focus-width",
+    "--focus-offset"
   ],
   "a11y": {
     "element": "el número de estrellas del markup es cosmético: la verdad es el aria-label del role=\"img\"",
@@ -58,7 +60,8 @@
   },
   "motion": {
     "transitions": "ninguna — pieza estática (el color del link de __count cambia sin transición)",
-    "reducedMotion": "n/a (el contrato global de milpa-motion.css rige igual)"
+    "reducedMotion": "Las estrellas, el valor y el recuento se leen sin transición.",
+    "patterns": []
   },
   "examples": [
     {

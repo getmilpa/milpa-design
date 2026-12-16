@@ -2,14 +2,15 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "docs",
   "layer": "layout",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "status": "stable",
   "class": "mui-docs",
-  "summary": "La parcela de lectura — shell de documentación versionada: topbar sticky con velo (color-mix + blur) hermano ANTERIOR al grid, y grid de 3 columnas nav / artículo / toc centrado a 90rem sobre var(--bg). Reusa el idioma del shell admin (barra-grano en el item actual) pero es un layout de LECTURA: compone los artefactos de contenido (prose, toc, search, breadcrumbs, version-*) sin redeclararlos. <1100px se cae la columna del toc (reaparece como <details> plegado arriba del artículo); ≤880px el nav inline se oculta y el .mui-docs__nav-toggle abre (showModal()) un <dialog class=\"mui-drawer mui-drawer--start\"> hermano (top layer, sin overflow-x:clip) con el árbol de navegación duplicado.",
+  "summary": "Documentación versionada con cabecera, navegación lateral, artículo e índice. En pantallas pequeñas los controles se redistribuyen y el índice aparece dentro del artículo.",
   "element": [
     "div (el grid .mui-docs; el topbar es un <header class=\"mui-docs__topbar\"> hermano ANTERIOR al grid — nunca columna; el menú móvil ≤880px tampoco vive en el grid — es un <dialog class=\"mui-drawer mui-drawer--start\"> hermano del grid (fuera de él), insertado tras el topbar y antes del grid, ver mui-drawer.contract.json)"
   ],
-  "composes": [
+  "composes": ["prose", "toc", "search", "version-switcher", "version-banner", "breadcrumbs", "button", "drawer", "pager"],
+  "compositionNotes": [
     "prose (el artículo dentro de __main)",
     "toc (dentro de __aside; <1100px el mismo nav dentro de .mui-docs__toc-inline)",
     "search (el .mui-search-trigger vive en __topbar-actions; el dialog compone modal)",
@@ -21,10 +22,10 @@
   ],
   "anatomy": {
     "root": ".mui-docs — grid [minmax(15rem,17rem) minmax(0,1fr) minmax(13rem,15rem)], gap clamp(space-6..space-10), max-width 90rem centrado, padding-inline clamp(space-4..space-8). Vive sobre var(--bg): el body del consumidor pone background var(--bg) + color var(--text)",
-    "topbar": ".mui-docs__topbar — <header> sticky top 0 (z-sticky, 3.5rem), velo color-mix(in srgb, var(--bg) 85%, transparent) + blur(10px), borde inferior border-subtle; su padding-inline se estira con max() para alinear el contenido con la parcela centrada",
+    "topbar": ".mui-docs__topbar precede a la cuadrícula. La cabecera fija tiene altura mínima --header-h. Hasta 880 px puede distribuirse en varias filas y hasta 44rem se desplaza junto al documento para dejar más espacio de lectura.",
     "brand": ".mui-docs__brand — <a> slot del símbolo Grano + wordmark; display weight-medium tracking-tight var(--text)",
     "topbar-nav": ".mui-docs__topbar-nav — <nav aria-label> con links que componen .mui-btn mui-btn--ghost mui-btn--sm; oculto ≤880px (duplicarlos como primer grupo del drawer)",
-    "topbar-actions": ".mui-docs__topbar-actions — flex empujado al final: .mui-search-trigger + .mui-version-switcher + toggle de tema",
+    "topbar-actions": ".mui-docs__topbar-actions agrupa búsqueda, selector de versión y controles. Envuelve el selector y su menú en .mui-docs__versions para que el panel quepa en vistas estrechas. Hasta 30rem se ocultan el detalle opcional de búsqueda y la tecla de atajo.",
     "nav-toggle": ".mui-docs__nav-toggle — <button> hamburguesa que compone .mui-btn mui-btn--ghost mui-btn--icon; display none, aparece ≤880px; lleva aria-expanded + aria-controls apuntando al id del <dialog class=\"mui-drawer mui-drawer--start\"> del menú móvil (no al id del nav — el nav ≤880px está oculto, no es el panel)",
     "nav": ".mui-docs__nav — <nav aria-label=\"Documentación\"> (col 1): sticky top 3.5rem, max-height calc(100dvh - topbar), overflow-y auto, padding space-8/space-1 (el inline deja vivir al anillo de foco en el scroll container — precedente .mui-toc), scrollbar sutil (thin, thumb var(--border)); ≤880px se oculta (display: none) — el mismo árbol de grupos/items vive duplicado en el <dialog class=\"mui-drawer mui-drawer--start\"> que abre el nav-toggle",
     "nav-group": ".mui-docs__nav-group — grupo; margin-block-start space-5 entre grupos",
@@ -78,9 +79,18 @@
     "--radius-full",
     "--z-sticky",
     "--dur-fast",
-    "--ease-standard"
+    "--ease-standard",
+    "--header-h",
+    "--container-wide",
+    "--blur-lg",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset",
+    "--radius-none"
   ],
   "a11y": {
+    "aria": ["Distinguir la navegación de documentación de la navegación de página mediante nombres accesibles."],
     "landmarks": "estructura obligatoria: <header> (topbar, con <nav aria-label=\"secciones\"> adentro si lleva links) + <nav aria-label=\"Documentación\" id> (__nav) + <main id> (uno solo, destino del skip-link) + <aside> (__aside; adentro el <nav> del toc con su propio aria-label — dos nav distinguibles por label). El pager también es <nav aria-label=\"Paginación\">. El menú móvil ≤880px vive en un <dialog class=\"mui-drawer mui-drawer--start\"> HERMANO del grid (fuera, no dentro — ver mui-drawer.contract.json); el cierre accesible del panel vive en Esc, el backdrop nativo y el botón de cierre del drawer, no en un scrim",
     "skipLink": "recomendado: componer .mui-shell__skip como PRIMER hijo del <body> con href al id del main — es position fixed, funciona fuera del shell admin",
     "keyboard": [
@@ -97,12 +107,17 @@
   },
   "motion": {
     "transitions": "Hovers (nav-item, pager, summary) en --dur-fast --ease-standard — la única animación que declara el propio mui-docs. El menú móvil (<dialog class=\"mui-drawer mui-drawer--start\">) trae su propia entrada — ver mui-drawer.contract.json (motion.enter)",
-    "reducedMotion": "contrato global de milpa-motion.css: los hovers de nav-item/pager/summary no animan transform y no hay movimiento que reducir. El <dialog class=\"mui-drawer mui-drawer--start\"> reduce por su propio contrato"
+    "reducedMotion": "contrato global de milpa-motion.css: los hovers de nav-item/pager/summary no animan transform y no hay movimiento que reducir. El <dialog class=\"mui-drawer mui-drawer--start\"> reduce por su propio contrato",
+    "patterns": [
+      "feedback",
+      "select",
+      "slide"
+    ]
   },
   "examples": [
     {
       "title": "Parcela completa: topbar + nav + artículo + toc (+ toggle móvil → dialog hermano)",
-      "html": "<header class=\"mui-docs__topbar\"><button type=\"button\" class=\"mui-btn mui-btn--ghost mui-btn--icon mui-docs__nav-toggle\" aria-expanded=\"false\" aria-controls=\"docs-menu\" aria-label=\"Abrir navegación\"><!-- ícono hamburguesa --></button><a class=\"mui-docs__brand\" href=\"/docs\"><!-- Grano SVG -->Milpa</a><nav class=\"mui-docs__topbar-nav\" aria-label=\"secciones\"><a class=\"mui-btn mui-btn--ghost mui-btn--sm\" href=\"/docs/0.2/guia\">Guía</a><a class=\"mui-btn mui-btn--ghost mui-btn--sm\" href=\"/docs/0.2/api\">API</a></nav><div class=\"mui-docs__topbar-actions\"><button type=\"button\" class=\"mui-search-trigger\"><!-- ver contrato search --></button><!-- .mui-version-switcher: ver contrato version-switcher --><button type=\"button\" class=\"mui-btn mui-btn--ghost mui-btn--icon\" aria-label=\"Cambiar tema\"><!-- ícono --></button></div></header><dialog class=\"mui-drawer mui-drawer--start\" id=\"docs-menu\" aria-labelledby=\"docs-menu-title\"><header class=\"mui-drawer__header\"><h2 class=\"mui-drawer__title\" id=\"docs-menu-title\">Docs</h2><button class=\"mui-btn mui-btn--ghost mui-btn--icon\" type=\"button\" aria-label=\"Cerrar menú\">✕</button></header><div class=\"mui-drawer__body\"><nav aria-label=\"Documentación\"><div class=\"mui-docs__nav-group\"><p class=\"mui-docs__nav-heading\">Secciones</p><a class=\"mui-docs__nav-item\" href=\"/docs/0.2/guia\">Guía</a><a class=\"mui-docs__nav-item\" href=\"/docs/0.2/api\">API</a></div><div class=\"mui-docs__nav-group\"><p class=\"mui-docs__nav-heading\">Empezar</p><a class=\"mui-docs__nav-item\" href=\"/docs/0.2/instalacion\" aria-current=\"page\">Instalación</a><a class=\"mui-docs__nav-item\" href=\"/docs/0.2/tokens\">Tokens</a></div></nav></div></dialog><div class=\"mui-docs\"><nav class=\"mui-docs__nav\" id=\"docs-nav\" aria-label=\"Documentación\"><div class=\"mui-docs__nav-group\"><p class=\"mui-docs__nav-heading\">Empezar</p><a class=\"mui-docs__nav-item\" href=\"/docs/0.2/instalacion\" aria-current=\"page\">Instalación</a><a class=\"mui-docs__nav-item\" href=\"/docs/0.2/tokens\">Tokens</a></div></nav><main class=\"mui-docs__main\" id=\"main\"><!-- .mui-version-banner + .mui-breadcrumbs --><article class=\"mui-prose\"><h1>Instalación</h1><p>…</p></article><nav class=\"mui-pager\" aria-label=\"Paginación\"><a class=\"mui-pager__link\" href=\"/docs/0.2/introduccion\"><span class=\"mui-pager__dir\">← Anterior</span><span class=\"mui-pager__title\">Introducción</span></a><a class=\"mui-pager__link mui-pager__link--next\" href=\"/docs/0.2/tokens\"><span class=\"mui-pager__dir\">Siguiente →</span><span class=\"mui-pager__title\">Tokens</span></a></nav></main><aside class=\"mui-docs__aside\"><nav class=\"mui-toc\" aria-label=\"En esta página\"><!-- ver contrato toc --></nav></aside></div><!-- JS consumidor: toggle.onclick = () => { dlg.showModal(); toggle.setAttribute('aria-expanded','true'); }; dlg.addEventListener('close', () => toggle.setAttribute('aria-expanded','false')) -->"
+      "html": "<header class=\"mui-docs__topbar\"><button type=\"button\" class=\"mui-btn mui-btn--ghost mui-btn--icon mui-docs__nav-toggle\" aria-expanded=\"false\" aria-controls=\"docs-menu\" aria-label=\"Abrir navegación\"><!-- ícono hamburguesa --></button><a class=\"mui-docs__brand\" href=\"/docs\"><!-- Grano SVG -->Milpa</a><nav class=\"mui-docs__topbar-nav\" aria-label=\"secciones\"><a class=\"mui-btn mui-btn--ghost mui-btn--sm\" href=\"/docs/0.2/guia\">Guía</a><a class=\"mui-btn mui-btn--ghost mui-btn--sm\" href=\"/docs/0.2/api\">API</a></nav><div class=\"mui-docs__topbar-actions\"><button type=\"button\" class=\"mui-search-trigger\">Buscar</button><!-- .mui-version-switcher: ver contrato version-switcher --><button type=\"button\" class=\"mui-btn mui-btn--ghost mui-btn--icon\" aria-label=\"Cambiar tema\"><!-- ícono --></button></div></header><dialog class=\"mui-drawer mui-drawer--start\" id=\"docs-menu\" aria-labelledby=\"docs-menu-title\"><div class=\"mui-drawer__header\"><h2 class=\"mui-drawer__title\" id=\"docs-menu-title\">Docs</h2><button class=\"mui-btn mui-btn--ghost mui-btn--icon\" type=\"button\" aria-label=\"Cerrar menú\">✕</button></div><div class=\"mui-drawer__body\"><nav aria-label=\"Documentación móvil\"><div class=\"mui-docs__nav-group\"><p class=\"mui-docs__nav-heading\">Secciones</p><a class=\"mui-docs__nav-item\" href=\"/docs/0.2/guia\">Guía</a><a class=\"mui-docs__nav-item\" href=\"/docs/0.2/api\">API</a></div><div class=\"mui-docs__nav-group\"><p class=\"mui-docs__nav-heading\">Empezar</p><a class=\"mui-docs__nav-item\" href=\"/docs/0.2/instalacion\" aria-current=\"page\">Instalación</a><a class=\"mui-docs__nav-item\" href=\"/docs/0.2/tokens\">Tokens</a></div></nav></div></dialog><div class=\"mui-docs\"><nav class=\"mui-docs__nav\" id=\"docs-nav\" aria-label=\"Documentación\"><div class=\"mui-docs__nav-group\"><p class=\"mui-docs__nav-heading\">Empezar</p><a class=\"mui-docs__nav-item\" href=\"/docs/0.2/instalacion\" aria-current=\"page\">Instalación</a><a class=\"mui-docs__nav-item\" href=\"/docs/0.2/tokens\">Tokens</a></div></nav><main class=\"mui-docs__main\" id=\"main\"><!-- .mui-version-banner + .mui-breadcrumbs --><article class=\"mui-prose\"><h1>Instalación</h1><p>…</p></article><nav class=\"mui-pager\" aria-label=\"Paginación\"><a class=\"mui-pager__link\" href=\"/docs/0.2/introduccion\"><span class=\"mui-pager__dir\">← Anterior</span><span class=\"mui-pager__title\">Introducción</span></a><a class=\"mui-pager__link mui-pager__link--next\" href=\"/docs/0.2/tokens\"><span class=\"mui-pager__dir\">Siguiente →</span><span class=\"mui-pager__title\">Tokens</span></a></nav></main><aside class=\"mui-docs__aside\"><nav class=\"mui-toc\" aria-label=\"En esta página\"><!-- ver contrato toc --></nav></aside></div><!-- JS consumidor: toggle.onclick = () => { dlg.showModal(); toggle.setAttribute('aria-expanded','true'); }; dlg.addEventListener('close', () => toggle.setAttribute('aria-expanded','false')) -->"
     },
     {
       "title": "TOC inline (<1100px) plegado arriba del artículo",

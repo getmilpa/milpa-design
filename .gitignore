@@ -15,3 +15,5 @@ ds-bundle/
 .design-sync/config.json
 .design-sync/node_modules
 milpa-contracts/
+/build/dynamic-ui-v2.html
+/build/milpa-design-*.tgz

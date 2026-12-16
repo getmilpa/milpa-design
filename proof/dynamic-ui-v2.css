@@ -1,0 +1,99 @@
+/* Composición de la demostración. Los seis bundles no cargan fuentes ni imágenes. */
+@font-face {
+  font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700;
+  font-display: swap; src: url("./fonts/space-grotesk-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Mono"; font-style: normal; font-weight: 400;
+  font-display: swap; src: url("./fonts/space-mono-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Mono"; font-style: normal; font-weight: 700;
+  font-display: swap; src: url("./fonts/space-mono-700-latin.woff2") format("woff2");
+}
+
+@layer milpa.tokens {
+  :where(body, p, ol) { margin: 0; }
+  :where(a) { color: var(--accent-text); }
+  :focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+}
+
+html { color-scheme: dark; scroll-padding-block: calc(var(--header-h) + var(--space-4)); }
+html[data-theme="light"] { color-scheme: light; }
+body {
+  background: var(--bg); color: var(--text);
+  font: var(--text-base)/var(--leading-normal) var(--font-body);
+}
+body:has(dialog[open], [data-nav-open="true"]) { overflow: hidden; }
+.symbols { position: absolute; width: 0; height: 0; }
+.icon { display: block; width: 1.2rem; height: 1.2rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.product { display: flex; align-items: center; gap: var(--space-2); font-weight: var(--weight-medium); white-space: nowrap; }
+#customize { min-width: 0; }
+#skin-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#main:focus { outline: none; }
+#main > section { min-width: 0; }
+#nav-close { display: none; }
+@media (max-width: 960px) {
+  [data-nav-open="true"] #nav-close { display: inline-flex; position: absolute; inset-inline-end: var(--space-2); top: var(--space-1); }
+}
+@media (max-width: 36rem) {
+  .product { display: none; }
+}
+#filters { margin-block: var(--space-3) var(--space-1); }
+#book { white-space: normal; overflow-wrap: anywhere; line-height: var(--leading-snug); }
+.sending-slot { block-size: 0.5rem; }
+#ficha .mui-card__title { font-size: var(--text-xl); overflow-wrap: anywhere; }
+#prints { --media-ratio: 400 / 180; }
+#print-status, #plan-status { margin-block: var(--space-4); }
+#tarifas { margin-block-start: var(--space-8); }
+#order { padding-inline-start: var(--space-6); }
+#order > li::marker { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-muted); }
+#order .mui-badge { min-inline-size: 14ch; justify-content: center; }
+#order .mui-input { flex: 1 1 7rem; min-width: min(100%, 7rem); }
+#settings { --min-col: 9rem; }
+#settings .wide { grid-column: 1 / -1; }
+#settings input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent-text); cursor: pointer; }
+#session-form { --min-col: 8rem; }
+#theme::backdrop { background: transparent; backdrop-filter: none; }
+#contract-list { max-height: min(60dvh, 36rem); overflow: auto; padding: var(--space-1); }
+#contract-list a { justify-content: flex-start; font-family: var(--font-mono); }
+#contract-list a[aria-current="true"] { color: var(--accent-text); background: var(--accent-subtle); }
+#contract-relations:empty { display: none; }
+#contract pre {
+  margin: 0; padding: var(--space-3); overflow-wrap: anywhere; white-space: pre-wrap;
+  background: var(--bg); color: var(--text); border-radius: var(--radius-base);
+  font: var(--text-xs)/var(--leading-normal) var(--font-mono);
+}
+@media (max-width: 767px) {
+  #contract-list { max-height: 14rem; }
+}
+
+/* El gráfico comparte las curvas y duraciones de la pieza seleccionada. */
+#curve { margin: 0; }
+#curve svg { display: block; width: 100%; max-height: 12rem; color: var(--accent-text); }
+#curve path { fill: none; stroke: currentColor; stroke-width: 1.5; }
+#curve .guide { stroke: var(--border-subtle); stroke-width: 0.75; }
+#curve .reference { stroke: var(--text-muted); stroke-width: 0.75; stroke-dasharray: 2 3; }
+#curve circle { fill: currentColor; }
+#pattern-curve { font-family: var(--font-mono); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes curve-time { from { transform: translateX(-160px); } }
+  @keyframes curve-progress { from { transform: translateY(64px); } }
+  html[data-reduced-motion="false"] #curve[data-play] g {
+    animation: curve-time var(--preview-duration) var(--ease-linear);
+  }
+  html[data-reduced-motion="false"] #curve[data-play] circle {
+    animation: curve-progress var(--preview-duration) var(--preview-ease);
+  }
+}
+#contract-preview {
+  box-sizing: border-box; width: 100%; height: clamp(8rem, var(--sample-height, 10rem), 28rem);
+  border: var(--border-width) var(--border-style) var(--border); border-radius: var(--radius-md);
+  background: var(--bg);
+}
+#contract-examples, #contract-choice { min-width: 0; max-width: 100%; }
+
+@media (forced-colors: active) {
+  .mui-sidebar__brand img { display: none; }
+  .mui-sidebar__brand::after { content: "milpa" / ""; }
+}

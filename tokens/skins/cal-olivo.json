@@ -1,0 +1,22 @@
+{
+  "mode": "light",
+  "density": "comfortable",
+  "contrast": "standard",
+  "palette": {
+    "accentHue": 115,
+    "accentChroma": "muted",
+    "neutralTint": "warm"
+  },
+  "geometry": {
+    "radius": "subtle",
+    "borderWeight": "regular"
+  },
+  "typography": {
+    "fontPreset": "editorial-serif",
+    "scale": "lg"
+  },
+  "chrome": {
+    "navStyle": "topbar",
+    "reducedMotion": false
+  }
+}

@@ -27,9 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      # npm test = triple gate:
-      #   1. contraste WCAG AA (135 pares)
-      #   2. gobernanza del molde (token-purity, contratos válidos y coherentes)
-      #   3. drift: dist/ debe coincidir con lo que genera tokens/milpa-tokens.json
-      #      (build-tokens.mjs --check — si editaste el JSON, corré npm run build)
+      # Contraste, gobernanza, capas, archivos generados, temas y motion.
       - run: npm test
+      - run: npm run test:palettes
+      - run: npm run proof:offline
+      - run: npm run verify:package

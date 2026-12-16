@@ -36,7 +36,12 @@
     "--space-3",
     "--space-4",
     "--dur-fast",
-    "--ease-standard"
+    "--ease-standard",
+    "--container-narrow",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset"
   ],
   "a11y": {
     "element": "<details>/<summary> nativos: el summary expone role button con estado expandido/colapsado gratis — sin aria-expanded manual ni JS. La sección lleva su propio heading FUERA del bloque (no anidar headings dentro del summary: los navegadores aplanan su semántica)",
@@ -55,7 +60,10 @@
   },
   "motion": {
     "transitions": "chevron: transform --dur-fast --ease-standard (45°→225°); color del summary: --dur-fast --ease-standard. El contenido del <details> aparece en 1 frame — sin animación de altura",
-    "reducedMotion": "contrato global de milpa-motion.css: la rotación cae a 1ms (chevron congelado en su estado final) — la semántica no depende de la flecha: la respuesta visible y el anuncio nativo de expandido la llevan"
+    "reducedMotion": "El contenido y la posición final del indicador cambian al instante.",
+    "patterns": [
+      "feedback"
+    ]
   },
   "examples": [
     {

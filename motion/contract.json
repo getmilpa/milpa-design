@@ -1,0 +1,229 @@
+{
+  "name": "milpa-motion",
+  "version": "0.10.0",
+  "layer": "milpa.motion",
+  "summary": "Intenciones de movimiento para HTML inicial, estados ARIA y cambios locales del DOM.",
+  "patterns": {
+    "press": {
+      "trigger": ":active",
+      "duration": "--dur-fast",
+      "easing": "--ease-settle",
+      "reducedMotion": "Tono y contorno sin escala.",
+      "scale": 0.98
+    },
+    "enter": {
+      "trigger": "data-motion=\"enter\"",
+      "keyframes": "milpa-enter",
+      "duration": "--dur-moderate",
+      "distance": "--rise-sm",
+      "easing": "--ease-grano",
+      "reducedMotion": "El contenido llega en su posición final."
+    },
+    "stagger": {
+      "trigger": "data-motion=\"stagger\"",
+      "children": "[data-milpa-key]:not([hidden])",
+      "keyframes": "milpa-enter",
+      "duration": "--dur-moderate",
+      "easing": "--ease-grano",
+      "delay": "--stagger-tight",
+      "maxIntervals": 3,
+      "reducedMotion": "Aparecen todos a la vez."
+    },
+    "change": {
+      "trigger": "data-motion=\"change\"",
+      "keyframes": "milpa-signal",
+      "duration": "--dur-slow",
+      "easing": "--ease-settle",
+      "reducedMotion": "El valor actualizado sigue visible sin pulso."
+    },
+    "expand": {
+      "trigger": "details[open]",
+      "duration": "--dur-base",
+      "easing": "--ease-settle",
+      "reducedMotion": "Apertura y cierre instantáneos."
+    },
+    "select": {
+      "trigger": "Cambio de checked, aria-pressed, aria-selected o aria-current",
+      "duration": "--dur-fast",
+      "easing": "--ease-standard",
+      "reducedMotion": "La marca de selección permanece."
+    },
+    "busy": {
+      "trigger": "aria-busy=\"true\"",
+      "keyframes": "milpa-busy",
+      "duration": "--dur-deliberate",
+      "easing": "--ease-standard",
+      "reducedMotion": "Línea estática, con el mismo tamaño de control."
+    },
+    "indeterminate": {
+      "trigger": "data-indeterminate=\"true\"",
+      "keyframes": "milpa-indeterminate",
+      "duration": "--dur-deliberate",
+      "durationFactor": 2,
+      "easing": "--ease-standard",
+      "reducedMotion": "Tramo centrado y sin porcentaje."
+    },
+    "reorder": {
+      "trigger": "animateMorph(container, mutate)",
+      "children": "[data-milpa-key]:not([hidden])",
+      "duration": "--dur-moderate",
+      "easing": "--ease-settle",
+      "reducedMotion": "La mutación se ejecuta una vez sin interpolación.",
+      "identity": "Mismo nodo hijo antes y después, con data-milpa-key estable y única entre sus hermanos. Para trasladarlo entre listas se puede pasar un arreglo de contenedores del mismo documento."
+    },
+    "feedback": {
+      "trigger": ":hover, :focus-visible o cambio de tono",
+      "duration": "--dur-fast",
+      "easing": "--ease-standard",
+      "reducedMotion": "El color y el contorno se actualizan al instante."
+    },
+    "reveal": {
+      "trigger": "Panel, submenú o aviso visible",
+      "keyframes": "milpa-enter",
+      "duration": "--dur-base",
+      "easing": "--ease-settle",
+      "distance": "--rise-sm",
+      "reducedMotion": "El contenido aparece sin desplazarse."
+    },
+    "confirm": {
+      "trigger": "aria-current=\"step\" o aria-pressed=\"true\" en el calendario",
+      "keyframes": "milpa-confirm",
+      "duration": "--dur-base",
+      "easing": "--ease-settle",
+      "reducedMotion": "La marca del estado permanece sin escala.",
+      "scale": 0.94
+    },
+    "progress": {
+      "trigger": "Cambio del ancho de .mui-progress__bar",
+      "duration": "--dur-moderate",
+      "easing": "--ease-settle",
+      "reducedMotion": "La barra muestra el valor final sin interpolación."
+    },
+    "spin": {
+      "trigger": "Espera de una acción sin porcentaje",
+      "keyframes": "mui-spin",
+      "duration": "--dur-deliberate",
+      "easing": "--ease-linear",
+      "reducedMotion": "El anillo estático acompaña al estado en texto."
+    },
+    "navigation": {
+      "trigger": "data-nav-style en el shell",
+      "duration": "--dur-moderate",
+      "easing": "--ease-settle",
+      "reducedMotion": "La columna ocupa su ancho final al cambiar el atributo."
+    },
+    "modal": {
+      "trigger": "Abrir un diálogo o su contenido multimedia en una caja de luz",
+      "keyframes": "milpa-scale-in",
+      "duration": "--dur-moderate",
+      "easing": "--ease-grano",
+      "reducedMotion": "El diálogo aparece directamente en su tamaño final."
+    },
+    "slide": {
+      "trigger": "Panel lateral o navegación móvil abiertos",
+      "duration": "--dur-moderate",
+      "easing": "--ease-grano",
+      "reducedMotion": "El panel aparece en el borde lógico que le corresponde."
+    },
+    "dismiss": {
+      "trigger": "Cierre nativo de dialog, con soporte de overlay y allow-discrete",
+      "duration": "--dur-fast",
+      "easing": "--ease-in",
+      "reducedMotion": "El cierre y la devolución del foco son inmediatos."
+    },
+    "showcase": {
+      "trigger": "data-motion=\"enter\" en la imagen principal de un hero showcase",
+      "keyframes": "milpa-enter",
+      "duration": "--dur-slow",
+      "distance": "--rise-sm",
+      "easing": "--ease-grano",
+      "reducedMotion": "La imagen y su pie aparecen en su posición final."
+    },
+    "amount": {
+      "trigger": "data-motion=\"change\" en el importe del plan",
+      "keyframes": "milpa-fade",
+      "duration": "--dur-base",
+      "easing": "--ease-standard",
+      "reducedMotion": "El nuevo importe y las condiciones se muestran al instante."
+    },
+    "menu": {
+      "trigger": "Abrir un menú de acciones o un selector de versiones",
+      "duration": "--dur-fast",
+      "easing": "--ease-grano",
+      "reducedMotion": "Las opciones aparecen en la posición de destino.",
+      "keyframes": "milpa-scale-in"
+    },
+    "toast": {
+      "trigger": "Insertar un aviso transitorio en la región de notificaciones",
+      "duration": "--dur-moderate",
+      "easing": "--ease-grano",
+      "reducedMotion": "El aviso conserva su texto, el tiempo de lectura y la acción de cierre.",
+      "keyframes": "milpa-rise",
+      "distance": "--rise-base"
+    },
+    "hint": {
+      "trigger": "Mantener el puntero o el foco en un control con ayuda",
+      "duration": "--dur-fast",
+      "easing": "--ease-settle",
+      "reducedMotion": "La indicación se ve sin desplazamiento ni demora.",
+      "delay": "--dur-base"
+    },
+    "skeleton": {
+      "trigger": "Reservar la geometría al cargar el contenido",
+      "duration": "--dur-deliberate",
+      "easing": "--ease-standard",
+      "reducedMotion": "La silueta conserva su opacidad mientras espera.",
+      "keyframes": "mui-skeleton-pulse"
+    },
+    "cursor": {
+      "trigger": "Terminal con aria-busy=\"true\"",
+      "duration": "--dur-deliberate",
+      "easing": "--ease-standard",
+      "reducedMotion": "El cursor permanece encendido.",
+      "keyframes": "mui-terminal-blink"
+    },
+    "chart": {
+      "trigger": "Cambiar la magnitud de una barra de datos",
+      "duration": "--dur-moderate",
+      "easing": "--ease-grano",
+      "reducedMotion": "El tamaño y el valor se actualizan de inmediato."
+    },
+    "advance": {
+      "trigger": "Cambiar la etapa del indicador en una secuencia",
+      "duration": "--dur-moderate",
+      "easing": "--ease-settle",
+      "reducedMotion": "El indicador aparece en el nuevo paso."
+    },
+    "zoom": {
+      "trigger": "Pasar el puntero sobre un elemento de una galería",
+      "duration": "--dur-moderate",
+      "easing": "--ease-settle",
+      "reducedMotion": "Se mantiene la escala original y el pie de imagen visible.",
+      "scale": 1.03
+    },
+    "surface": {
+      "trigger": "Cambiar el fondo de una página en el mismo modo",
+      "duration": "--dur-moderate",
+      "easing": "--ease-settle",
+      "reducedMotion": "Se aplica la nueva combinación de texto y fondo al instante."
+    },
+    "header": {
+      "trigger": "Añadir o retirar data-scrolled en una cabecera superpuesta",
+      "duration": "--dur-moderate",
+      "easing": "--ease-standard",
+      "reducedMotion": "El fondo y el borde se actualizan sin fundido."
+    }
+  },
+  "a11y": {
+    "keyboard": "Mantener el foco en el control activo. La animación no condiciona la interacción.",
+    "aria": "Nombrar los estados en texto. Para anuncios, actualizar una sola región role=status o role=alert."
+  },
+  "reducedMotion": "Respetar prefers-reduced-motion: reduce y data-reduced-motion=\"true\" de forma independiente.",
+  "usage": [
+    "Usar una sola intención de entrada por elemento. Los controles nativos ya resuelven sus cambios de estado.",
+    "Asignar data-motion al contenido nuevo o actualizado. Reservar stagger para el primer montaje de una lista corta.",
+    "Para reordenar, envolver la mutación síncrona en animateMorph. El renderer conserva la responsabilidad del DOM y del foco.",
+    "En una lista editable con las mismas claves, reorderKeyed permite reubicar las filas sin desconectar el control enfocado antes de actualizar los atributos.",
+    "Sustituir un tema completo de forma atómica. Evitar interpolar la tinta entre modos de contraste opuestos."
+  ]
+}

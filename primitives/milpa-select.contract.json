@@ -2,7 +2,7 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "select",
   "layer": "primitive",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "stable",
   "class": "mui-select",
   "summary": "Selección nativa: <select> con appearance none dentro de .mui-select-wrap. Mismo lenguaje que .mui-input (fondo var(--bg) hundido, definición por borde — regla 1). El chevrón es geometría CSS decorativa en ::after; el popup de opciones lo pinta el UA (teclado y semántica gratis). [multiple] se vuelve listbox inline sin chevrón.",
@@ -16,16 +16,16 @@
   },
   "variants": {
     "size": {
-      "sm": ".mui-select--sm — 2rem / text-xs / radius-sm",
-      "md": "default — 2.5rem / text-sm / radius-base",
-      "lg": ".mui-select--lg — 3rem / text-base"
+      "sm": ".mui-select--sm utiliza text-xs y radius-sm.",
+      "md": "Por defecto usa text-sm y --control-min según densidad.",
+      "lg": ".mui-select--lg utiliza text-base y añade space-2 a la altura."
     },
     "mode": {
       "multiple": "select[multiple] (atributo nativo, no clase) — height auto, min-height 5rem, padding-block var(--space-2), sin chevrón (no hay popup)"
     }
   },
   "states": {
-    "focus": ":focus-visible — outline 2px var(--focus) offset 1px + borde var(--focus)",
+    "focus": ":focus-visible usa --focus, --focus-width y --focus-offset.",
     "invalid": "[aria-invalid=\"true\"] — borde var(--danger); su :focus-visible también en danger",
     "disabled": "[disabled] — opacity .5, cursor not-allowed; el chevrón se atenúa a la par",
     "open": "el popup abierto es nativo del UA — no se estiliza desde el componente; para que acompañe al tema, el documento debe declarar color-scheme acorde a data-theme"
@@ -47,7 +47,13 @@
     "--radius-sm",
     "--radius-base",
     "--dur-fast",
-    "--ease-standard"
+    "--ease-standard",
+    "--focus-width",
+    "--control-min",
+    "--space-5",
+    "--border-width",
+    "--border-style",
+    "--focus-offset"
   ],
   "a11y": {
     "label": "SIEMPRE dentro de .mui-field con <label for> (o aria-label si el diseño lo oculta — usar .mui-sr-only)",
@@ -62,11 +68,15 @@
       "el focus ring es visible sobre cualquier superficie (par focus/surface verificado)"
     ],
     "contrast": "texto var(--text) sobre var(--bg) y chevrón var(--text-muted) (≥3:1 como glifo UI) verificados en ambos temas por el gate (npm test)",
-    "surfaces": "asentar el control sobre var(--bg) o var(--surface). En dark NO sobre --surface-raised/--overlay (modales, popovers): el boundary no llega a 3:1 (border-strong 2.13:1, fill 2.08:1 — WCAG 1.4.11). En light el borde sí define sobre cualquier superficie (5.58:1)."
+    "surfaces": "asentar el control sobre var(--bg) o var(--surface). En dark NO sobre --surface-raised/--overlay (modales, popovers): el boundary no llega a 3:1 (border-strong 2.13:1, fill 2.08:1 — WCAG 1.4.11). En light el borde sí define sobre cualquier superficie (5.58:1).",
+    "density": "Altura mínima de 32px en compact, 40px en comfortable y 50px en spacious."
   },
   "motion": {
     "transitions": "border-color/background en --dur-fast --ease-standard; el chevrón no anima (estático, sin rebote)",
-    "reducedMotion": "contrato global de milpa-motion.css (degrada a cambio instantáneo de 1 frame)"
+    "reducedMotion": "contrato global de milpa-motion.css (degrada a cambio instantáneo de 1 frame)",
+    "patterns": [
+      "feedback"
+    ]
   },
   "examples": [
     {

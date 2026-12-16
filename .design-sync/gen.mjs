@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // (c) Rodrigo Vicente - TeamX Agency — https://teamx.agency
 //
-// design-sync pre-build generator for @milpa/design (a CSS-only design system).
+// design-sync pre-build generator for @milpa/design (a CSS-first design system).
 //
 // Claude Design's converter expects a React package; Milpa ships CSS classes +
 // per-component JSON contracts instead. This script derives, deterministically
@@ -13,7 +13,7 @@
 //   milpa-contracts/**/*.md                  -> cfg.guidelinesGlob (one doc per *.contract.json)
 //
 // Nothing here is hand-authored content: every line comes from tokens/, the
-// five layered stylesheets, or a *.contract.json. Re-run before every sync
+// five layered stylesheets, a *.contract.json or motion/contract.json. Re-run before every sync
 // (cfg.buildCmd does). Output is gitignored; this script is committed.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -29,8 +29,8 @@ const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 // 1. CSS entry: the package's published stylesheets, in @layer order.
 //    Tokens (dist/milpa-tokens.css) are NOT concatenated here — they ship via
 //    cfg.tokensGlob into tokens/ and styles.css @imports them from there.
-//    Fonts: the DS expects the host to load Space Grotesk / Space Mono (every
-//    proof/*.html and the landing do it via Google Fonts). A stylesheet may
+//    Fonts: the DS expects the host to load Space Grotesk / Space Mono (the
+//    standalone Dynamic UI demo instead embeds local files). A stylesheet may
 //    only carry @import before other rules, so it goes first.
 // ---------------------------------------------------------------------------
 const FONTS_IMPORT =
@@ -105,7 +105,7 @@ ${esc(c.summary)}
 
 ## Element
 
-${renderValue(c.element)}${c.composes ? `\n## Composes\n\n${renderValue(c.composes)}` : ''}${section('Anatomy (classes)', c.anatomy)}${section('Variants (modifier classes)', c.variants)}${section('States', c.states)}${section('Accessibility', c.a11y)}${section('Motion', c.motion)}
+${renderValue(c.element)}${c.composes ? `\n## Composes\n\n${renderValue(c.composes)}` : ''}${section('Composition notes', c.compositionNotes)}${section('Anatomy (classes)', c.anatomy)}${section('Variants (modifier classes)', c.variants)}${section('States', c.states)}${section('Accessibility', c.a11y)}${section('Motion', c.motion)}
 ## Tokens consumed
 
 ${(c.tokens ?? []).map((t) => `\`${esc(t)}\``).join(', ')}
@@ -116,11 +116,23 @@ ${examples ? `\n## Examples (verbatim from the contract)\n\n${examples}\n` : ''}
   }
 }
 
+const motion = JSON.parse(readFileSync(join(ROOT, 'motion/contract.json'), 'utf8'));
+const motionMd = `# Milpa motion · ${motion.version}
+
+${esc(motion.summary)}
+
+${renderValue(motion.usage)}
+${esc(motion.reducedMotion)}
+${section('Accessibility', motion.a11y)}
+${Object.entries(motion.patterns).map(([name, pattern]) => section(name, pattern)).join('')}`;
+writeFileSync(join(GUIDE, 'motion.md'), motionMd);
+
 const catalogMd = `# Milpa component catalog (${catalog.length} contracts, @milpa/design@${pkg.version})
 
 Every Milpa component is a **CSS class family** (\`.mui-*\`) applied to plain HTML/JSX elements —
 there are no React components to import. Each row links to the contract-derived doc with the
 full class anatomy, modifier classes, states, a11y rules and verbatim HTML examples.
+Consult the [motion reference](./motion.md) for timings, triggers and reduced-motion alternatives.
 
 ${LAYERS.map(([dir, layer, label]) => {
   const rows = catalog.filter((c) => c.dir === dir);
@@ -132,4 +144,4 @@ ${rows.map((c) => `| \`.${c.cls}\` | [${c.name}](./${dir}/${c.name}.md) | ${c.st
 }).join('\n\n')}
 `;
 writeFileSync(join(GUIDE, 'catalog.md'), catalogMd);
-console.error(`gen: guidelines — ${nDocs} contract docs (${nExamples} examples) + catalog.md → ${GUIDE}`);
+console.error(`gen: guidelines — ${nDocs} contract docs (${nExamples} examples) + motion.md + catalog.md → ${GUIDE}`);

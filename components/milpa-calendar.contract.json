@@ -1,0 +1,100 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "calendar",
+  "layer": "component",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-calendar",
+  "summary": "Calendario semanal o mensual para consultar horarios y elegir fechas. La aplicación indica la zona horaria, el inicio de semana y la disponibilidad.",
+  "element": [
+    "section"
+  ],
+  "composes": [
+    "button",
+    "segmented"
+  ],
+  "anatomy": {
+    "root": ".mui-calendar contiene la cabecera y una tabla semántica.",
+    "header": ".mui-calendar__header agrupa navegación anterior, Hoy, siguiente y título del periodo.",
+    "title": ".mui-calendar__title anuncia el intervalo al cambiar de página.",
+    "viewport": ".mui-calendar__viewport conserva el área táctil con desplazamiento local en anchos reducidos.",
+    "table": ".mui-calendar__table con siete columnas de días y una fila por semana.",
+    "day": ".mui-calendar__day admite time de lectura, enlace o botón.",
+    "count": ".mui-calendar__count contiene el número de eventos."
+  },
+  "variants": {
+    "view": {
+      "attribute": "data-view",
+      "values": [
+        "month",
+        "week"
+      ]
+    }
+  },
+  "states": {
+    "today": "aria-current=\"date\" subraya hoy.",
+    "selected": "aria-pressed=\"true\" marca la fecha elegida en un botón.",
+    "outside": "data-outside-month=\"true\" identifica los días adyacentes.",
+    "disabled": "[disabled] si no se permite la acción. Una sesión llena puede consultarse."
+  },
+  "tokens": [
+    "--text",
+    "--text-sm",
+    "--leading-normal",
+    "--font-body",
+    "--space-2",
+    "--space-3",
+    "--weight-medium",
+    "--text-lg",
+    "--leading-snug",
+    "--font-heading",
+    "--focus-width",
+    "--focus",
+    "--focus-offset",
+    "--control-min",
+    "--text-xs",
+    "--font-mono",
+    "--text-muted",
+    "--space-0_5",
+    "--space-1",
+    "--border-width",
+    "--radius-sm",
+    "--surface",
+    "--border",
+    "--accent-subtle",
+    "--accent",
+    "--accent-text",
+    "--weight-bold",
+    "--text-2xs",
+    "--dur-fast",
+    "--ease-standard",
+    "--dur-base",
+    "--ease-settle"
+  ],
+  "a11y": {
+    "element": "section",
+    "keyboard": [
+      "Botones nativos con Tab, Enter y Espacio. Ofrecer navegación por periodo y salto a Hoy.",
+      "Al usar foco móvil, gestionar flechas por día o semana, Inicio, Fin, Re Pág y Av Pág. Mantener el foco sobre la fecha equivalente."
+    ],
+    "aria": [
+      "Nombrar la tabla, usar th con scope=\"col\" y nombrar los días con fecha completa y cantidad.",
+      "Usar role=\"grid\" únicamente si el consumidor implementa toda la navegación correspondiente. Una fecha actual puede diferir de la seleccionada."
+    ]
+  },
+  "motion": {
+    "transitions": "La selección cambia color y borde en --dur-fast. El día elegido se asienta en --dur-base.",
+    "reducedMotion": "Se conserva el estado final sin desplazamiento ni espera.",
+    "patterns": [
+      "feedback",
+      "select",
+      "confirm"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Semana consultable",
+      "html": "<section class=\"mui-calendar\" data-view=\"week\"><header class=\"mui-calendar__header\"><h3 class=\"mui-calendar__title\" id=\"week\" aria-live=\"polite\">14–20 de diciembre de 2026</h3></header><div class=\"mui-calendar__viewport\" tabindex=\"0\" role=\"region\" aria-label=\"Fechas\"><table class=\"mui-calendar__table\" aria-labelledby=\"week\"><thead><tr><th scope=\"col\">Lun</th><th scope=\"col\">Mar</th><th scope=\"col\">Mié</th><th scope=\"col\">Jue</th><th scope=\"col\">Vie</th><th scope=\"col\">Sáb</th><th scope=\"col\">Dom</th></tr></thead><tbody><tr><td><button type=\"button\" class=\"mui-calendar__day\" aria-label=\"14 de diciembre\" aria-pressed=\"false\">14</button></td><td><button type=\"button\" class=\"mui-calendar__day\" aria-label=\"15 de diciembre\" aria-pressed=\"false\">15</button></td><td><button type=\"button\" class=\"mui-calendar__day\" aria-pressed=\"true\" aria-current=\"date\"><span>16<span class=\"mui-sr-only\"> de diciembre, </span></span> <span class=\"mui-calendar__count\">1<span class=\"mui-sr-only\"> sesión</span></span></button></td><td><button type=\"button\" class=\"mui-calendar__day\" aria-label=\"17 de diciembre\" aria-pressed=\"false\">17</button></td><td><button type=\"button\" class=\"mui-calendar__day\" aria-label=\"18 de diciembre\" aria-pressed=\"false\">18</button></td><td><button type=\"button\" class=\"mui-calendar__day\" aria-label=\"19 de diciembre\" aria-pressed=\"false\">19</button></td><td><button type=\"button\" class=\"mui-calendar__day\" aria-label=\"20 de diciembre\" aria-pressed=\"false\">20</button></td></tr></tbody></table></div></section>"
+    }
+  ]
+}

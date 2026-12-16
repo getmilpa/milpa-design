@@ -24,7 +24,8 @@
     }
   },
   "states": {},
-  "composes": [
+  "composes": ["avatar"],
+  "compositionNotes": [
     "avatar (.mui-byline__avatar envuelve un .mui-avatar existente, cualquier tamaño/forma — byline consume la primitiva, nunca la redeclara)"
   ],
   "tokens": [
@@ -35,9 +36,11 @@
     "--weight-medium",
     "--leading-snug",
     "--space-2",
-    "--space-3"
+    "--space-3",
+    "--space-0_5"
   ],
   "a11y": {
+    "aria": ["Nombrar enlaces por su autor y usar time con datetime para la fecha. Omitir la descripción de un avatar redundante."],
     "element": "presentacional: <span>/<div> según el contexto (inline en una línea de texto, o bloque dentro de una card). El nombre real vive como texto en __name — no depende de aria-label",
     "keyboard": "sin interactivos propios; si __name envuelve un <a> al perfil del autor, ese link hereda el ring de foco estándar (--focus) del resto del sistema",
     "behavior": "estático — byline no tiene estados propios ni afecta el fallback imagen→iniciales del mui-avatar que envuelve (eso lo resuelve el contrato de avatar)",
@@ -45,7 +48,8 @@
   },
   "motion": {
     "transitions": "ninguna — pieza estática",
-    "reducedMotion": "n/a (contrato global de milpa-motion.css vigente; no aplica porque no hay transición propia)"
+    "reducedMotion": "El nombre, la imagen y la fecha conservan su posición.",
+    "patterns": []
   },
   "examples": [
     {

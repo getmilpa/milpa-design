@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="es-MX" data-theme="dark" data-density="comfortable" data-contrast="standard" data-nav-style="sidebar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agenda · Milpa Dynamic UI</title>
+  <link rel="icon" href="../logo/symbol/milpa-symbol-color.svg">
+  <link rel="stylesheet" href="../dist/milpa-tokens.css">
+  <link rel="stylesheet" href="../motion/milpa-motion.css">
+  <link rel="stylesheet" href="../primitives/milpa-primitives.css">
+  <link rel="stylesheet" href="../components/milpa-components.css">
+  <link rel="stylesheet" href="../artifacts/milpa-artifacts.css">
+  <link rel="stylesheet" href="../layouts/milpa-layouts.css">
+  <link rel="stylesheet" href="./dynamic-ui-v2.css">
+  <style id="theme-tokens"></style>
+  <script type="module" src="./dynamic-ui-v2.mjs"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 7v9m4-9v5m4-5v7"/></symbol>
+  <symbol id="i-article" viewBox="0 0 24 24"><path d="M3 19V4h14v15a2 2 0 0 0 4 0V9h-4M5 21h14M3 19a2 2 0 0 0 2 2M7 9h6m-6 4h6m-6 4h3"/></symbol>
+  <symbol id="i-gallery" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-4 3 3 5-6 5 5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+  <symbol id="i-motion" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h5m4 0h9"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+  <symbol id="court" viewBox="0 0 400 180">
+    <rect width="400" height="180" fill="var(--secondary-subtle)"/>
+    <g transform="translate(202 90) rotate(-24) translate(-202 -90)" stroke="var(--secondary-text)" fill="none">
+      <rect x="12" y="-12" width="380" height="206" fill="var(--secondary-border)" fill-opacity=".23"/>
+      <path d="M12 15h380M12 165h380M95 15v150m214-150v150M95 90h214"/>
+      <path d="M202-25V205" stroke-width="4" stroke-dasharray="1 2"/>
+    </g>
+    <path d="M-10 155Q140-5 271 66" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="5 7" fill="none"/>
+    <ellipse cx="299" cy="128" rx="23" ry="8" fill="var(--bg)" opacity=".48"/>
+    <circle cx="288" cy="75" r="23" fill="var(--accent)"/>
+    <path d="M268 64q20 1 24 33m-7-44q2 19 26 25" stroke="var(--text-on-accent)" stroke-width="2.5" fill="none"/>
+  </symbol>
+  <symbol id="track" viewBox="0 0 400 180">
+    <rect width="400" height="180" fill="var(--danger-bg)"/>
+    <g transform="rotate(-24 200 90)" fill="none" stroke="var(--danger)">
+      <rect x="-200" y="-155" width="530" height="324" rx="150" stroke-width="112" opacity=".23"/>
+      <rect x="-200" y="-155" width="530" height="324" rx="150"/>
+      <rect x="-180" y="-135" width="490" height="284" rx="130"/>
+      <rect x="-220" y="-175" width="570" height="364" rx="170"/>
+      <rect x="-240" y="-195" width="610" height="404" rx="190"/>
+      <rect x="-160" y="-115" width="450" height="244" rx="110"/>
+      <path d="M146 113v112m20-112v112" stroke-width="3"/>
+    </g>
+  </symbol>
+  <symbol id="pool" viewBox="0 0 400 180">
+    <rect width="400" height="180" fill="var(--info-bg)"/>
+    <g transform="rotate(24 200 90)" stroke="var(--info)" fill="none">
+      <path d="M-50 0h500M-50 60h500M-50 120h500M-50 180h500" stroke-width="7" stroke-dasharray="12 5"/>
+      <path d="M-50 30h340m0-15v30M-50 90h340m0-15v30M-50 150h340m0-15v30" stroke-width="5" opacity=".46"/>
+      <path d="M340-10v210" stroke-width="10"/>
+    </g>
+  </symbol>
+</svg>
+<div class="mui-shell" id="shell">
+  <a class="mui-shell__skip" href="#main">Saltar al contenido</a>
+  <nav class="mui-sidebar" aria-label="Principal" id="nav">
+    <a class="mui-sidebar__brand" href="#agenda" aria-label="Milpa · Agenda">
+      <img src="../logo/symbol/milpa-symbol-color.svg" width="24" height="24" alt="">
+      <img class="mui-sidebar__wordmark" id="wordmark" width="2407" height="900" src="../logo/wordmark/milpa-wordmark-color-dark.svg" alt="">
+    </a>
+    <button id="nav-close" type="button" class="mui-btn mui-btn--icon mui-btn--ghost" aria-label="Cerrar navegación"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="mui-sidebar__nav">
+      <div class="mui-sidebar__section">
+        <span class="mui-sidebar__section-label">Academia</span>
+        <div class="mui-sidebar__nest">
+          <a href="#agenda" class="mui-sidebar__item" aria-current="page"><span class="mui-sidebar__item-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="mui-sidebar__item-label">Agenda</span></a>
+          <details class="mui-sidebar__more">
+            <summary class="mui-sidebar__gear" aria-label="Secciones de agenda"><svg class="icon mui-sidebar__chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
+            <div class="mui-sidebar__nest-menu"><a class="mui-sidebar__subitem" href="#ficha">Ficha</a><a class="mui-sidebar__subitem" href="#registro">Registro</a></div>
+          </details>
+        </div>
+        <a href="#tablero" class="mui-sidebar__item"><span class="mui-sidebar__item-icon"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg></span><span class="mui-sidebar__item-label">Tablero</span></a>
+        <a href="#revista" class="mui-sidebar__item"><span class="mui-sidebar__item-icon"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg></span><span class="mui-sidebar__item-label">Comunidad</span></a>
+        <a href="#galeria" class="mui-sidebar__item"><span class="mui-sidebar__item-icon"><svg class="icon" aria-hidden="true"><use href="#i-gallery"/></svg></span><span class="mui-sidebar__item-label">Galería</span></a>
+        <a href="#planes" class="mui-sidebar__item"><span class="mui-sidebar__item-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span><span class="mui-sidebar__item-label">Planes</span></a>
+      </div>
+      <div class="mui-sidebar__section">
+        <span class="mui-sidebar__section-label">Sistema de diseño</span>
+        <a href="#movimiento" class="mui-sidebar__item"><span class="mui-sidebar__item-icon"><svg class="icon" aria-hidden="true"><use href="#i-motion"/></svg></span><span class="mui-sidebar__item-label">Movimiento</span></a>
+        <a href="#contratos" class="mui-sidebar__item"><span class="mui-sidebar__item-icon"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="mui-sidebar__item-label">Contratos</span><span class="mui-sidebar__item-badge mui-badge mui-badge--sm" id="contract-count"></span></a>
+      </div>
+    </div>
+    <footer class="mui-sidebar__footer">
+      <p class="mui-sidebar__version"><span class="mui-sidebar__version-name">@milpa/design</span><span class="mui-sidebar__version-value">0.10.0</span></p>
+    </footer>
+  </nav>
+  <header class="mui-topbar">
+    <div class="mui-topbar__start">
+      <button class="mui-btn mui-btn--ghost mui-btn--icon mui-topbar__nav-toggle" type="button" aria-label="Navegación" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <span class="product">Dynamic UI <span class="mui-badge mui-badge--sm mui-badge--accent">v2</span></span>
+    </div>
+    <div class="mui-topbar__end">
+      <button id="mode-switch" class="mui-btn mui-btn--ghost mui-btn--icon" type="button" aria-label="Cambiar modo de color"><svg class="icon" aria-hidden="true"><use href="#i-theme"/></svg></button>
+      <button id="customize" class="mui-btn" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span id="skin-name">Tierra &amp; Oro</span><span class="mui-sr-only"> Personalizar tema</span></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="mui-shell__main">
+    <noscript>Activa JavaScript para probar los controles interactivos.</noscript>
+    <div id="boot-error" class="mui-live-error" role="alert">Para abrir la demo usa <code>npm run proof</code> o genera el HTML portátil con <code>npm run proof:offline</code>.</div>
+
+    <section id="agenda" data-screen aria-labelledby="agenda-title">
+      <header class="mui-page-header">
+        <div class="mui-page-header__text" data-motion="enter">
+          <h1 class="mui-page-header__title" id="agenda-title">Agenda</h1>
+          <p class="mui-page-header__desc">Academia del Parque · <span id="date-heading"></span></p>
+        </div>
+        <div class="mui-page-header__actions">
+          <button class="mui-btn" type="button" id="new-session" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nueva sesión</button>
+        </div>
+      </header>
+      <div class="mui-stack mui-stack--lg">
+        <div class="mui-kpi-strip" role="group" aria-label="Resumen de la fecha seleccionada">
+          <div class="mui-stat">
+            <span class="mui-stat__label">Sesiones activas</span>
+            <span class="mui-stat__value" id="sessions"></span>
+            <span class="mui-stat__subtitle" id="locations"></span>
+          </div>
+          <div class="mui-stat">
+            <span class="mui-stat__label">Inscripciones</span>
+            <span class="mui-stat__value" id="attendees"></span>
+            <span class="mui-stat__delta" id="trend"></span>
+          </div>
+          <div class="mui-stat">
+            <span class="mui-stat__label">Ocupación</span>
+            <span class="mui-stat__value" id="occupancy"></span>
+            <div class="mui-stat__progress">
+              <div class="mui-progress mui-progress--sm" role="progressbar" aria-label="Ocupación" aria-valuemin="0" aria-valuemax="100" id="occupancy-progress"><div class="mui-progress__bar"></div></div>
+            </div>
+          </div>
+          <div class="mui-stat">
+            <span class="mui-stat__label">Lugares libres</span>
+            <span class="mui-stat__value" id="places"></span>
+            <span class="mui-stat__subtitle" id="waitlisted"></span>
+          </div>
+        </div>
+        <div class="mui-split mui-split--lg" data-ratio="70-30">
+          <div class="mui-stack mui-stack--lg">
+            <section class="mui-calendar" id="calendar" data-view="week" aria-labelledby="period">
+              <div class="mui-calendar__header">
+                <div class="mui-cluster mui-cluster--xs" data-wrap="false">
+                  <button class="mui-btn mui-btn--icon mui-btn--ghost" id="previous" type="button" aria-label="Periodo anterior"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                  <h2 class="mui-calendar__title" id="period" aria-live="polite"></h2>
+                  <button class="mui-btn mui-btn--icon mui-btn--ghost" id="next" type="button" aria-label="Periodo siguiente"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+                </div>
+                <div class="mui-cluster mui-cluster--sm">
+                  <button class="mui-btn mui-btn--sm" id="today" type="button">Hoy</button>
+                  <fieldset class="mui-segmented">
+                    <legend class="mui-sr-only">Vista de calendario</legend>
+                    <div class="mui-segmented__options">
+                      <label class="mui-segmented__option"><input type="radio" name="view" value="week" checked>Semana</label>
+                      <label class="mui-segmented__option"><input type="radio" name="view" value="month">Mes</label>
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
+              <div class="mui-calendar__viewport" role="region" aria-label="Días de la agenda" tabindex="0">
+                <table class="mui-calendar__table" aria-labelledby="period" aria-describedby="calendar-help">
+                  <thead><tr><th scope="col" abbr="Lunes">Lun</th><th scope="col" abbr="Martes">Mar</th><th scope="col" abbr="Miércoles">Mié</th><th scope="col" abbr="Jueves">Jue</th><th scope="col" abbr="Viernes">Vie</th><th scope="col" abbr="Sábado">Sáb</th><th scope="col" abbr="Domingo">Dom</th></tr></thead>
+                  <tbody id="days"></tbody>
+                </table>
+              </div>
+              <span class="mui-sr-only" id="calendar-help">Las flechas cambian de día o semana. Inicio y Fin van a los extremos de la semana. Re Pág y Av Pág cambian de mes. Las cifras pequeñas indican el número de sesiones activas.</span>
+            </section>
+            <section aria-labelledby="classes-heading">
+              <header class="mui-cluster" data-justify="between">
+                <h2 id="classes-heading" class="mui-calendar__title">Sesiones del día</h2>
+                <span id="result-count" class="mui-filter-bar__count" role="status"></span>
+              </header>
+              <form class="mui-filter-bar" role="search" aria-label="Filtrar sesiones" id="filters">
+                <div class="mui-filter-bar__fields">
+                  <label class="mui-filter-bar__search"><span class="mui-sr-only">Buscar sesión o instructor</span>
+                    <input type="search" class="mui-input" id="query" placeholder="Buscar sesión o instructor" maxlength="80">
+                  </label>
+                  <label class="mui-select-wrap"><span class="mui-sr-only">Disciplina</span>
+                    <select class="mui-select" id="sport">
+                      <option value="">Todas las disciplinas</option><option>Tenis</option><option>Atletismo</option><option>Natación</option>
+                    </select>
+                  </label>
+                  <button type="button" class="mui-chip" id="available" aria-pressed="false">Con cupo</button>
+                </div>
+                <div class="mui-filter-bar__active" id="filter-tags"></div>
+              </form>
+              <ol class="mui-agenda" id="classes"></ol>
+              <p id="no-results" class="mui-live-status" hidden>Sin coincidencias. Prueba otra fecha o cambia los filtros.</p>
+            </section>
+          </div>
+          <div class="mui-stack mui-stack--lg">
+            <article class="mui-card" id="ficha" tabindex="-1" aria-labelledby="selected-title">
+              <div class="mui-card__media"><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use id="selected-media" href="#court"/></svg></div>
+              <div class="mui-card__body mui-stack">
+                <div class="mui-stack mui-stack--sm" data-align="start">
+                  <span class="mui-badge mui-badge--dot" id="selected-status"></span>
+                  <h2 class="mui-card__title" id="selected-title"></h2>
+                  <p class="mui-stat__subtitle" id="selected-schedule"></p>
+                </div>
+                <dl class="mui-kv mui-kv--horizontal">
+                  <div class="mui-kv__row"><dt class="mui-kv__label">Instructor</dt><dd class="mui-kv__value" id="coach"></dd></div>
+                  <div class="mui-kv__row"><dt class="mui-kv__label">Sede</dt><dd class="mui-kv__value" id="venue"></dd></div>
+                  <div class="mui-kv__row"><dt class="mui-kv__label">Cupo</dt><dd class="mui-kv__value" id="capacity"></dd></div>
+                </dl>
+                <meter class="mui-meter" id="capacity-meter" min="0" max="1" value="0" aria-label="Cupo ocupado"></meter>
+                <button type="button" class="mui-btn mui-btn--primary" id="book"></button>
+              </div>
+            </article>
+            <p role="status" class="mui-live-status" id="book-status" data-lines="2"></p>
+            <section id="registro" tabindex="-1" aria-labelledby="activity-title" class="mui-stack">
+              <h2 class="mui-card__title" id="activity-title">Actividad reciente</h2>
+              <ol class="mui-timeline" id="activity"></ol>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tablero" data-screen aria-labelledby="board-title" hidden>
+      <header class="mui-page-header">
+        <div class="mui-page-header__text" data-motion="enter">
+          <h1 class="mui-page-header__title" id="board-title">Inscripciones</h1>
+          <p class="mui-page-header__desc">Avanza cada solicitud hasta su inscripción en la academia.</p>
+        </div>
+        <button type="button" class="mui-btn" id="reset-board">Reiniciar tablero</button>
+      </header>
+      <div class="mui-stack mui-stack--lg">
+        <ol class="mui-state-track" id="steps" aria-label="Etapas de la última solicitud"></ol>
+        <div>
+          <div class="mui-tabs" role="tablist" aria-label="Vista de inscripciones">
+            <button class="mui-tabs__tab" id="board-tab" type="button" role="tab" aria-selected="true" aria-controls="board-panel">Tablero</button>
+            <button class="mui-tabs__tab" id="table-tab" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="table-panel">Tabla</button>
+          </div>
+          <div class="mui-tabs__panel" role="tabpanel" aria-labelledby="board-tab" id="board-panel">
+            <div class="mui-board" id="board" role="region" aria-label="Solicitudes por estado" tabindex="0"></div>
+          </div>
+          <div class="mui-tabs__panel" role="tabpanel" aria-labelledby="table-tab" id="table-panel" hidden>
+            <div class="mui-table-wrap" role="region" aria-label="Lista de solicitudes" tabindex="0">
+              <table class="mui-table">
+                <caption class="mui-sr-only">Inscripciones de la academia</caption>
+                <thead><tr><th scope="col">Atleta</th><th scope="col">Disciplina</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
+                <tbody id="requests"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="mui-live-status" id="request-status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="revista" data-screen aria-labelledby="community-title" hidden>
+      <header class="mui-page-header">
+        <div class="mui-page-header__text" data-motion="enter">
+          <h1 class="mui-page-header__title" id="community-title">Comunidad</h1>
+          <p class="mui-page-header__desc">Notas y conversaciones de la Academia del Parque</p>
+        </div>
+        <button type="button" id="save-story" class="mui-chip" aria-pressed="false">Guardar artículo</button>
+      </header>
+      <div class="mui-stack mui-stack--xl">
+        <article class="mui-entry mui-entry--featured">
+          <figure class="mui-entry__media"><svg viewBox="0 0 400 180" aria-hidden="true"><use href="#track"/></svg></figure>
+          <div class="mui-entry__body">
+            <p class="mui-entry__kicker">Crónica · Atletismo</p>
+            <h2 class="mui-entry__title">La vuelta que corrimos en equipo</h2>
+            <p class="mui-entry__excerpt">El sábado compartimos la pista con el grupo de iniciación. En cada relevo, alguien que conocía la curva acompañó a quien la pisaba por primera vez.</p>
+            <div class="mui-entry__meta"><span>Inés Mora</span><time datetime="2026-06-13">13 jun 2026</time><a href="#conversacion">2 comentarios</a></div>
+            <ul class="mui-entry__related"><li><a href="#agenda">Próximos entrenamientos</a></li><li><a href="#galeria">Ver las láminas</a></li></ul>
+          </div>
+        </article>
+        <div class="mui-split mui-split--xl" data-ratio="70-30">
+          <section id="conversacion" tabindex="-1" class="mui-stack" aria-labelledby="conversation-title">
+            <h2 class="mui-calendar__title" id="conversation-title">Conversación</h2>
+            <ol class="mui-thread">
+              <li class="mui-thread__item">
+                <article class="mui-thread__post" id="pregunta" tabindex="-1">
+                  <header class="mui-thread__header"><strong>Juan Ríos</strong><a class="mui-thread__permalink" href="#pregunta"><time datetime="2026-06-13T12:25">13 jun · 12:25</time></a></header>
+                  <div class="mui-thread__body"><p>Es mi primera vez. ¿En qué punto de la pista nos vemos para los relevos?</p></div>
+                </article>
+                <ol class="mui-thread__replies">
+                  <li class="mui-thread__item">
+                    <article class="mui-thread__post" id="respuesta" tabindex="-1" data-accepted="true">
+                      <header class="mui-thread__header"><strong>Inés Mora</strong><span class="mui-badge mui-badge--sm mui-badge--success">Solución</span><a class="mui-thread__permalink" href="#respuesta"><time datetime="2026-06-13T12:34">13 jun · 12:34</time></a></header>
+                      <div class="mui-thread__body"><p>Junto a las gradas, a la altura de la meta. Ahí repartimos los equipos diez minutos antes de la salida.</p></div>
+                      <footer class="mui-thread__actions"><button class="mui-chip" id="helpful" type="button" aria-pressed="false">Me sirvió</button></footer>
+                    </article>
+                  </li>
+                </ol>
+              </li>
+            </ol>
+          </section>
+          <aside class="mui-stack" data-dividers="true" aria-label="Más en la academia">
+            <article class="mui-entry mui-entry--compact">
+              <div class="mui-entry__body"><p class="mui-entry__kicker">Convocatoria</p><h3 class="mui-entry__title"><a href="#planes">Abren inscripciones para la siguiente temporada</a></h3><p class="mui-entry__meta">Coordinación deportiva</p></div>
+            </article>
+            <article class="mui-entry mui-entry--compact">
+              <div class="mui-entry__body"><p class="mui-entry__kicker">Bitácora</p><h3 class="mui-entry__title"><a href="#registro">Cambios recientes en la agenda</a></h3><p class="mui-entry__meta">Acuerdos y reservas</p></div>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" data-screen aria-labelledby="gallery-title" hidden>
+      <header class="mui-page-header">
+        <div class="mui-page-header__text" data-motion="enter">
+          <h1 class="mui-page-header__title" id="gallery-title">Láminas de la academia</h1>
+          <p class="mui-page-header__desc">Serie «Las canchas» · Impresiones de 40 × 18 cm</p>
+        </div>
+        <button class="mui-chip" type="button" id="saved-only" aria-pressed="false">Solo favoritas</button>
+      </header>
+      <div class="mui-grid" data-cols="3" id="prints" data-motion="stagger"></div>
+      <p class="mui-live-status" role="status" id="print-status"></p>
+      <template id="print">
+        <article class="mui-product-card">
+          <div class="mui-product-card__media"><svg viewBox="0 0 400 180" aria-hidden="true"><use/></svg></div>
+          <div class="mui-product-card__body">
+            <h2 class="mui-product-card__title"></h2>
+            <p class="mui-product-card__meta"></p>
+            <div class="mui-price"><span class="mui-price__amount"></span><span class="mui-price__currency">MXN</span><span class="mui-price__note">Impresión en papel de algodón</span></div>
+          </div>
+          <div class="mui-product-card__options"><label class="mui-select-wrap"><span class="mui-sr-only">Acabado</span>
+            <select class="mui-select"><option value="0">Sin marco</option><option value="180">Marco de pino</option></select>
+          </label></div>
+          <div class="mui-product-card__actions">
+            <button type="button" class="mui-btn mui-btn--sm" aria-haspopup="dialog">Ampliar</button>
+            <button type="button" class="mui-chip" aria-pressed="false">Favorita</button>
+          </div>
+        </article>
+      </template>
+    </section>
+
+    <section id="planes" data-screen aria-labelledby="plans-title" hidden>
+      <header class="mui-hero mui-hero--showcase">
+        <div class="mui-hero__body">
+          <span class="mui-hero__kicker">Academia del Parque</span>
+          <h1 class="mui-hero__title" id="plans-title">Un club, tres disciplinas.</h1>
+          <p class="mui-hero__sub">Empieza en la cancha, vuelve a la pista o reserva un carril en la alberca. Elige cuántas veces quieres entrenar.</p>
+          <div class="mui-hero__cta">
+            <a class="mui-btn mui-btn--secondary" href="#tarifas">Comparar planes</a>
+            <a class="mui-btn" href="#agenda">Consultar agenda</a>
+          </div>
+        </div>
+        <figure class="mui-hero__media" data-motion="enter">
+          <svg viewBox="0 0 1200 180" aria-hidden="true"><use href="#court" width="400"/><use href="#track" x="400" width="400"/><use href="#pool" x="800" width="400"/></svg>
+          <figcaption class="mui-hero__caption">Tenis, atletismo y natación en la misma sede.</figcaption>
+        </figure>
+      </header>
+      <section id="tarifas" tabindex="-1" aria-labelledby="prices-title">
+        <header class="mui-cluster" data-justify="between">
+          <h2 class="mui-calendar__title" id="prices-title">Membresías</h2>
+          <fieldset class="mui-segmented">
+            <legend class="mui-sr-only">Frecuencia de pago</legend>
+            <div class="mui-segmented__options">
+              <label class="mui-segmented__option"><input type="radio" name="billing" value="month" checked>Mensual</label>
+              <label class="mui-segmented__option"><input type="radio" name="billing" value="year">Anual · 2 meses gratis</label>
+            </div>
+          </fieldset>
+        </header>
+        <div class="mui-pricing mui-pricing--horizontal">
+          <article class="mui-pricing__plan">
+            <div><h3 class="mui-pricing__name">Inicio</h3><p class="mui-pricing__desc">Una sesión por semana.</p></div>
+            <div class="mui-pricing__price" data-amount="450"><span></span> <span class="mui-pricing__period">MXN/mes</span><span class="mui-pricing__billing"></span></div>
+            <div class="mui-pricing__cta"><button type="button" class="mui-btn" aria-pressed="false">Elegir Inicio</button></div>
+          </article>
+          <article class="mui-pricing__plan" data-featured>
+            <span class="mui-pricing__flag mui-badge mui-badge--accent">Recomendado</span>
+            <div><h3 class="mui-pricing__name">Ritmo</h3><p class="mui-pricing__desc">Tres sesiones y dos disciplinas.</p></div>
+            <div class="mui-pricing__price" data-amount="840"><span></span> <span class="mui-pricing__period">MXN/mes</span><span class="mui-pricing__billing"></span></div>
+            <div class="mui-pricing__cta"><button type="button" class="mui-btn mui-btn--primary" aria-pressed="false">Elegir Ritmo</button></div>
+          </article>
+          <article class="mui-pricing__plan">
+            <div><h3 class="mui-pricing__name">Equipo</h3><p class="mui-pricing__desc">Acceso libre en los tres espacios.</p></div>
+            <div class="mui-pricing__price" data-amount="1200"><span></span> <span class="mui-pricing__period">MXN/mes</span><span class="mui-pricing__billing"></span></div>
+            <div class="mui-pricing__cta"><button type="button" class="mui-btn" aria-pressed="false">Elegir Equipo</button></div>
+          </article>
+        </div>
+        <p class="mui-live-status" id="plan-status" role="status">Precios de ejemplo en pesos mexicanos. La selección es local.</p>
+        <div class="mui-table-wrap" role="region" aria-label="Comparativa de planes" tabindex="0">
+          <table class="mui-table mui-table--compare">
+            <caption class="mui-sr-only">Beneficios por membresía</caption>
+            <thead><tr><th scope="col">Incluye</th><th scope="col">Inicio</th><th scope="col">Ritmo</th><th scope="col">Equipo</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Sesiones por semana</th><td>1</td><td>3</td><td>Sin límite</td></tr>
+              <tr><th scope="row">Disciplinas</th><td>1</td><td>2</td><td>3</td></tr>
+              <tr><th scope="row">Horario</th><td>Mañana</td><td>Todo el día</td><td>Todo el día</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section id="movimiento" data-screen aria-labelledby="motion-title" hidden>
+      <header class="mui-page-header">
+        <div class="mui-page-header__text" data-motion="enter">
+          <h1 class="mui-page-header__title" id="motion-title">Movimiento</h1>
+          <p class="mui-page-header__desc" role="status" id="motion-summary"></p>
+        </div>
+        <label class="mui-choice"><input type="checkbox" class="mui-switch" role="switch" id="motion-switch">Reducir movimiento</label>
+      </header>
+      <div class="mui-stack mui-stack--lg">
+        <div class="mui-grid mui-grid--lg" data-cols="2">
+          <section class="mui-card" aria-labelledby="reorder-title">
+            <header class="mui-card__header"><h2 class="mui-card__title" id="reorder-title">Prioridad de las sesiones</h2></header>
+            <div class="mui-card__body mui-stack">
+              <ol id="order" class="mui-stack mui-stack--sm">
+                <li data-milpa-key="pool">
+                  <label class="mui-cluster mui-cluster--sm">
+                    <span class="mui-badge mui-badge--info mui-badge--lg">Nado libre</span>
+                    <input class="mui-input mui-input--sm" maxlength="70" placeholder="Nota" aria-label="Nota de Nado libre" autocomplete="off">
+                  </label>
+                </li>
+                <li data-milpa-key="court">
+                  <label class="mui-cluster mui-cluster--sm">
+                    <span class="mui-badge mui-badge--secondary mui-badge--lg">Dobles</span>
+                    <input class="mui-input mui-input--sm" maxlength="70" placeholder="Nota" aria-label="Nota de Dobles" autocomplete="off">
+                  </label>
+                </li>
+                <li data-milpa-key="track">
+                  <label class="mui-cluster mui-cluster--sm">
+                    <span class="mui-badge mui-badge--accent mui-badge--lg">Relevos</span>
+                    <input class="mui-input mui-input--sm" maxlength="70" placeholder="Nota" aria-label="Nota de Relevos" autocomplete="off">
+                  </label>
+                </li>
+              </ol>
+              <p class="mui-live-status" id="order-status" role="status" data-lines="3">Pulsa «Simular agente» y escribe. La última sesión subirá en 3 s.</p>
+              <div class="mui-cluster mui-cluster--sm">
+                <button class="mui-btn mui-btn--sm mui-btn--primary" type="button" id="agent-update" aria-describedby="order-status">Simular agente</button>
+                <button class="mui-btn mui-btn--sm" type="button" id="reorder">Subir la última</button>
+                <button class="mui-btn mui-btn--sm" type="button" id="replay"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>Repetir entrada</button>
+              </div>
+            </div>
+          </section>
+          <section class="mui-card" id="sync" aria-labelledby="sync-title">
+            <header class="mui-card__header"><h2 class="mui-card__title" id="sync-title">Publicar agenda</h2></header>
+            <div class="mui-card__body mui-stack">
+              <div class="mui-progress-group">
+                <span class="mui-progress-group__label">Sesiones revisadas</span>
+                <span class="mui-progress-group__value" id="percent">68%</span>
+                <div class="mui-progress mui-progress--lg" role="progressbar" id="review" aria-label="Sesiones revisadas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><div class="mui-progress__bar" style="width:68%"></div></div>
+              </div>
+              <div class="sending-slot"><div class="mui-progress" role="progressbar" id="sending" aria-label="Enviando cambios" data-indeterminate="true" hidden><div class="mui-progress__bar"></div></div></div>
+              <div class="mui-live-status" role="status" id="sync-status" data-lines="2">Simula una respuesta del servidor.</div>
+              <div class="mui-cluster mui-cluster--sm">
+                <button type="button" class="mui-btn mui-btn--primary" id="send">Publicar</button>
+                <button type="button" class="mui-btn" id="fail">Probar error</button>
+              </div>
+              <div class="mui-live-error mui-live-error--retry" id="sync-error" role="alert"></div>
+            </div>
+          </section>
+        </div>
+        <section class="mui-card" aria-labelledby="rhythm">
+          <header class="mui-card__header"><h2 class="mui-card__title" id="rhythm">Ritmo de la interfaz</h2></header>
+          <div class="mui-card__body mui-split" data-ratio="30-70">
+            <div class="mui-tabs mui-tabs--sm mui-tabs--pill" role="tablist" aria-orientation="vertical" aria-label="Patrones de movimiento" id="motion-tabs">
+              <button class="mui-tabs__tab" role="tab" id="timing-tab" type="button" aria-selected="true" aria-controls="timing">Tiempos</button>
+              <button class="mui-tabs__tab" role="tab" id="notices-tab" type="button" aria-selected="false" aria-controls="notices" tabindex="-1">Mensajes</button>
+              <button class="mui-tabs__tab" role="tab" id="details-tab" type="button" aria-selected="false" aria-controls="details" tabindex="-1">Despliegue</button>
+            </div>
+            <div>
+              <div class="mui-tabs__panel" role="tabpanel" tabindex="0" id="timing" aria-labelledby="timing-tab">
+                <dl class="mui-kv mui-kv--striped" id="timings"></dl>
+              </div>
+              <div class="mui-tabs__panel mui-stack" role="tabpanel" tabindex="0" id="notices" aria-labelledby="notices-tab" hidden>
+                <div class="mui-callout mui-callout--info" role="note"><span class="mui-callout__icon" aria-hidden="true">i</span><div class="mui-callout__content"><p class="mui-callout__title">Información</p><p class="mui-callout__body">El grupo se reúne en la entrada del parque.</p></div></div>
+                <div class="mui-callout mui-callout--tip" role="note"><span class="mui-callout__icon" aria-hidden="true">✦</span><div class="mui-callout__content"><p class="mui-callout__title">Consejo</p><p class="mui-callout__body">Puedes abrir la ficha desde el menú de la agenda.</p></div></div>
+                <div class="mui-callout mui-callout--success" role="status"><span class="mui-callout__icon" aria-hidden="true">✓</span><div class="mui-callout__content"><p class="mui-callout__title">Cambios guardados</p><p class="mui-callout__body">El nuevo horario ya aparece en la agenda.</p></div></div>
+              </div>
+              <div class="mui-tabs__panel mui-stack" role="tabpanel" id="details" aria-labelledby="details-tab" hidden>
+                <details class="mui-disclosure" name="light">
+                  <summary class="mui-disclosure__trigger">Detalles de la sesión<span class="mui-disclosure__meta"><span class="mui-badge mui-badge--sm">2</span></span><span class="mui-disclosure__chevron" aria-hidden="true"></span></summary>
+                  <div class="mui-disclosure__body">Trae tu raqueta y una pelota nueva.</div>
+                </details>
+                <details class="mui-disclosure mui-disclosure--ghost" name="light">
+                  <summary class="mui-disclosure__trigger">Punto de encuentro</summary>
+                  <div class="mui-disclosure__body">Entrada de las canchas de tenis, frente a la fuente.</div>
+                </details>
+                <details class="mui-disclosure mui-disclosure--card" name="light">
+                  <summary class="mui-disclosure__trigger">Cambios de horario</summary>
+                  <div class="mui-disclosure__body">Consulta los avisos en la sección de actividad.</div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="mui-card" id="curvas" tabindex="-1" aria-labelledby="curve-title">
+          <header class="mui-card__header">
+            <h2 class="mui-card__title" id="curve-title">Curvas y patrones</h2>
+          </header>
+          <div class="mui-card__body mui-split" data-ratio="40-60">
+            <div class="mui-stack">
+              <label class="mui-field">
+                <span class="mui-field__label">Patrón de movimiento</span>
+                <span class="mui-select-wrap"><select class="mui-select" id="pattern"></select></span>
+              </label>
+              <figure id="curve">
+                <svg viewBox="0 0 192 96" aria-hidden="true">
+                  <path class="guide" d="M16 16V80H176 M16 48H176 M96 16V80"/>
+                  <path class="reference" d="M16 80L176 16"/>
+                  <path id="curve-line" d="M16 80L176 16"/>
+                  <g><circle cx="176" cy="16" r="4"/></g>
+                </svg>
+                <figcaption class="mui-stat__subtitle">Avance en el tiempo · La diagonal indica velocidad constante.</figcaption>
+              </figure>
+              <div class="mui-cluster mui-cluster--sm">
+                <button id="play-curve" class="mui-btn mui-btn--sm" type="button"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>Probar curva</button>
+                <label class="mui-choice"><input type="checkbox" class="mui-checkbox" id="slow-curve">Cámara lenta ×4</label>
+              </div>
+            </div>
+            <div class="mui-stack">
+              <dl class="mui-kv mui-kv--striped" id="pattern-info">
+                <div class="mui-kv__row"><dt class="mui-kv__label">Activación</dt><dd class="mui-kv__value" id="pattern-trigger"></dd></div>
+                <div class="mui-kv__row"><dt class="mui-kv__label">Duración</dt><dd class="mui-kv__value" id="pattern-time"></dd></div>
+                <div class="mui-kv__row"><dt class="mui-kv__label">Curva</dt><dd class="mui-kv__value" id="pattern-curve"></dd></div>
+                <div class="mui-kv__row"><dt class="mui-kv__label">Movimiento reducido</dt><dd class="mui-kv__value" id="pattern-fallback"></dd></div>
+              </dl>
+              <div class="mui-cluster mui-cluster--sm">
+                <a class="mui-btn mui-btn--sm" id="pattern-pieces" href="#contratos">Ver piezas</a>
+                <a class="mui-btn mui-btn--sm mui-btn--ghost" id="pattern-download" download="motion.contract.json">Descargar JSON</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="contratos" data-screen aria-labelledby="contracts-title" hidden>
+      <header class="mui-page-header">
+        <div class="mui-page-header__text" data-motion="enter">
+          <h1 class="mui-page-header__title" id="contracts-title">Contratos</h1>
+          <p class="mui-page-header__desc">Explora las piezas de Milpa, su anatomía y los ejemplos para el renderer.</p>
+        </div>
+        <a class="mui-btn" href="../dist/component-catalog.json" download="component-catalog.json">Descargar catálogo</a>
+      </header>
+      <div class="mui-split mui-split--lg" data-ratio="30-70">
+        <div class="mui-stack">
+          <label class="mui-field"><span class="mui-field__label">Pieza, uso o movimiento</span><input class="mui-input" id="contract-search" type="search" placeholder="Ej. calendario o precios" aria-describedby="search-help" aria-controls="contract-list"></label>
+          <p class="mui-field__hint" id="search-help">Prueba <code>usa:badge</code> o <code>motion:busy</code> para filtrar por composición o movimiento.</p>
+          <div class="mui-filter-bar__count" id="contract-results" role="status"></div>
+          <nav class="mui-stack mui-stack--xs" aria-label="Piezas del catálogo" id="contract-list"></nav>
+        </div>
+        <article class="mui-card" id="contract">
+          <div class="mui-card__body mui-stack">
+            <h2 id="contract-title" class="mui-calendar__title" tabindex="-1"></h2>
+            <p class="mui-stat__subtitle" id="contract-summary"></p>
+            <div class="mui-cluster mui-cluster--sm" id="contract-meta"></div>
+            <div class="mui-stack mui-stack--sm" id="contract-examples">
+              <label class="mui-field"><span class="mui-field__label">Ejemplo</span>
+                <span class="mui-select-wrap"><select class="mui-select" id="contract-choice"></select></span>
+              </label>
+              <iframe id="contract-preview" srcdoc="&lt;!doctype html&gt;&lt;title&gt;Milpa&lt;/title&gt;" title="Vista previa del componente" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+              <p class="mui-stat__subtitle">Vista previa con controles nativos. Los recursos gráficos son de muestra y los enlaces y envíos están desactivados.</p>
+              <details class="mui-disclosure">
+                <summary class="mui-disclosure__trigger">HTML para el renderer</summary>
+                <div class="mui-disclosure__body"><pre id="contract-code"></pre></div>
+              </details>
+            </div>
+            <div class="mui-cluster mui-cluster--sm" id="contract-motion"></div>
+            <div class="mui-stack mui-stack--sm" id="contract-relations"></div>
+            <div class="mui-stack mui-stack--sm" id="contract-fields"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog class="mui-drawer" aria-labelledby="theme-title" id="theme">
+  <div class="mui-drawer__header">
+    <h2 id="theme-title" class="mui-drawer__title">Personalizar tema</h2>
+    <form method="dialog"><button class="mui-btn mui-btn--ghost mui-btn--icon" type="submit" aria-label="Cerrar tema"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  </div>
+  <div class="mui-drawer__body">
+    <div class="mui-stack">
+      <div class="mui-cluster mui-cluster--sm" id="presets" role="group" aria-label="Recetas de tema"></div>
+      <form id="settings" class="mui-grid"></form>
+    </div>
+  </div>
+  <div class="mui-drawer__footer">
+    <button type="button" class="mui-btn" id="export">Descargar JSON</button>
+    <button type="button" class="mui-btn mui-btn--primary" id="done">Listo</button>
+  </div>
+</dialog>
+
+<dialog class="mui-modal" id="create" aria-labelledby="create-title">
+  <div class="mui-modal__header">
+    <h2 class="mui-modal__title" id="create-title">Nueva sesión</h2>
+    <form method="dialog"><button type="submit" class="mui-btn mui-btn--ghost mui-btn--icon" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  </div>
+  <form class="mui-modal__body mui-stack" id="session-form">
+    <p id="new-date"></p>
+    <label class="mui-field"><span class="mui-field__label">Nombre de la sesión</span>
+      <input class="mui-input" name="title" autocomplete="off" autofocus required maxlength="50" pattern=".*\S.*">
+    </label>
+    <label class="mui-field"><span class="mui-field__label">Disciplina</span>
+      <span class="mui-select-wrap"><select class="mui-select" name="sport"><option>Tenis</option><option>Natación</option><option>Atletismo</option></select></span>
+    </label>
+    <div class="mui-grid" data-cols="2">
+      <label class="mui-field"><span class="mui-field__label">Hora de inicio</span><input class="mui-input" name="time" type="time" required value="17:00"></label>
+      <label class="mui-field"><span class="mui-field__label">Cupo</span><input class="mui-input" name="capacity" type="number" min="1" max="100" value="10" required></label>
+    </div>
+    <p class="mui-choice__hint">Demostración local. Al recargar se restablecen los datos.</p>
+  </form>
+  <div class="mui-modal__footer"><button type="submit" form="session-form" class="mui-btn mui-btn--primary">Agregar a la agenda</button></div>
+</dialog>
+
+<dialog class="mui-modal" id="preview" aria-labelledby="print-name">
+  <div class="mui-modal__header">
+    <h2 id="print-name" class="mui-modal__title">Lámina</h2>
+    <form method="dialog"><button type="submit" class="mui-btn mui-btn--ghost mui-btn--icon" aria-label="Cerrar lámina"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  </div>
+  <div class="mui-modal__body mui-stack">
+    <svg viewBox="0 0 400 180" role="img" aria-labelledby="print-description"><title id="print-description">Pelota de tenis en la cancha.</title><use href="#court"/></svg>
+    <p id="print-price"></p>
+  </div>
+</dialog>
+</body>
+</html>

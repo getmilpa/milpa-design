@@ -45,7 +45,12 @@
     "--radius-lg",
     "--radius-full",
     "--dur-deliberate",
-    "--ease-standard"
+    "--ease-standard",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset",
+    "--radius-none"
   ],
   "a11y": {
     "element": "<div> por línea (no <pre>): pre-wrap conserva espacios y permite partir líneas largas. Body scrolleable → role=\"region\" + aria-label + tabindex=\"0\" (patrón de .mui-table-wrap); output en vivo → role=\"log\" + aria-live=\"polite\" (anuncia líneas nuevas sin robar el foco)",
@@ -67,7 +72,10 @@
   "motion": {
     "transitions": "ninguna",
     "animations": "cursor de [aria-busy]: @keyframes mui-terminal-blink (pulso de opacity 1→0→1) en --dur-deliberate --ease-standard infinite — steps() queda fuera del molde (easings solo por token)",
-    "reducedMotion": "contrato global de milpa-motion.css (1ms × 1 iteración): la animación termina en su estado base (opacity 1) — equivalente estático documentado: cursor de bloque LLENO y FIJO al final de la última línea, visible mientras dure aria-busy; la semántica la lleva el atributo, no el parpadeo"
+    "reducedMotion": "El cursor permanece visible y estático.",
+    "patterns": [
+      "cursor"
+    ]
   },
   "examples": [
     {

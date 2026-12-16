@@ -1,0 +1,22 @@
+{
+  "mode": "dark",
+  "density": "comfortable",
+  "contrast": "standard",
+  "palette": {
+    "accentHue": 350,
+    "accentChroma": "vivid",
+    "neutralTint": "neutral"
+  },
+  "geometry": {
+    "radius": "none",
+    "borderWeight": "regular"
+  },
+  "typography": {
+    "fontPreset": "grotesk-mono",
+    "scale": "md"
+  },
+  "chrome": {
+    "navStyle": "sidebar",
+    "reducedMotion": false
+  }
+}

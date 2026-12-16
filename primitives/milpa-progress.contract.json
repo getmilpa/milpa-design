@@ -2,16 +2,19 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "progress",
   "layer": "primitive",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "stable",
   "class": "mui-progress",
-  "summary": "Progreso determinado. Track hundido (var(--surface-raised) + borde var(--border), boundary ≥3:1 sobre el bg de página) y fill que ES el indicador: pares fill/track verificados ≥3:1 en ambos temas (cableados en el gate). El consumidor controla width inline y aria-valuenow. Para actividad sin valor conocido usar Spinner.",
+  "summary": "Avance de una operación determinada o en curso. El estado cabe en una fila o en un grupo con nombre y valor tabular.",
   "element": [
     "div"
   ],
   "anatomy": {
     "root": ".mui-progress — el track; lleva role=\"progressbar\" y los aria-value*",
-    "bar": ".mui-progress__bar — el fill; width inline (0–100%) puesto por el consumidor"
+    "bar": ".mui-progress__bar — el fill; width inline (0–100%) puesto por el consumidor",
+    "group": ".mui-progress-group agrupa etiqueta, valor y pista.",
+    "label": ".mui-progress-group__label da nombre a la barra por aria-labelledby.",
+    "value": ".mui-progress-group__value contiene el porcentaje con cifras tabulares."
   },
   "variants": {
     "intent": {
@@ -19,10 +22,16 @@
       "success": ".mui-progress--success — fill var(--success)",
       "warning": ".mui-progress--warning — fill var(--warning)",
       "danger": ".mui-progress--danger — fill var(--danger)"
+    },
+    "size": {
+      "sm": ".mui-progress--sm mide 4px.",
+      "md": "Por defecto mide 0.5rem.",
+      "lg": ".mui-progress--lg mide 10px."
     }
   },
   "states": {
-    "value": "width del __bar + aria-valuenow del root — siempre el mismo número, actualizados juntos"
+    "value": "Asignar al fill el porcentaje 100 × valor / máximo y declarar aria-valuenow en unidades originales.",
+    "indeterminate": "data-indeterminate=\"true\" activa un tramo móvil con barra al 100%. Omitir aria-valuenow y el porcentaje visible hasta conocer el avance."
   },
   "tokens": [
     "--surface-raised",
@@ -34,20 +43,37 @@
     "--space-2",
     "--radius-full",
     "--dur-moderate",
-    "--ease-settle"
+    "--ease-settle",
+    "--border-width",
+    "--dur-deliberate",
+    "--ease-standard",
+    "--text-secondary",
+    "--text-sm",
+    "--leading-snug",
+    "--font-body",
+    "--font-mono",
+    "--text"
   ],
   "a11y": {
+    "keyboard": [
+      "Indicador de lectura. No recibe foco ni captura teclas."
+    ],
     "element": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"…\"> + aria-label o aria-labelledby (qué progresa)",
-    "behavior": "JS del consumidor: en cada avance actualizar style.width del __bar y aria-valuenow del root con el mismo valor; no es interactivo (sin foco ni teclado). Con aria-valuetext se puede humanizar ('3 de 5 módulos')",
+    "behavior": "Actualizar el valor visual y accesible en la misma respuesta. Utilizar meter para una cantidad acotada que no representa avance.",
     "aria": [
       "aria-label o aria-labelledby obligatorio",
-      "si el máximo no es 100, declarar aria-valuemax y calcular el width en % aparte"
+      "si el máximo no es 100, declarar aria-valuemax y calcular el width en % aparte",
+      "En estado indeterminado conservar el nombre accesible y omitir aria-valuenow."
     ],
-    "contrast": "fill sobre track: accent|success|warning|danger / surface-raised ≥3:1 verificados en dark y light — pares cableados en scripts/verify-contrast.mjs (npm test, 95/95). Boundary del track: var(--border) pasa 3:1 sobre el bg de página (3.08 dark / 3.38 light); sobre surface en dark mide 2.17 — el extent exacto del track es no-esencial porque aria-valuenow/aria-valuetext llevan el valor y el fill contrasta ≥3.63 contra el track. Nota regla 2 (DESIGN.md §3): en light el fill default es oro-600 como INDICADOR GRÁFICO sin tinta encima — sancionado por el alcance aclarado de la regla (la regla veta el oro como fill de componente con texto encima): 3.92:1 sobre el track, en el gate."
+    "contrast": "El indicador contrasta con surface-raised con un mínimo de 3 en estándar y 4.5 en high."
   },
   "motion": {
-    "transitions": "width en --dur-moderate --ease-settle — el avance se asienta, nunca rebota",
-    "reducedMotion": "contrato global: la transición cae a 1ms (salto instantáneo) sin pérdida de información"
+    "transitions": "El avance se asienta en --dur-moderate. milpa-indeterminate recorre la pista sin rebotes durante dos --dur-deliberate por ciclo.",
+    "reducedMotion": "El tramo queda centrado y estático, sin simular un porcentaje.",
+    "patterns": [
+      "progress",
+      "indeterminate"
+    ]
   },
   "examples": [
     {
@@ -57,6 +83,14 @@
     {
       "title": "Cuota casi llena (warning)",
       "html": "<div class=\"mui-progress mui-progress--warning\" role=\"progressbar\" aria-label=\"Uso de almacenamiento\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"92\" aria-valuetext=\"92% del almacenamiento usado\"><div class=\"mui-progress__bar\" style=\"width:92%\"></div></div>"
+    },
+    {
+      "title": "Proceso sin duración conocida",
+      "html": "<div class=\"mui-progress mui-progress--sm\" role=\"progressbar\" aria-label=\"Sincronización\" data-indeterminate=\"true\"><span class=\"mui-progress__bar\"></span></div>"
+    },
+    {
+      "title": "Progreso de un lote",
+      "html": "<div class=\"mui-progress-group\"><span class=\"mui-progress-group__label\" id=\"batch\">Lote</span><span class=\"mui-progress-group__value\">60%</span><div class=\"mui-progress mui-progress--lg\" role=\"progressbar\" aria-labelledby=\"batch\" aria-valuemin=\"0\" aria-valuemax=\"5\" aria-valuenow=\"3\"><span class=\"mui-progress__bar\" style=\"width:60%\"></span></div></div>"
     }
   ]
 }

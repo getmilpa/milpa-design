@@ -15,6 +15,61 @@
 .m-fade { animation: milpa-fade var(--dur-base) var(--ease-standard) both; }
 .m-pop  { animation: milpa-scale-in var(--dur-moderate) var(--ease-settle) both; }
 
+/* Barrido único por ciclo. El estado estático se define en el componente. */
+@keyframes milpa-indeterminate {
+  from { transform: translateX(-68%) scaleX(0.36); }
+  to   { transform: translateX(68%) scaleX(0.36); }
+}
+@keyframes milpa-busy {
+  from { opacity: 0.55; transform: scaleX(0.35); }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+
+/* El contenido nuevo se asienta una sola vez. translate es independiente de
+   transform, que sigue disponible para la geometría y el hover de la pieza. */
+@keyframes milpa-enter {
+  from { opacity: 0; translate: 0 var(--rise-sm); }
+  to { opacity: 1; translate: none; }
+}
+@keyframes milpa-confirm {
+  from { scale: 0.94; }
+  to { scale: 1; }
+}
+@keyframes milpa-signal {
+  from { box-shadow: inset 0 0 0 var(--focus-width) var(--accent); }
+  to { box-shadow: inset 0 0 0 var(--focus-width) transparent; }
+}
+
+/* Listas que el renderer marca explícitamente. Sólo los elementos visibles
+   con identidad participan y nunca se acumulan más de tres intervalos. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="enter"],
+  [data-motion="stagger"] > [data-milpa-key]:not([hidden]) {
+    animation: milpa-enter var(--dur-moderate) var(--ease-grano) backwards;
+  }
+  [data-motion="stagger"] > :nth-child(2 of [data-milpa-key]:not([hidden])) {
+    animation-delay: var(--stagger-tight);
+  }
+  [data-motion="stagger"] > :nth-child(3 of [data-milpa-key]:not([hidden])) {
+    animation-delay: calc(2 * var(--stagger-tight));
+  }
+  [data-motion="stagger"] > :nth-child(n+4 of [data-milpa-key]:not([hidden])) {
+    animation-delay: calc(3 * var(--stagger-tight));
+  }
+  [data-motion="change"] { animation: milpa-signal var(--dur-slow) var(--ease-settle); }
+}
+
+/* Preferencia de la app. La preferencia del sistema prevalece en ambos casos. */
+[data-reduced-motion="true"] {
+  --dur-fast: 0ms; --dur-base: 0ms; --dur-moderate: 0ms;
+  --dur-slow: 0ms; --dur-deliberate: 0ms;
+  --stagger-tight: 0ms; --stagger-base: 0ms; --stagger-loose: 0ms;
+  --_milpa-loop: none;
+  --_press-scale: 1;
+  --_hover-zoom: 1;
+  --_hover-lift: 0px;
+}
+
 /* state feedback (hover / press / toggle) */
 .m-transition {
   transition:
@@ -27,13 +82,17 @@
 
 /* GOVERNANCE: reduced-motion contract — nothing animates against the user's preference */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 1ms !important;
+  :root { --_milpa-loop: none; --_hover-lift: 0px; --_hover-zoom: 1; }
+  *, *::before, *::after, *::backdrop {
+    animation-duration: 0ms !important;
+    animation-delay: 0ms !important;
+    transition-delay: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
+    /* Evita activar transition-property: all en elementos sin transición. */
+    transition-duration: 0ms !important;
     scroll-behavior: auto !important;
   }
-  .m-rise, .m-pop { animation: milpa-fade 1ms both; }
+  .m-rise, .m-pop { animation: milpa-fade 0ms both; }
 }
 
 } /* @layer milpa.motion */

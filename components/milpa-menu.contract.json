@@ -10,6 +10,7 @@
     "div[role=menu]",
     "items: button[role=menuitem] | a[role=menuitem] | button[role=menuitemcheckbox|menuitemradio]"
   ],
+  "composes": ["button"],
   "anatomy": {
     "root": ".mui-menu — el panel: position absolute (con insets auto cae bajo el trigger hermano dentro de un contenedor position:relative; overridable con JS de posicionamiento), min-width 12rem, z var(--z-dropdown)",
     "item": ".mui-menu__item — <button> o <a>; flex con gap --space-2, admite ícono inicial (svg 1em, aria-hidden) y .mui-menu__kbd al final",
@@ -57,7 +58,11 @@
     "--tracking-wide",
     "--dur-fast",
     "--ease-standard",
-    "--ease-grano"
+    "--ease-grano",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset"
   ],
   "a11y": {
     "roles": "panel role=\"menu\" + aria-labelledby apuntando al trigger; items role=\"menuitem\" (o menuitemcheckbox/menuitemradio con aria-checked); grupos con role=\"group\" + aria-labelledby al id del .mui-menu__label; <hr class=mui-menu__sep> ya expone separator",
@@ -84,7 +89,12 @@
   "motion": {
     "enter": "milpa-scale-in (keyframe de milpa-motion.css) --dur-fast --ease-grano, transform-origin top: el panel germina desde el trigger y se asienta — nunca rebota",
     "transitions": "background/color de items en --dur-fast --ease-standard",
-    "reducedMotion": "contrato global de milpa-motion.css: la entrada cae a 1ms → 1 frame estático final (el panel simplemente aparece); las transiciones de items igual"
+    "reducedMotion": "El panel aparece en su escala final sin desplazamiento ni demora.",
+    "patterns": [
+      "menu",
+      "feedback",
+      "select"
+    ]
   },
   "examples": [
     {

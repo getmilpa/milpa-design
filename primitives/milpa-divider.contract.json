@@ -34,9 +34,12 @@
     "--tracking-wide",
     "--space-2",
     "--space-3",
-    "--space-4"
+    "--space-4",
+    "--border-width",
+    "--border-style"
   ],
   "a11y": {
+    "keyboard": ["La estructura no necesita foco. Tab recorre los enlaces y controles presentes en el orden de lectura."],
     "element": "<hr> ya es role=separator nativo. La variante --label usa <div role=\"separator\"> (hr no admite contenido). En vertical basta aria-orientation=\"vertical\": el atributo es a la vez la semántica y el hook de estilo — no pueden desincronizarse",
     "aria": [
       "si el divider es puramente decorativo (la estructura ya la dan headings/listas), marcarlo aria-hidden=\"true\" para no ensuciar el árbol de accesibilidad",
@@ -46,7 +49,8 @@
   },
   "motion": {
     "transitions": "ninguna — pieza estática",
-    "reducedMotion": "n/a (contrato global vigente)"
+    "reducedMotion": "La separación se mantiene fija y visible.",
+    "patterns": []
   },
   "examples": [
     {

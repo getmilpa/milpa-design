@@ -11,7 +11,8 @@
     "section (.mui-section — cada bloque temático, con aria-labelledby a su __title)",
     "div (.mui-container — el ancho; SIEMPRE hijo de la section)"
   ],
-  "composes": [
+  "composes": ["hero", "feature-grid", "cta-band"],
+  "compositionNotes": [
     "hero (dentro de .mui-section + .mui-container — suele ir en una section --flush si administra su propio respiro)",
     "feature-grid (dentro de .mui-section + .mui-container, tras kicker/título/lede)",
     "cta-band (hermana full-bleed de las .mui-section — trae su propio respiro, fondo y costuras)"
@@ -64,9 +65,15 @@
     "--space-16",
     "--space-24",
     "--dur-moderate",
-    "--ease-settle"
+    "--ease-settle",
+    "--container-max",
+    "--container-narrow",
+    "--container-wide",
+    "--border-width",
+    "--border-style"
   ],
   "a11y": {
+    "keyboard": ["La estructura no necesita foco. Tab recorre los enlaces y controles presentes en el orden de lectura."],
     "element": "un solo <main> por documento (destino del skip-link). Cada .mui-section lleva aria-labelledby al id de su __title (o aria-label si no hay título visible)",
     "aria": [
       "el kicker es <p>, NUNCA un heading — el outline lo llevan los __title (<h2> normalmente; elegir nivel por documento, no por estética — precedente card__title)",
@@ -76,7 +83,10 @@
   },
   "motion": {
     "transitions": "solo el fundido del flip de tema: background-color/color en --dur-moderate --ease-settle (idioma exacto del body de la landing)",
-    "reducedMotion": "contrato global de milpa-motion.css: cae a 1ms — el flip es instantáneo, nada se pierde"
+    "reducedMotion": "El tema se aplica de inmediato.",
+    "patterns": [
+      "surface"
+    ]
   },
   "examples": [
     {

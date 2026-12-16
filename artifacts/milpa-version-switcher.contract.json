@@ -2,7 +2,7 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "version-switcher",
   "layer": "artifact",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "stable",
   "class": "mui-version-switcher",
   "summary": "Selector de versión de docs — en milpa.lat el lector SIEMPRE sabe qué versión lee (/docs/{version}/{page}) y puede cambiarla sin perder la página. Trigger <button> compacto de voz mono ('v0.2.0' + chevron CSS en currentColor) que abre un .mui-menu por COMPOSICIÓN: el panel no se re-declara — acá solo viven el trigger y la voz de versión del ítem. La versión actual se marca con [aria-current=\"true\"] (check en var(--accent), texto a plena voz heredado del Menu) y el ítem de latest compone un .mui-badge--accent. Elegir navega a /docs/{version}/{page} PRESERVANDO {page}; el routing es del framework.",
@@ -10,12 +10,13 @@
     "button (.mui-version-switcher, el trigger; type=\"button\")",
     "div/ul (el panel: <div class=\"mui-menu\" role=\"menu\"> con <a class=\"mui-menu__item mui-version-switcher__item\">; trigger y panel hermanos dentro de un contenedor position:relative — patrón del Menu)"
   ],
-  "composes": [
+  "composes": ["menu", "badge"],
+  "compositionNotes": [
     "menu (el panel completo: .mui-menu + .mui-menu__item — overlay, boundary border-strong, estados, teclado y milpa-scale-in vienen de su contrato)",
     "badge (.mui-badge--accent 'latest' dentro del ítem de la última versión)"
   ],
   "anatomy": {
-    "root": ".mui-version-switcher — <button> trigger: mono text-xs, altura 2rem, texto var(--text-secondary), borde 1px var(--border) + radius-md, gap space-1_5; el contenido visible es la versión actual ('v0.2.0')",
+    "root": ".mui-version-switcher muestra la versión actual en un botón con altura mínima --control-min, texto secundario, borde --border-width y separación --space-1_5.",
     "chevron": "::after — chevron CSS en currentColor (bordes rotados, sin glifo ni svg); pseudo decorativo: el estado abierto lo porta aria-expanded y el pseudo solo lo refleja girando a 'arriba'",
     "item": ".mui-version-switcher__item — clase ADITIVA sobre .mui-menu__item: voz mono text-xs + canal fijo de 1ch (::before) para que las versiones queden alineadas con o sin check",
     "check": "::before del ítem con [aria-current=\"true\"] — '✓' en var(--accent); refuerzo visual: la semántica la porta aria-current",
@@ -45,7 +46,12 @@
     "--radius-md",
     "--dur-fast",
     "--ease-standard",
-    "--ease-settle"
+    "--ease-settle",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset",
+    "--control-min"
   ],
   "a11y": {
     "element": "trigger <button type=\"button\"> con aria-haspopup=\"menu\" + aria-expanded=\"true|false\" + aria-controls al id del panel — los pone el CONSUMIDOR (patrón del Menu, no el DS). Los ítems son <a role=\"menuitem\" href=\"/docs/{version}/{page}\">: cambiar de versión ES navegación",
@@ -65,7 +71,11 @@
   },
   "motion": {
     "transitions": "color/border-color del trigger con --dur-fast --ease-standard; el giro del chevron con --dur-fast --ease-settle; el panel germina con milpa-scale-in (heredado del Menu)",
-    "reducedMotion": "el contrato global de milpa-motion.css neutraliza todo a 1ms — el chevron salta de estado sin giro"
+    "reducedMotion": "El chevron cambia de orientación al instante.",
+    "patterns": [
+      "menu",
+      "feedback"
+    ]
   },
   "examples": [
     {

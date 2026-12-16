@@ -2,10 +2,10 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "badge",
   "layer": "primitive",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "stable",
   "class": "mui-badge",
-  "summary": "Etiqueta de metadato/estado en línea. Pill mono definida por borde; default neutral transparente. Las semánticas usan texto de color + tinte *-bg + borde *-border (patrón del proof): el AA lo lleva el texto, el borde es refuerzo. 0.2.0 suma las variantes de estabilidad del kit de versionado (--since/--deprecated/--experimental) para el ciclo de vida de API en docs versionadas — mismo patrón, mismos pares. No es interactiva — para acciones usar Button.",
+  "summary": "Metadato o estado breve en tipografía mono. El texto conserva el significado del punto y del color en cualquier tamaño.",
   "element": [
     "span"
   ],
@@ -30,6 +30,11 @@
     },
     "marker": {
       "dot": ".mui-badge--dot — antepone un punto currentColor (estado \"vivo\")"
+    },
+    "size": {
+      "sm": ".mui-badge--sm usa text-2xs para filas y tabs.",
+      "md": "Por defecto usa text-xs.",
+      "lg": ".mui-badge--lg usa text-sm para resúmenes."
     }
   },
   "states": {
@@ -61,19 +66,36 @@
     "--weight-regular",
     "--leading-snug",
     "--space-1",
-    "--radius-full"
+    "--radius-full",
+    "--space-0_5",
+    "--space-2",
+    "--text-xs",
+    "--border-width",
+    "--border-style",
+    "--space-1_5",
+    "--space-3",
+    "--text-sm",
+    "--dur-fast",
+    "--ease-standard",
+    "--ease-settle"
   ],
   "a11y": {
+    "keyboard": [
+      "La etiqueta se lee junto al texto. Para retirar un criterio con teclado, usar un chip."
+    ],
     "element": "usar <span>: es contenido, no control — nunca recibe foco ni handlers",
     "aria": [
       "el punto de --dot es un pseudo decorativo; el significado SIEMPRE va en el texto del badge",
       "no comunicar solo por color: la variante acompaña al texto ('activo', 'caído', 'Deprecated'), no lo sustituye — las de estabilidad EXIGEN el texto ('Since v0.2.0', no un tinte olivo suelto)"
     ],
-    "contrast": "texto de cada variante sobre su tinte verificado ≥4.5 en dark y light — pares success|warning|danger|info sobre su *-bg, accent-text/accent-subtle y secondary-text/secondary-subtle cableados en scripts/verify-contrast.mjs (npm test, 95/95). Las variantes de estabilidad (0.2.0) REUTILIZAN pares ya gateados: --since = par secondary (secondary-text/secondary-subtle), --deprecated = par danger (danger/danger-bg), --experimental = par warning (warning/warning-bg) — sin pares nuevos. Bordes: el de --accent pasa 3:1 sobre su tinte (accent-active/accent-subtle, en el gate); los bordes *-border de las variantes semánticas y de estabilidad NO llegan a 3:1 contra su propio tinte — medidos con la fórmula del gate: dark success 2.09, warning 1.95, danger 1.92, info 2.31, secondary 2.38; light 1.47–1.55 — y quedan sancionados como refuerzo decorativo porque la semántica y el AA los lleva el texto (≥4.88 en todos) y las variantes exigen texto, no solo color. Badge default (fondo transparente): su borde var(--border) pasa 3:1 sobre bg (3.08 dark / 3.38 light) y sobre cualquier superficie en light (3.88); en dark sobre surface (2.17) y surface-raised (1.48) el boundary queda decorativo — el texto var(--text-secondary) conserva AA en todos los contextos (par en el gate)."
+    "contrast": "Texto y dot en currentColor. Se verifican el par neutral text-secondary sobre surface y surface-raised y los seis tonos sobre su tinte. Mínimos de 4.5 en estándar y 7 en high."
   },
   "motion": {
-    "transitions": "ninguna — pieza estática",
-    "reducedMotion": "n/a (el contrato global de milpa-motion.css rige igual)"
+    "transitions": "Los cambios de tono y contorno se asientan en --dur-fast.",
+    "reducedMotion": "La lectura y el estado se conservan sin desplazamiento.",
+    "patterns": [
+      "feedback"
+    ]
   },
   "examples": [
     {
@@ -91,6 +113,10 @@
     {
       "title": "Estabilidad (kit de versionado — el texto porta la semántica)",
       "html": "<span class=\"mui-badge mui-badge--since\">Since v0.2.0</span> <span class=\"mui-badge mui-badge--deprecated\">Deprecated</span> <span class=\"mui-badge mui-badge--experimental\">Experimental</span>"
+    },
+    {
+      "title": "Tamaño de tabla",
+      "html": "<span class=\"mui-badge mui-badge--sm mui-badge--success mui-badge--dot\">Confirmada</span>"
     }
   ]
 }

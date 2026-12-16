@@ -45,7 +45,11 @@
     "--space-4",
     "--radius-sm",
     "--dur-fast",
-    "--ease-standard"
+    "--ease-standard",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset"
   ],
   "a11y": {
     "element": "<nav> con aria-label único (\"Paginación\" o más específico si hay varias en la vista); lista <ul>/<li> real para que AT anuncie posición y total de ítems",
@@ -67,7 +71,11 @@
   },
   "motion": {
     "transitions": "background/border/color en --dur-fast --ease-standard — feedback micro, sin transform ni rebote",
-    "reducedMotion": "contrato global de milpa-motion.css (transiciones a 1ms; el estado final es idéntico)"
+    "reducedMotion": "Los cambios de estilo se aplican al instante y conservan el estado final.",
+    "patterns": [
+      "feedback",
+      "select"
+    ]
   },
   "examples": [
     {

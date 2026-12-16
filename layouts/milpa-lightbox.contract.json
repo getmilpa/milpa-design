@@ -9,7 +9,8 @@
   "element": [
     "dialog (SIEMPRE con class=\"mui-modal mui-lightbox\", abierto con showModal() — sin --z-*: el top layer vive encima de toda la escala)"
   ],
-  "composes": [
+  "composes": ["modal", "button"],
+  "compositionNotes": [
     "modal (base obligatoria: backdrop, display flex de [open] y :focus-visible del dialog — este contrato NO los redeclara; la ÚNICA excepción es la animación de entrada del dialog, que este scope neutraliza con animation: none y muda a la media — ver motion)",
     "button (prev/next dentro de __nav y el __close: .mui-btn mui-btn--icon + aria-label; el scope les fija chip overlay)"
   ],
@@ -52,7 +53,8 @@
     "--space-4",
     "--dur-moderate",
     "--ease-grano",
-    "--ease-standard"
+    "--ease-standard",
+    "--focus-offset"
   ],
   "a11y": {
     "element": "dialog nativo abierto con showModal(): top layer, fondo inerte, focus trap y Esc los da el UA. El dialog lleva nombre: aria-label (\"Visor de imágenes\") o aria-labelledby a la caption",
@@ -77,7 +79,11 @@
   },
   "motion": {
     "transitions": "entrada: este scope neutraliza el milpa-scale-in del dialog (animation: none) — mientras el keyframe porta transform, el dialog sería containing block de los controles fixed, y al asentar en transform:none counter/nav/close brincarían de golpe del borde del dialog a las esquinas reales del viewport (reposicionamiento discreto observable). En su lugar: __media entra con milpa-scale-in --dur-moderate --ease-grano, y counter/nav/close con milpa-fade --dur-moderate --ease-standard (mismo pulso que el ::backdrop heredado del modal) — misma entrada percibida, los fixed nacen clavados al viewport. Los botones compuestos traen las transiciones del contrato .mui-btn",
-    "reducedMotion": "contrato global de milpa-motion.css: scale-in y fades caen a 1 frame — el visor nace ya asentado y los controles clavados; nada depende del movimiento"
+    "reducedMotion": "contrato global de milpa-motion.css: scale-in y fades caen a 1 frame — el visor nace ya asentado y los controles clavados; nada depende del movimiento",
+    "patterns": [
+      "modal",
+      "dismiss"
+    ]
   },
   "examples": [
     {

@@ -2,13 +2,14 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "table",
   "layer": "component",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "stable",
   "class": "mui-table",
   "summary": "Tabla de datos — el corazón del admin. La tabla ES una card: .mui-table-wrap aporta superficie, borde y radio (regla 1: la elevación la definen los bordes). El estado vive en atributos ARIA — orden con th[aria-sort], selección con tr[aria-selected] — nunca en clases.",
   "element": [
     "table (siempre dentro de <div class=\"mui-table-wrap\">)"
   ],
+  "composes": ["button", "checkbox", "empty-state"],
   "anatomy": {
     "wrap": ".mui-table-wrap — card + scroll container (overflow-x auto): bg var(--surface), borde var(--border-subtle), radius-lg, isolation. Declara la prop privada --_z-thead (calc sobre --z-base) que consume el thead sticky — el z queda anclado a la escala y contenido por el isolate. Con max-height el thead sticky queda pegado; entonces lleva tabindex=\"0\" + role=\"region\" + aria-labelledby (al caption) para scroll por teclado",
     "root": ".mui-table — la <table>: width 100%, border-collapse separate + border-spacing 0 (los bordes viajan con el th sticky), text-sm",
@@ -22,7 +23,8 @@
     "density": {
       "default": "padding de celda --space-3 / --space-4",
       "compact": ".mui-table--compact — padding --space-2 / --space-3 para datasets densos"
-    }
+    },
+    "compare": ".mui-table--compare compara prestaciones, precios u horarios por columna. data-featured=\"true\" señala el plan destacado en sus celdas."
   },
   "states": {
     "hover": "tbody tr:hover — las celdas se hunden a var(--bg) (inset sutil, paridad en ambos temas)",
@@ -31,7 +33,8 @@
     "sorted": "th[aria-sort=\"ascending\"|\"descending\"] — indicador ▲/▼ en var(--accent-text)",
     "focus": ":focus-visible en .mui-table__sort y en el wrap — outline 2px var(--focus) offset 2px",
     "empty": "sin estilos propios — componer .mui-empty dentro de <td colspan>",
-    "loading": "sin estilos propios — componer .mui-skeleton en las celdas (o en un <td colspan>) mientras llega el dato"
+    "loading": "sin estilos propios — componer .mui-skeleton en las celdas (o en un <td colspan>) mientras llega el dato",
+    "busy": "aria-busy=\"true\" durante la actualización. Mantener los datos visibles, el tamaño y el foco."
   },
   "tokens": [
     "--surface",
@@ -61,7 +64,17 @@
     "--radius-lg",
     "--z-base",
     "--dur-fast",
-    "--ease-standard"
+    "--ease-standard",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset",
+    "--control-min",
+    "--accent",
+    "--radius-full",
+    "--dur-deliberate",
+    "--text-base",
+    "--font-heading"
   ],
   "a11y": {
     "element": "<table> semántica siempre; <caption> obligatorio (visible o .mui-sr-only). Si el wrap scrollea (max-height u overflow horizontal), el wrap lleva role=\"region\" + aria-labelledby apuntando al caption + tabindex=\"0\"",
@@ -81,11 +94,16 @@
       "selección (JS del consumidor): el checkbox de fila alterna aria-selected de su <tr>; el checkbox del thead selecciona todo (indeterminate si es parcial)",
       "Menús de fila (.mui-menu en celdas __actions): el overflow-x auto del .mui-table-wrap CLIPEA cualquier panel absoluto interno. Patrón sancionado (T8.2, implementado en proof/milpa-admin-proof.html): UN solo .mui-menu hijo directo de <body>, position:fixed, posicionado por JS desde getBoundingClientRect() del trigger; aria-labelledby dinámico apuntando al trigger activo; cerrar en scroll/resize además de Esc/click-fuera. No anidar el menú dentro del wrap."
     ],
-    "contrast": "text/accent-subtle (fila seleccionada) ≥4.5 en ambos temas — en el gate. Separador del thead = border-strong/surface: sostiene ≥3 también en dark (3.13 / 5.58 light; border/surface daba 2.17), par ya en el gate. Los separadores de fila (border-subtle, 1.47 dark) son decorativos y exentos de WCAG 1.4.11: no son boundary de componente y la jerarquía la dan tipografía y zebra de hover, no la línea. Indicador de orden: reposo border-strong/surface ≥3, activo accent-text/surface ≥4.5 (ambos en el gate)"
+    "contrast": "text/accent-subtle (fila seleccionada) ≥4.5 en ambos temas — en el gate. Separador del thead = border-strong/surface: sostiene ≥3 también en dark (3.13 / 5.58 light; border/surface daba 2.17), par ya en el gate. Los separadores de fila (border-subtle, 1.47 dark) son decorativos y exentos de WCAG 1.4.11: no son boundary de componente y la jerarquía la dan tipografía y zebra de hover, no la línea. Indicador de orden: reposo border-strong/surface ≥3, activo accent-text/surface ≥4.5 (ambos en el gate)",
+    "comparison": "En comparaciones usar caption y th con scope=\"row\" o scope=\"col\". Escribir los límites y las inclusiones en texto."
   },
   "motion": {
     "transitions": "background de celdas y color del indicador de orden en --dur-fast --ease-standard; sin @keyframes propios — germina y se asienta, nunca rebota",
-    "reducedMotion": "contrato global de milpa-motion.css: las transiciones caen a 1ms (estado final directo, sin pérdida semántica)"
+    "reducedMotion": "Los cambios de estilo se aplican al instante y conservan el estado final.",
+    "busy": "milpa-busy y --dur-deliberate sobre una línea superpuesta. Línea estática con movimiento reducido.",
+    "patterns": [
+      "busy"
+    ]
   },
   "examples": [
     {
@@ -99,6 +117,10 @@
     {
       "title": "Estado vacío (componer .mui-empty en td colspan)",
       "html": "<div class=\"mui-table-wrap\"><table class=\"mui-table\"><caption class=\"mui-sr-only\">Cosechas</caption><thead><tr><th>Módulo</th><th class=\"mui-table__num\">Cosechas</th></tr></thead><tbody><tr><td colspan=\"2\"><div class=\"mui-empty\">Todavía no sembraste módulos.</div></td></tr></tbody></table></div>"
+    },
+    {
+      "title": "Prestaciones",
+      "html": "<div class=\"mui-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Comparar planes\"><table class=\"mui-table mui-table--compare\"><caption>Planes mensuales</caption><thead><tr><th scope=\"col\">Servicio</th><th scope=\"col\">Base</th><th scope=\"col\">Equipo</th></tr></thead><tbody><tr><th scope=\"row\">Usuarios</th><td>1</td><td>12</td></tr></tbody></table></div>"
     }
   ]
 }

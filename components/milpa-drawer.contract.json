@@ -2,7 +2,7 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "drawer",
   "layer": "component",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "status": "stable",
   "class": "mui-drawer",
   "summary": "Panel lateral modal sobre <dialog> nativo, anclado al inline-end: alto completo, radio 0, definido por su borde inline-start (no consume --z-*: vive en el top layer). Mismo contrato de foco/teclado que Modal. Entra deslizando desde el borde (keyframe propio mui-drawer-in, solo transform+opacity). --docked reutiliza la misma piel sobre un <aside> estático — panel persistente, NO modal (ver variants.mode y a11y.behavior: docked ≠ dialog).",
@@ -10,6 +10,7 @@
     "dialog",
     "aside (--docked)"
   ],
+  "composes": ["button", "field"],
   "anatomy": {
     "root": ".mui-drawer — el <dialog> lateral; columna header/body/footer cuando está [open]",
     "header": ".mui-drawer__header — flex space-between: título + botón cerrar (composición .mui-btn--ghost --icon --sm)",
@@ -54,7 +55,17 @@
     "--radius-none",
     "--dur-moderate",
     "--ease-grano",
-    "--ease-standard"
+    "--ease-standard",
+    "--drawer-width",
+    "--surface-backdrop",
+    "--border-width",
+    "--border-style",
+    "--blur-sm",
+    "--focus-width",
+    "--focus-offset",
+    "--border-strong",
+    "--dur-fast",
+    "--ease-in"
   ],
   "a11y": {
     "element": "SIEMPRE <dialog> abierto con dialog.showModal() — top layer, focus trap, Esc y fondo inerte nativos; nunca show() ni un aside posicionado",
@@ -75,10 +86,14 @@
     "contrast": "text y text-secondary sobre surface, focus sobre surface y border sobre bg — pares ya verificados por npm test. El separador del footer (var(--border-subtle)) es un delimitador decorativo, no sujeto al piso de 3:1. · Los .mui-btn outline default dentro de __footer reciben borde var(--border-strong) (boundary 3.13 dark / 5.58 light sobre surface — par en el gate); el default border/surface daría 2.17 en dark."
   },
   "motion": {
-    "enter": "[open] → mui-drawer-in var(--dur-moderate) var(--ease-grano) both — translateX(100%)→0 + fade, germina desde el borde y se asienta; ::backdrop → milpa-fade var(--dur-moderate) var(--ease-standard)",
-    "exit": "cierre nativo instantáneo (sale del top layer); sin animación de salida en v0",
-    "reducedMotion": "contrato global de milpa-motion.css: el slide degrada a 1 frame estático (aparece asentado)",
-    "rtl": "mui-drawer-in usa translateX(100%) (físico): en dir=\"rtl\" el panel queda en inline-end (izquierda) pero entraría desde la derecha; si servís RTL, redefiní el keyframe en tu capa"
+    "enter": "[open] → mui-drawer-in var(--dur-moderate) var(--ease-grano) backwards — translateX(100%)→0 + fade, germina desde el borde y se asienta; ::backdrop → milpa-fade var(--dur-moderate) var(--ease-standard)",
+    "exit": "Al cerrar, el foco regresa al control de origen. Con overlay y allow-discrete el panel y el fondo se desvanecen en --dur-fast con --ease-in. El resto de navegadores cierra de inmediato.",
+    "reducedMotion": "Apertura y cierre inmediatos. La devolución del foco depende del diálogo nativo.",
+    "rtl": "El borde de entrada se invierte con :dir(rtl), también en la variante --start.",
+    "patterns": [
+      "slide",
+      "dismiss"
+    ]
   },
   "examples": [
     {

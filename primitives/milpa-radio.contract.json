@@ -35,7 +35,20 @@
     "--focus",
     "--radius-full",
     "--dur-fast",
-    "--ease-standard"
+    "--ease-standard",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset",
+    "--space-2",
+    "--space-px",
+    "--font-body",
+    "--text-sm",
+    "--leading-normal",
+    "--text-secondary",
+    "--space-0_5",
+    "--text-xs",
+    "--control-min"
   ],
   "a11y": {
     "label": "cada radio con .mui-choice (o <label for>); el grupo SIEMPRE en <fieldset> con <legend> que lo nombra",
@@ -53,7 +66,11 @@
   },
   "motion": {
     "transitions": "background-color/border-color en --dur-fast --ease-standard; el dot aparece con el estado, sin animación propia",
-    "reducedMotion": "contrato global de milpa-motion.css — degrada a 1 frame estático"
+    "reducedMotion": "contrato global de milpa-motion.css — degrada a 1 frame estático",
+    "patterns": [
+      "feedback",
+      "select"
+    ]
   },
   "examples": [
     {

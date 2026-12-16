@@ -2,13 +2,14 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "shell",
   "layer": "component",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "stable",
   "class": "mui-shell",
-  "summary": "Grid raíz del admin: sidebar (ocupa las dos filas) + topbar + main sobre var(--bg). Dark-first, elevación contenida definida por bordes (regla 1). En ≤960px pasa a una columna y la sidebar se vuelve drawer off-canvas (cerrado = oculto también del teclado y del árbol de accesibilidad).",
+  "summary": "Estructura de aplicación con navegación, barra de herramientas y contenido principal. data-nav-style se puede declarar en html o en el shell.",
   "element": [
     "div"
   ],
+  "composes": ["sidebar", "topbar", "page-header"],
   "anatomy": {
     "root": ".mui-shell — grid [16rem 1fr] × [3.5rem 1fr] con áreas sidebar/topbar/main; min-height 100dvh, bg var(--bg)",
     "skip": ".mui-shell__skip — skip-link, PRIMER hijo del shell; invisible hasta :focus-visible, href al id del <main>",
@@ -16,16 +17,18 @@
   },
   "variants": {
     "layout": {
-      "rail": ".mui-shell--rail — columna sidebar de 4.5rem, solo íconos. Aplica SOLO en >960px; en mobile el drawer siempre sale completo (ver contrato sidebar)",
-      "wide": ".mui-shell__main--wide — libera el max-width del main (tablas anchas, kanban)"
+      "rail": "data-nav-style=\"rail\" reserva 4.5rem en escritorio. El foco y el puntero revelan cada etiqueta. Se conserva .mui-shell--rail como alias.",
+      "wide": ".mui-shell__main--wide — libera el max-width del main (tablas anchas, kanban)",
+      "sidebar": "data-nav-style=\"sidebar\" usa 16rem de ancho.",
+      "topbar": "data-nav-style=\"topbar\" usa 0rem laterales. La navegación aparece en la cabecera y tiene una fila horizontal propia en móvil."
     },
     "nav": {
-      "nav-open": ".mui-shell--nav-open — SOLO ≤960px: muestra el drawer (translateX(0) + visibility visible + shadow-md). Modificador de layout que alterna el JS del consumidor; la semántica de estado la lleva aria-expanded en el toggle del topbar"
+      "open": "data-nav-open=\"true\" abre el cajón de sidebar y rail en móvil. Se conserva .mui-shell--nav-open para versiones anteriores."
     }
   },
   "states": {
     "drawer-closed": "≤960px default — sidebar position fixed, translateX(-100%) + visibility hidden (flipa al TERMINAR el slide-out, delay --dur-moderate): fuera del lienzo, del tab order y del árbol de accesibilidad (z var(--z-drawer)). El JS del consumidor refuerza con `inert`",
-    "drawer-open": "≤960px + .mui-shell--nav-open — sidebar en translateX(0), visibility visible (flip instantáneo al abrir) con var(--shadow-md); cubre la topbar (z-drawer > z-sticky)",
+    "drawer-open": "En móvil, data-nav-open=\"true\" revela el cajón con etiquetas completas.",
     "skip-focus": ".mui-shell__skip:focus-visible — el skip-link entra al viewport con outline 2px var(--focus) offset 2px"
   },
   "tokens": [
@@ -48,23 +51,49 @@
     "--shadow-md",
     "--dur-moderate",
     "--ease-grano",
-    "--ease-linear"
+    "--ease-linear",
+    "--sidebar-w",
+    "--header-h",
+    "--container-wide",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset",
+    "--z-popover",
+    "--space-px",
+    "--space-1",
+    "--overlay",
+    "--radius-sm",
+    "--text-2xs",
+    "--dur-instant",
+    "--z-sticky",
+    "--border-subtle",
+    "--ease-settle"
   ],
   "a11y": {
+    "aria": [
+      "Nombrar la navegación. Asociar el botón del cajón con aria-controls y reflejar la apertura en aria-expanded."
+    ],
+    "keyboard": [
+      "Tab descubre el enlace de salto. Escape cierra el cajón abierto y devuelve el foco al botón de navegación."
+    ],
     "landmarks": "estructura obligatoria: <nav aria-label=\"principal\"> (sidebar) + <header> (topbar) + <main id> (uno solo por página, destino del skip-link)",
     "skipLink": ".mui-shell__skip como PRIMER hijo del shell, href=\"#main\" — visible únicamente al foco de teclado",
     "behavior": [
-      "toggle (≤960px, JS del consumidor): click en .mui-topbar__nav-toggle alterna .mui-shell--nav-open en el shell Y aria-expanded en el botón (aria-controls → id de la sidebar)",
-      "mientras el drawer está CERRADO en ≤960px, el JS del consumidor mantiene `inert` en la sidebar y lo quita al abrir — cinturón y tirantes sobre el visibility:hidden del CSS (garantiza que lectores de pantalla y foco programático no entren a la navegación oculta; WCAG 2.4.3/2.4.7)",
-      "Escape cierra el drawer y devuelve el foco al toggle",
-      "al abrir, mover el foco al primer .mui-sidebar__item; al activar un item, cerrar el drawer",
-      "backdrop opcional del consumidor en var(--z-backdrop) si la superficie lo pide"
+      "Al abrir el cajón en móvil, actualizar data-nav-open, aria-expanded e inert y dirigir el foco a la navegación.",
+      "Escape devuelve el foco al botón. Cerrar al activar un destino.",
+      "Al pasar a topbar o escritorio, retirar inert y restablecer el botón."
     ],
     "contrast": "skip-link: text/surface y border-strong/surface verificados (npm test)"
   },
   "motion": {
     "transitions": "drawer: transform en --dur-moderate --ease-grano — germina desde el borde y se asienta, nunca rebota. visibility acompaña sin animar: delay --dur-moderate al cerrar (flipa al terminar el slide-out), 0s al abrir. El skip-link aparece instantáneo (sin transición, sobriedad)",
-    "reducedMotion": "contrato global de milpa-motion.css: el transform cae a 1ms — el drawer aparece/desaparece en 1 frame estático. El flip de visibility conserva su delay al cerrar (~320ms) pero no produce movimiento: es un cambio discreto que el `inert` del consumidor ya cubre"
+    "reducedMotion": "El ancho, la visibilidad y la posición del drawer cambian al instante. El consumidor gestiona inert y foco.",
+    "navigation": "El ancho de la columna cambia en --dur-moderate con --ease-settle. El menú horizontal comparte el orden del DOM.",
+    "patterns": [
+      "navigation",
+      "slide"
+    ]
   },
   "examples": [
     {
@@ -74,6 +103,10 @@
     {
       "title": "Rail (solo íconos) + main ancho",
       "html": "<div class=\"mui-shell mui-shell--rail\"><a class=\"mui-shell__skip\" href=\"#main\">Saltar al contenido</a><nav class=\"mui-sidebar\" id=\"nav-principal\" aria-label=\"principal\"><!-- … --></nav><header class=\"mui-topbar\"><!-- … --></header><main class=\"mui-shell__main mui-shell__main--wide\" id=\"main\"><!-- tabla ancha --></main></div>"
+    },
+    {
+      "title": "Navegación superior",
+      "html": "<div class=\"mui-shell\" data-nav-style=\"topbar\"><a class=\"mui-shell__skip\" href=\"#content\">Saltar al contenido</a><nav class=\"mui-sidebar\" aria-label=\"Principal\"><div class=\"mui-sidebar__nav\"><a class=\"mui-sidebar__item\" href=\"/\">Agenda</a></div></nav><header class=\"mui-topbar\">Academia</header><main class=\"mui-shell__main\" id=\"content\">Sesiones</main></div>"
     }
   ]
 }

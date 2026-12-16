@@ -42,6 +42,7 @@
     "--radius-base"
   ],
   "a11y": {
+    "keyboard": ["La estructura no necesita foco. Tab recorre los enlaces y controles presentes en el orden de lectura."],
     "element": "con <img>: alt = nombre ('Rosa Díaz'), o alt=\"\" si el nombre ya está visible al lado. Con iniciales: role=\"img\" + aria-label con el nombre completo",
     "behavior": "fallback de imagen: si el <img> dispara onerror, el consumidor lo remueve y deja/inserta las iniciales como texto — el CSS estiliza ambos casos sin cambios",
     "aria": [
@@ -52,7 +53,8 @@
   },
   "motion": {
     "transitions": "ninguna — pieza estática",
-    "reducedMotion": "n/a (contrato global vigente)"
+    "reducedMotion": "La imagen o las iniciales se muestran en su posición definitiva.",
+    "patterns": []
   },
   "examples": [
     {

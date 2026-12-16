@@ -37,7 +37,9 @@
     "--space-2",
     "--radius-xs",
     "--dur-fast",
-    "--ease-standard"
+    "--ease-standard",
+    "--focus-width",
+    "--focus-offset"
   ],
   "a11y": {
     "element": "<nav class=\"mui-breadcrumbs\" aria-label=\"breadcrumb\"> con <ol> dentro: el orden de la lista ES la jerarquía (localizable, p.ej. aria-label=\"migas de pan\")",
@@ -53,7 +55,10 @@
   },
   "motion": {
     "transitions": "color del enlace en --dur-fast --ease-standard; nada se mueve — solo cambia el énfasis",
-    "reducedMotion": "contrato global de milpa-motion.css: la transición cae a 1ms (cambio instantáneo, sin pérdida)"
+    "reducedMotion": "Los cambios de estilo se aplican al instante y conservan el estado final.",
+    "patterns": [
+      "feedback"
+    ]
   },
   "examples": [
     {

@@ -2,13 +2,14 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "topbar",
   "layer": "component",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "stable",
   "class": "mui-topbar",
-  "summary": "Barra superior sticky del admin: velo del lienzo (color-mix var(--bg) 85% + blur 10px, idioma del proof) definido por su border-bottom. Es un contenedor de slots que COMPONEN primitivas: breadcrumbs/toggle, búsqueda (.mui-input-group) y acciones (.mui-btn--ghost, .mui-avatar).",
+  "summary": "Cabecera de controles con altura mínima --header-h. En navegación superior comparte una fila con los enlaces en escritorio y ocupa una línea propia en móvil.",
   "element": [
     "header"
   ],
+  "composes": ["button", "input"],
   "anatomy": {
     "root": ".mui-topbar — <header>; grid-area topbar, 3.5rem, sticky top 0 en var(--z-sticky), flex con gap space-4",
     "start": ".mui-topbar__start — slot inicial: breadcrumbs y, en mobile, el toggle del drawer",
@@ -27,7 +28,12 @@
     "--space-1",
     "--space-2",
     "--space-4",
-    "--space-5"
+    "--space-5",
+    "--header-h",
+    "--blur-lg",
+    "--border-width",
+    "--border-style",
+    "--surface"
   ],
   "a11y": {
     "element": "<header> directo en el shell → landmark banner",
@@ -37,7 +43,7 @@
       "icon-buttons de __end requieren aria-label (contrato button)"
     ],
     "behavior": [
-      "el toggle del drawer es JS del consumidor: alterna .mui-shell--nav-open + aria-expanded, y alterna `inert` en la sidebar (activo mientras el drawer está cerrado en ≤960px); Escape cierra y devuelve el foco (ver contrato shell)"
+      "Para abrir y cerrar el cajón, actualizar data-nav-open en el shell y aria-expanded en el botón. No aplicar inert a la navegación horizontal."
     ],
     "keyboard": [
       "todo el contenido son primitivas focuseables por Tab; ningún control queda detrás del velo"
@@ -46,7 +52,8 @@
   },
   "motion": {
     "transitions": "ninguna propia — el feedback lo llevan las primitivas compuestas (btn, input)",
-    "reducedMotion": "contrato global de milpa-motion.css (no hay animación que degradar)"
+    "reducedMotion": "La barra permanece fija. Los controles cambian de estado al instante.",
+    "patterns": []
   },
   "examples": [
     {

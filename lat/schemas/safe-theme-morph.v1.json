@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://milpa.lat/schemas/safe-theme-morph.v1.json",
+  "title": "SafeThemeMorph v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "dark",
+        "light"
+      ],
+      "default": "dark"
+    },
+    "density": {
+      "type": "string",
+      "enum": [
+        "comfortable",
+        "compact",
+        "spacious"
+      ],
+      "default": "comfortable"
+    },
+    "contrast": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "high"
+      ],
+      "default": "standard"
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accentHue": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360,
+          "default": 85
+        },
+        "accentChroma": {
+          "type": "string",
+          "enum": [
+            "balanced",
+            "muted",
+            "vivid"
+          ],
+          "default": "balanced"
+        },
+        "neutralTint": {
+          "type": "string",
+          "enum": [
+            "warm",
+            "neutral",
+            "cool"
+          ],
+          "default": "warm"
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "radius": {
+          "type": "string",
+          "enum": [
+            "subtle",
+            "none",
+            "rounded",
+            "pill"
+          ],
+          "default": "subtle"
+        },
+        "borderWeight": {
+          "type": "string",
+          "enum": [
+            "regular",
+            "hairline",
+            "strong"
+          ],
+          "default": "regular"
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fontPreset": {
+          "type": "string",
+          "enum": [
+            "grotesk-mono",
+            "system-sans",
+            "editorial-serif"
+          ],
+          "default": "grotesk-mono"
+        },
+        "scale": {
+          "type": "string",
+          "enum": [
+            "md",
+            "sm",
+            "lg"
+          ],
+          "default": "md"
+        }
+      }
+    },
+    "chrome": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "navStyle": {
+          "type": "string",
+          "enum": [
+            "sidebar",
+            "rail",
+            "topbar"
+          ],
+          "default": "sidebar"
+        },
+        "reducedMotion": {
+          "type": "boolean",
+          "enum": [
+            false,
+            true
+          ],
+          "default": false
+        }
+      }
+    }
+  }
+}

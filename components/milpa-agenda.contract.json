@@ -1,0 +1,74 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "agenda",
+  "layer": "component",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-agenda",
+  "summary": "Agenda diaria de clases, citas o turnos. Separa los cupos, el estado de la sesión y la reserva personal, incluida la lista de espera.",
+  "element": [
+    "ol"
+  ],
+  "composes": [
+    "entry",
+    "meter",
+    "badge",
+    "button",
+    "disclosure"
+  ],
+  "anatomy": {
+    "root": ".mui-agenda se etiqueta con la fecha y la zona horaria.",
+    "item": ".mui-agenda__item agrupa hora, contenido y acciones para un evento.",
+    "time": ".mui-agenda__time en time con datetime y desplazamiento horario.",
+    "title": ".mui-agenda__title identifica la sesión.",
+    "meta": ".mui-agenda__meta admite sede, duración, instructor y disponibilidad.",
+    "actions": ".mui-agenda__actions aloja controles elegibles y estado textual."
+  },
+  "variants": {},
+  "states": {
+    "cancelled": "data-state=\"cancelled\" tacha el título. Conservar la sesión y escribir Cancelada.",
+    "capacity": "Si el dato es público, expresar ocupación en texto y meter. El dato ausente se omite.",
+    "availability": "El servidor decide entre reservar, cancelar, esperar y consultar. Una sesión llena puede tener espera."
+  },
+  "tokens": [
+    "--text",
+    "--space-3",
+    "--space-4",
+    "--border-width",
+    "--border-subtle",
+    "--text-sm",
+    "--leading-normal",
+    "--font-mono",
+    "--weight-medium",
+    "--text-base",
+    "--leading-snug",
+    "--font-heading",
+    "--space-1",
+    "--text-muted",
+    "--font-body",
+    "--space-2"
+  ],
+  "a11y": {
+    "element": "ol",
+    "keyboard": [
+      "El contenedor no recibe foco. Tab recorre los controles en el orden del documento."
+    ],
+    "aria": [
+      "Asociar el día a la lista y nombrar las acciones con su sesión. Conservar el orden por hora en todos los anchos."
+    ]
+  },
+  "motion": {
+    "transitions": "data-motion=\"stagger\" escalona los hijos con data-milpa-key. animateMorph puede desplazar los nodos conservados al reordenar.",
+    "reducedMotion": "Las filas aparecen y cambian de lugar de inmediato.",
+    "patterns": [
+      "stagger",
+      "reorder"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Entrenamiento con cupo",
+      "html": "<ol class=\"mui-agenda\" aria-label=\"16 de diciembre · Ciudad de México\"><li class=\"mui-agenda__item\" data-milpa-key=\"s-16\"><time class=\"mui-agenda__time\" datetime=\"2026-12-16T10:00:00-06:00\">10:00</time><div><h3 class=\"mui-agenda__title\">Fuerza</h3><p class=\"mui-agenda__meta\">Norte · 9 de 12 plazas</p><meter class=\"mui-meter\" min=\"0\" max=\"12\" value=\"9\" aria-label=\"Plazas ocupadas\">9 de 12</meter></div><div class=\"mui-agenda__actions\"><button type=\"button\" class=\"mui-btn\" aria-label=\"Reservar Fuerza a las 10\">Reservar</button></div></li></ol>"
+    }
+  ]
+}

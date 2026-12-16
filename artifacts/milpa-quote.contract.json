@@ -9,6 +9,7 @@
   "element": [
     "blockquote"
   ],
+  "composes": ["avatar"],
   "anatomy": {
     "root": ".mui-quote — <blockquote>: columna con gap (múltiples __text quedan espaciados gratis); margin del UA reseteado. Si la cita tiene origen citable, atributo cite=\"url\" en el blockquote",
     "mark": ".mui-quote__mark — comilla decorativa grande (text-5xl, display bold) en var(--accent); el glifo vive en el markup y SIEMPRE lleva aria-hidden=\"true\" — jamás llega al lector. line-height 0.6 recorta el colchón del em-box",
@@ -40,9 +41,11 @@
     "--leading-relaxed",
     "--space-1",
     "--space-3",
-    "--space-5"
+    "--space-5",
+    "--border-width"
   ],
   "a11y": {
+    "keyboard": ["La estructura no necesita foco. Tab recorre los enlaces y controles presentes en el orden de lectura."],
     "element": "<blockquote> semántico; la atribución puede envolverse en <footer> y el nombre va en <cite>. No es un control: nunca recibe foco ni handlers",
     "aria": [
       "__mark SIEMPRE con aria-hidden=\"true\" — es ornamento en el markup, no contenido",
@@ -53,7 +56,8 @@
   },
   "motion": {
     "transitions": "ninguna — pieza estática",
-    "reducedMotion": "n/a (el contrato global de milpa-motion.css rige igual)"
+    "reducedMotion": "La cita y su atribución se muestran sin transición.",
+    "patterns": []
   },
   "examples": [
     {

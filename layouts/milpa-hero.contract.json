@@ -2,14 +2,15 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "hero",
   "layer": "layout",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "stable",
   "class": "mui-hero",
-  "summary": "El momento firma de la página — el hero de la landing formalizado: dos columnas asimétricas (1.15fr texto / 0.85fr media) alineadas al centro, que se apilan a una columna ≤880px. Kicker mono (la MISMA voz que .mui-section__kicker, selector agrupado), título clamp grande con tracking-display, tagline mono, sub en voz baja de 46ch, fila de CTAs (.mui-btn compuestos, UN primario) y fila de badges (.mui-badge). --center centra todo en una columna; --media-first sube el media al apilarse (la M de granos de la landing móvil).",
+  "summary": "Portada con titular, acciones y una demostración, imagen o video. Admite dos columnas, composición centrada o una muestra a todo el ancho.",
   "element": [
     "div (.mui-hero — dentro de .mui-container; primer hijo el bloque de texto (<div> anónimo), segundo .mui-hero__media)"
   ],
-  "composes": [
+  "composes": ["button", "badge"],
+  "compositionNotes": [
     "button (__cta: .mui-btn / .mui-btn--primary — un solo primario por vista)",
     "badge (__meta: .mui-badge y variantes — versión, licencia, estado)",
     "page (vive dentro de .mui-section + .mui-container; --flush si el hero administra su respiro)"
@@ -22,12 +23,14 @@
     "sub": ".mui-hero__sub — var(--text-muted), max-width 46ch, margin-top space-4: apoyo en voz baja, más angosto que un lede",
     "cta": ".mui-hero__cta — flex wrap gap space-3 align-center, margin-top space-8: botones compuestos",
     "meta": ".mui-hero__meta — flex wrap gap space-2, margin-top space-5: badges compuestos",
-    "media": ".mui-hero__media — justify-self center; img/svg display block, max-width 100%, height auto (nunca revienta su columna)"
+    "media": ".mui-hero__media — justify-self center; img/svg display block, max-width 100%, height auto (nunca revienta su columna)",
+    "caption": ".mui-hero__caption en figcaption aporta contexto al medio."
   },
   "variants": {
     "layout": {
       "center": ".mui-hero--center — una columna, text-align center; title y sub con margin-inline auto; cta y meta con justify-content center (lanzamientos, portadas cortas)",
-      "media-first": ".mui-hero--media-first — SOLO ≤880px: el __media sube (order -1) sobre el texto, como la M de granos en la landing móvil. Variante de LAYOUT documentada — el orden del documento (texto primero) no cambia"
+      "media-first": ".mui-hero--media-first — SOLO ≤880px: el __media sube (order -1) sobre el texto, como la M de granos en la landing móvil. Variante de LAYOUT documentada — el orden del documento (texto primero) no cambia",
+      "showcase": ".mui-hero--showcase sitúa una demostración de ancho completo debajo de la propuesta y la acción."
     }
   },
   "states": {
@@ -53,7 +56,12 @@
     "--space-5",
     "--space-8",
     "--space-10",
-    "--space-16"
+    "--space-16",
+    "--font-heading",
+    "--space-6",
+    "--radius-lg",
+    "--dur-slow",
+    "--ease-grano"
   ],
   "a11y": {
     "element": "el __title es normalmente el <h1> de la página — uno por documento; el kicker es <p> ANTES del h1, nunca un heading",
@@ -69,8 +77,11 @@
     "contrast": "todo sobre var(--bg), pares del gate: kicker var(--secondary-text) ≥4.5, título var(--text) ≥4.5, tagline var(--text-secondary) ≥4.5, sub var(--text-muted) ≥4.5. Botones y badges verifican en sus propios contratos"
   },
   "motion": {
-    "transitions": "ninguna propia — los botones compuestos traen la suya. El pin/scroll de la landing (GSAP) es coreografía del consumidor, fuera de este contrato",
-    "reducedMotion": "n/a — sin hover propio, el hero lee completo congelado (el contrato global rige igual)"
+    "transitions": "En showcase, data-motion=\"enter\" en el medio activa milpa-enter con --dur-slow y --ease-grano.",
+    "reducedMotion": "La lectura y el estado se conservan sin desplazamiento.",
+    "patterns": [
+      "showcase"
+    ]
   },
   "examples": [
     {
@@ -80,6 +91,10 @@
     {
       "title": "Hero centrado (lanzamiento)",
       "html": "<div class=\"mui-hero mui-hero--center\"><div><p class=\"mui-hero__kicker\">release</p><h1 class=\"mui-hero__title\">@milpa/design 0.2.0</h1><p class=\"mui-hero__tagline\">la parcela germinó</p><div class=\"mui-hero__cta\"><a class=\"mui-btn mui-btn--primary\" href=\"/changelog\">Ver changelog</a></div></div></div>"
+    },
+    {
+      "title": "Demostración de producto",
+      "html": "<section class=\"mui-hero mui-hero--showcase\"><div><h1 class=\"mui-hero__title\">Tu equipo, al día</h1><div class=\"mui-hero__cta\"><a class=\"mui-btn mui-btn--primary\" href=\"/registro\">Empezar</a></div></div><figure class=\"mui-hero__media\" data-motion=\"enter\"><img src=\"/agenda.webp\" alt=\"Agenda semanal por cancha\"><figcaption class=\"mui-hero__caption\">Vista del entrenador</figcaption></figure></section>"
     }
   ]
 }

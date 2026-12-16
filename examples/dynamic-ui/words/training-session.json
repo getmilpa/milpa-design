@@ -1,0 +1,40 @@
+{
+  "name": "training-session",
+  "summary": "Ficha de entrenamiento con la reserva, las indicaciones y el avance en el programa.",
+  "inputs": {
+    "title": { "type": "string" },
+    "schedule": { "type": "string" },
+    "notes": { "type": "string" },
+    "completed": { "type": "integer" },
+    "total": { "type": "integer" },
+    "state": { "type": "string", "enum": ["confirmed", "waiting"], "default": "confirmed" }
+  },
+  "composition": {
+    "type": "stack",
+    "props": {
+      "gap": "lg",
+      "children": [
+        {
+          "type": "stack",
+          "props": {
+            "direction": "horizontal",
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "children": [
+              { "type": "badge", "props": { "label": "$schedule", "tone": "accent" } },
+              { "type": "status-label", "props": { "state": "$state" } }
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "visibleWhen": { "eq": [{ "var": "state" }, "waiting"] },
+          "props": { "tone": "warning", "title": "Grupo completo", "body": "Tu lugar en la lista de espera está registrado." }
+        },
+        { "type": "disclosure", "props": { "title": "$title", "body": "$notes", "open": true } },
+        { "type": "progress", "props": { "label": "Sesiones completadas", "value": "$completed", "max": "$total" } }
+      ]
+    }
+  }
+}

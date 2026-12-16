@@ -9,6 +9,7 @@
   "element": [
     "section (una por símbolo, con aria-labelledby apuntando al id del __name)"
   ],
+  "composes": ["badge", "table"],
   "anatomy": {
     "root": ".mui-api — columna con gap space-3; entre entradas consecutivas (.mui-api + .mui-api) separador border-subtle + respiro space-6: la referencia se lee como lista",
     "header": ".mui-api__header — flex wrap: nombre + metadatos",
@@ -53,9 +54,22 @@
     "--space-3",
     "--space-4",
     "--space-6",
-    "--radius-md"
+    "--radius-md",
+    "--syntax-keyword",
+    "--syntax-string",
+    "--syntax-comment",
+    "--syntax-function",
+    "--syntax-number",
+    "--syntax-punctuation",
+    "--syntax-variable",
+    "--syntax-tag",
+    "--syntax-attribute",
+    "--border-width",
+    "--border-style",
+    "--measure"
   ],
   "a11y": {
+    "keyboard": ["La estructura no necesita foco. Tab recorre los enlaces y controles presentes en el orden de lectura."],
     "element": "<section aria-labelledby> apuntando al id del __name; __name y __section son headings reales en orden (h3 → h4) para que la referencia se navegue por encabezados",
     "aria": [
       "la firma va en <pre><code> — los .tok-* son spans presentacionales; el contenido accesible es el texto completo de la firma",
@@ -68,7 +82,8 @@
   },
   "motion": {
     "transitions": "ninguna propia — pieza estática; la tabla interna hereda las de .mui-table (--dur-fast --ease-standard)",
-    "reducedMotion": "n/a (el contrato global de milpa-motion.css rige igual)"
+    "reducedMotion": "La referencia se mantiene estática. Los controles de la tabla muestran directamente el estado final.",
+    "patterns": []
   },
   "examples": [
     {

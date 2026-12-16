@@ -29,26 +29,27 @@ Recreate it before a re-sync, with your own project id:
 
 ## Shape of this repo (why the sync looks the way it does)
 
-- **CSS-only design system — zero React.** 76 `.mui-*` class families in five `@layer milpa.*`
-  stylesheets + 72 `*.contract.json` (with 143 verbatim HTML examples). The converter runs its
+- **CSS-first design system.** The five `@layer milpa.*` stylesheets cover the families
+  indexed by `dist/component-catalog.json`. The converter runs its
   **tokens-only path** (`[ZERO_MATCH] … treating as tokens-only DS` is expected, not an error):
   `styles.css` → `tokens/milpa-tokens.css` + `_ds_bundle.css`, no component cards, no `.d.ts`.
 - **No React wrappers were written on purpose** — that would be a reimplementation, not the
   shipped package. If a real React package ever ships (e.g. `@milpa/react`), re-sync with that
   as the entry and the component-card path lights up; until then the agent builds with classes.
-- `--entry ./motion/milpa-motion.js` — the package's only JS export (`motion` config). It's a
-  real shipped file (`exports["./motion"]`), so `window.MilpaDesign.motion` is honest.
+- `--entry ./motion/milpa-motion.js` exposes motion configuration, preference checks,
+  `animateMorph` and `reorderKeyed`. The theme module ships separately under
+  `@milpa/design/theme-morph`.
 - `.design-sync/gen.mjs` (committed) runs BEFORE the converter (`cfg.buildCmd` chains it) and
   derives two inputs from shipped files only:
   - `.design-sync/.cache/milpa.css` = Google-Fonts `@import` + motion/primitives/components/
     artifacts/layouts CSS in layer order → `cfg.cssEntry`. Tokens are NOT concatenated (they
     reach `tokens/` via `cfg.tokensGlob: "dist/*.css"`).
-  - `milpa-contracts/**/*.md` (root-level, gitignored) = one doc per contract + `catalog.md` →
+  - `milpa-contracts/**/*.md` (root-level, gitignored) = one doc per contract + `motion.md` + `catalog.md` →
     `cfg.guidelinesGlob`. Root-level because the converter preserves the package-relative path
     under `guidelines/` (a `.design-sync/.cache/…` source would upload as
     `guidelines/.design-sync/.cache/…`).
-- Fonts: Space Grotesk / Space Mono are host-loaded (every `proof/*.html` and the landing use
-  the same Google Fonts URL). The `@import url(fonts.googleapis.com…)` at the top of the css
+- Fonts: Space Grotesk / Space Mono are host-loaded (the standalone Dynamic UI demo
+  embeds local webfonts). The `@import url(fonts.googleapis.com…)` at the top of the css
   entry makes validate print `[FONT_REMOTE]` — expected. Nothing is shipped in `fonts/`.
 - The generated README body is React boilerplate ("All 0 components…", `window.MilpaDesign.*`
   mount snippet) with no trim knob. `conventions.md` is prepended and states up front that there

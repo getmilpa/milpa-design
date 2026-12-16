@@ -48,9 +48,12 @@
     "--space-6",
     "--radius-full",
     "--dur-fast",
-    "--ease-standard"
+    "--ease-standard",
+    "--border-width",
+    "--border-style"
   ],
   "a11y": {
+    "keyboard": ["La estructura no necesita foco. Tab recorre los enlaces y controles presentes en el orden de lectura."],
     "element": "<ol> semántico SIEMPRE — el lector anuncia 'elemento 2 de 4'; el counter del marker es presentación duplicada, por eso lleva alt vacío y el span aria-hidden",
     "aria": [
       "el paso actual lleva aria-current=\"step\" en su <li>",
@@ -66,7 +69,10 @@
   },
   "motion": {
     "transitions": "color/fondo/borde del marker en --dur-fast --ease-standard (para wizards que mueven aria-current); sin @keyframes propios",
-    "reducedMotion": "contrato global de milpa-motion.css: transiciones a 1ms, estado final directo — sin pérdida semántica"
+    "reducedMotion": "Los cambios de estilo se aplican al instante y conservan el estado final.",
+    "patterns": [
+      "select"
+    ]
   },
   "examples": [
     {

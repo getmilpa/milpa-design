@@ -14,6 +14,7 @@
 @layer milpa.tokens, milpa.motion, milpa.primitives, milpa.components, milpa.artifacts, milpa.layouts;
 
 @layer milpa.layouts {
+@layer base {
 
 /* ---------- Docs · .mui-docs ----------
    La parcela de lectura: topbar sticky (hermano ANTERIOR al grid) +
@@ -50,8 +51,8 @@
    estira para que su contenido alinee con la parcela centrada de 90rem. */
 .mui-docs__topbar {
   position: sticky; top: 0; z-index: var(--z-sticky);
-  display: flex; align-items: center; gap: var(--space-4);
-  height: var(--_topbar-h);
+  display: flex; align-items: center; gap: var(--space-2) var(--space-4);
+  min-height: var(--_topbar-h);
   padding-inline: max(var(--_pad-inline), calc((100% - var(--_max-w)) / 2 + var(--_pad-inline)));
   background: color-mix(in srgb, var(--bg) 85%, transparent);
   -webkit-backdrop-filter: blur(var(--blur-lg));
@@ -72,15 +73,18 @@
    en ≤880px se oculta (el consumidor duplica los links como primer
    grupo del drawer — ver contrato) */
 .mui-docs__topbar-nav {
-  display: flex; align-items: center; gap: var(--space-1);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1);
   min-width: 0;
 }
 
 /* acciones — search-trigger + version-switcher + toggle de tema, al final */
 .mui-docs__topbar-actions {
-  display: flex; align-items: center; gap: var(--space-2);
-  margin-inline-start: auto;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  margin-inline-start: auto; max-width: 100%;
 }
+.mui-docs__topbar-actions .mui-search-trigger { width: auto; }
+.mui-docs__versions { position: relative; }
+.mui-docs__versions > .mui-menu { inset-inline-end: 0; }
 
 /* hamburguesa — compone .mui-btn mui-btn--ghost mui-btn--icon; solo ≤880px */
 .mui-docs__nav-toggle { display: none; }
@@ -192,7 +196,7 @@
 .mui-docs__toc-inline[open] > summary {
   color: var(--text-secondary);
   border-block-end: var(--border-width) var(--border-style) var(--border-subtle);
-  border-end-start-radius: 0; border-end-end-radius: 0;
+  border-end-start-radius: var(--radius-none); border-end-end-radius: var(--radius-none);
 }
 .mui-docs__toc-inline > .mui-toc { padding: var(--space-2) var(--space-3) var(--space-3); }
 
@@ -241,12 +245,25 @@
 /* ---------- responsive ≤880px ----------
    Una columna; ver mui-drawer.contract.json para el menú móvil. */
 @media (max-width: 880px) {
-  .mui-docs { grid-template-columns: 1fr; }
+  .mui-docs { grid-template-columns: minmax(0, 1fr); }
+  .mui-docs__topbar { flex-wrap: wrap; padding-block: var(--space-2); }
   /* el menú móvil es un <dialog class="mui-drawer mui-drawer--start"> aparte;
      la sidebar inline se oculta ≤880px. */
   .mui-docs__nav { display: none; }
   .mui-docs__topbar-nav { display: none; }
   .mui-docs__nav-toggle { display: inline-flex; }
+}
+/* Con dos filas, liberar el espacio de lectura al desplazar el documento.
+   El selector de versión se ancla a la barra para admitir listas anchas. */
+@media (max-width: 44rem) {
+  .mui-docs__topbar { position: relative; }
+  .mui-docs__topbar-actions { flex: 1 1 100%; gap: var(--space-1); }
+  .mui-docs__topbar-actions .mui-search-trigger { flex: 1 1 auto; }
+  .mui-docs__versions { position: static; }
+  .mui-docs__versions > .mui-menu { inset-inline-end: var(--_pad-inline); }
+}
+@media (max-width: 30rem) {
+  .mui-docs__topbar-actions .mui-search-trigger :is(.mui-search-trigger__detail, .mui-kbd) { display: none; }
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -318,19 +335,67 @@
   max-width: 62ch;
 }
 
-/* ---------- Rhythm & grouping · .mui-stack / .mui-cluster ----------
-   Dos utilidades de layout puro (sin fondo, sin borde — no son piezas
-   visuales, son ritmo): .mui-stack apila en columna con gap consistente
-   (el ritmo vertical de un grupo pequeño — texto + acciones, campos de
-   un form); .mui-cluster arma una fila que ENVUELVE con gap + alineación
-   (badges, botones, tags). El gap por defecto es space-4; --sm/--lg lo
-   mueven a space-2/space-6 (mismo patrón de tamaño que .mui-section). */
-.mui-stack { display: flex; flex-direction: column; gap: var(--space-4); }
-.mui-stack--sm { gap: var(--space-2); }
-.mui-stack--lg { gap: var(--space-6); }
-.mui-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
-.mui-cluster--sm { gap: var(--space-2); }
-.mui-cluster--lg { gap: var(--space-6); }
+/* ---------- Composición de Dynamic UI · ritmo uniforme por tamaño ---------- */
+.mui-stack, .mui-cluster, .mui-grid, .mui-split {
+  --_gap: var(--space-4);
+  gap: var(--_gap); min-width: 0;
+}
+.mui-stack--none, .mui-cluster--none, .mui-grid--none, .mui-split--none { --_gap: 0px; }
+.mui-stack--xs, .mui-cluster--xs, .mui-grid--xs, .mui-split--xs { --_gap: var(--space-1); }
+.mui-stack--sm, .mui-cluster--sm, .mui-grid--sm, .mui-split--sm { --_gap: var(--space-2); }
+.mui-stack--lg, .mui-cluster--lg, .mui-grid--lg, .mui-split--lg { --_gap: var(--space-6); }
+.mui-stack--xl, .mui-cluster--xl, .mui-grid--xl, .mui-split--xl { --_gap: var(--space-8); }
+.mui-stack { display: flex; flex-direction: column; }
+.mui-cluster { display: flex; flex-wrap: wrap; align-items: center; }
+:is(.mui-stack, .mui-cluster)[data-align="start"]    { align-items: flex-start; }
+:is(.mui-stack, .mui-cluster)[data-align="center"]   { align-items: center; }
+:is(.mui-stack, .mui-cluster)[data-align="end"]      { align-items: flex-end; }
+:is(.mui-stack, .mui-cluster)[data-align="stretch"]  { align-items: stretch; }
+:is(.mui-stack, .mui-cluster)[data-align="baseline"] { align-items: baseline; }
+:is(.mui-stack, .mui-cluster)[data-justify="start"]   { justify-content: flex-start; }
+:is(.mui-stack, .mui-cluster)[data-justify="center"]  { justify-content: center; }
+:is(.mui-stack, .mui-cluster)[data-justify="end"]     { justify-content: flex-end; }
+:is(.mui-stack, .mui-cluster)[data-justify="between"] { justify-content: space-between; }
+:is(.mui-stack, .mui-cluster)[data-justify="around"]  { justify-content: space-around; }
+:is(.mui-stack, .mui-cluster)[data-justify="evenly"]  { justify-content: space-evenly; }
+:is(.mui-stack, .mui-cluster)[data-wrap="true"]       { flex-wrap: wrap; }
+:is(.mui-stack, .mui-cluster)[data-wrap="false"]      { flex-wrap: nowrap; }
+
+/* El sobre firmado del wire viaja en un script hermano. Saltar tanto los
+   sobres como los nodos ocultos, incluso al inicio o en mitad de la lista. */
+.mui-stack[data-dividers="true"] > :not([hidden], script, style, template) ~ :not([hidden], script, style, template) {
+  border-block-start: var(--border-width) solid var(--border-subtle);
+}
+.mui-cluster[data-dividers="true"] > :not([hidden], script, style, template) ~ :not([hidden], script, style, template) {
+  border-inline-start: var(--border-width) solid var(--border-subtle);
+}
+
+/* El límite de columnas depende del espacio real del contenedor. */
+.mui-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min-col, 16rem)), 1fr));
+}
+.mui-grid[data-cols="1"] { grid-template-columns: minmax(0, 1fr); }
+.mui-grid[data-cols="2"] { --_cols: 2; }
+.mui-grid[data-cols="3"] { --_cols: 3; }
+.mui-grid[data-cols="4"] { --_cols: 4; }
+.mui-grid:is([data-cols="2"], [data-cols="3"], [data-cols="4"]) {
+  --_track: calc((100% + var(--_gap)) / var(--_cols) - var(--_gap));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--min-col, 16rem), var(--_track))), 1fr));
+}
+.mui-grid > *, .mui-split > * { min-width: 0; }
+.mui-split {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start;
+}
+@media (min-width: 768px) {
+  .mui-split[data-ratio="30-70"] { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); }
+  .mui-split[data-ratio="70-30"] { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
+  .mui-split[data-ratio="40-60"] { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+}
+@media (width < 768px) {
+  .mui-split { grid-template-columns: minmax(0, 1fr); }
+}
+.mui-stack[hidden], .mui-cluster[hidden], .mui-grid[hidden], .mui-split[hidden] { display: none; }
 
 /* ---------- Hero · .mui-hero ----------
    El momento firma: dos columnas asimétricas (el texto manda, el media
@@ -642,8 +707,8 @@ a.mui-feature-grid__item:focus-visible {
   content: "";
   flex: none;
   width: 0.5em; height: 0.5em;
-  border-inline-end: 2px solid currentColor;
-  border-block-end: 2px solid currentColor;
+  border-inline-end: var(--focus-width) solid currentColor;
+  border-block-end: var(--focus-width) solid currentColor;
   transform: rotate(45deg);
   transition: transform var(--dur-fast) var(--ease-standard);
 }
@@ -658,6 +723,8 @@ a.mui-feature-grid__item:focus-visible {
   line-height: var(--leading-relaxed);
   color: var(--text-secondary);
 }
+/* Compatibilidad con el disclosure que live-web 0.33 emitía como FAQ. */
+.mui-faq__item[data-milpa-controlled="true"] > .mui-faq__a { max-width: none; }
 /* respuestas de varios párrafos (__a como <div> con <p> adentro) */
 .mui-faq__a p { margin-block: 0 var(--space-3); }
 .mui-faq__a p:last-child { margin-block-end: 0; }
@@ -744,6 +811,7 @@ a.mui-feature-grid__item:focus-visible {
   margin: 0; padding: 0; list-style: none;
 }
 .mui-footer__links li { margin-block: var(--space-2); }
+.mui-footer__brand > a,
 .mui-footer__links a,
 .mui-footer__legal a {
   color: var(--text-muted);
@@ -751,8 +819,11 @@ a.mui-feature-grid__item:focus-visible {
   transition: color var(--dur-fast) var(--ease-standard);
 }
 .mui-footer__links a { font-size: var(--text-sm); }
+.mui-footer__brand > a { color: var(--text); }
+.mui-footer__brand > a:hover,
 .mui-footer__links a:hover,
 .mui-footer__legal a:hover { color: var(--text); text-decoration: underline; }
+.mui-footer__brand > a:focus-visible,
 .mui-footer__links a:focus-visible,
 .mui-footer__legal a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 
@@ -845,8 +916,8 @@ a.mui-feature-grid__item:focus-visible {
   object-fit: cover;
   transition: transform var(--dur-moderate) var(--ease-settle);
 }
-/* zoom sutil — decorativo: bajo reduced-motion queda congelado en 1 frame */
-.mui-media-grid__item:hover :is(figure, .mui-media-grid__figure) > :is(img, svg, picture) { transform: scale(1.03); }
+/* El zoom decorativo se omite con movimiento reducido. */
+.mui-media-grid__item:hover :is(figure, .mui-media-grid__figure) > :is(img, svg, picture) { transform: scale(var(--_hover-zoom, 1.03)); }
 
 /* caption — velo inferior SIEMPRE visible (color-mix + blur, idioma del
    topbar de docs): el texto lee sobre --bg efectivo (par text/bg del
@@ -1075,4 +1146,45 @@ a.mui-feature-grid__item:focus-visible {
   .mui-header__nav { display: none; }
 }
 
+/* ---------- Hero con demostración de producto y pie opcional ---------- */
+.mui-hero--showcase { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.mui-hero--showcase .mui-hero__media { justify-self: stretch; margin: 0; min-width: 0; }
+.mui-hero--showcase .mui-hero__media > :is(img, video, picture, svg) {
+  display: block; width: 100%; height: auto; border-radius: var(--radius-lg);
+}
+.mui-hero__caption {
+  margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--text-muted);
+}
+
+/* ---------- Una oferta por fila · resumen, importe y acción ---------- */
+.mui-pricing--horizontal { grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
+.mui-pricing--horizontal .mui-pricing__plan { gap: var(--space-3); min-width: 0; overflow-wrap: anywhere; }
+.mui-pricing--horizontal .mui-pricing__price { margin: 0; font-size: var(--text-2xl); }
+.mui-pricing--horizontal .mui-pricing__cta { padding-block-start: 0; margin: 0; }
+.mui-pricing__billing {
+  display: block; margin: var(--space-1) 0 0;
+  color: var(--text-secondary); font: var(--text-xs)/var(--leading-normal) var(--font-body);
+  letter-spacing: var(--tracking-normal);
+}
+@container (min-width: 40rem) {
+  .mui-pricing--horizontal .mui-pricing__plan {
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto;
+    align-items: center; gap: var(--space-4);
+  }
+  .mui-pricing--horizontal .mui-pricing__features { grid-column: 1 / -1; flex-flow: row wrap; }
+}
+
+.mui-pricing__plan { transition: border-color var(--dur-base) var(--ease-standard); }
+@media (prefers-reduced-motion: no-preference) {
+  .mui-hero--showcase .mui-hero__media[data-motion="enter"] {
+    animation: milpa-enter var(--dur-slow) var(--ease-grano) backwards;
+  }
+  .mui-pricing__price[data-motion="change"] { animation: milpa-fade var(--dur-base) var(--ease-standard); }
+}
+
+} /* base */
+
+/* Por encima de las reglas de la propia capa, incluso las que cambian
+   display por breakpoint. Sólo afecta a las piezas Milpa. */
+:where([class^="mui-"], [class*=" mui-"])[hidden] { display: none; }
 } /* @layer milpa.layouts */

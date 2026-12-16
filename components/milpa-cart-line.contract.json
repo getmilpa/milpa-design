@@ -10,7 +10,8 @@
     "li (dentro del <ul> del carrito — preferido; el root ya trae list-style:none, el reset del <ul> lo pone el layout)",
     "div"
   ],
-  "composes": [
+  "composes": ["input", "button", "price"],
+  "compositionNotes": [
     "input-group (__qty: .mui-input-group en fila con .mui-input--sm centrado a 3rem y dos .mui-btn--sm --icon −/+, cada uno con aria-label)",
     "button (__remove ES un .mui-btn--ghost --icon --sm con aria-label; la clase solo lo ancla al final)",
     "price (.mui-price hijo DIRECTO del root — sin clase de elemento propia: el grid lo ubica en la col 4 en desktop y en el área \"price\" en mobile)"
@@ -40,9 +41,10 @@
     "--text-xs",
     "--weight-medium",
     "--radius-md",
-    "--space-1",
     "--space-3",
-    "--space-4"
+    "--space-4",
+    "--border-width",
+    "--border-style"
   ],
   "a11y": {
     "element": "cada línea un <li> del <ul> del carrito: los lectores anuncian el total de ítems gratis. El img de __media con alt=\"\" (el título ya nombra el producto)",
@@ -58,8 +60,11 @@
     "contrast": "título var(--text) ≥4.5 y variante var(--text-muted) ≥4.5 sobre --bg y --surface (gate); el border-top separador y el marco de la media son decorativos (la estructura la da el layout)"
   },
   "motion": {
-    "transitions": "ninguna propia — los botones e inputs compuestos traen la suya",
-    "reducedMotion": "n/a (el contrato global de milpa-motion.css rige igual)"
+    "transitions": "animateMorph puede desplazar la fila con clave estable cuando se reordena el carrito. Los controles gestionan su propia respuesta.",
+    "reducedMotion": "La fila ocupa su nueva posición al instante. Los controles conservan el foco y su estado.",
+    "patterns": [
+      "reorder"
+    ]
   },
   "examples": [
     {

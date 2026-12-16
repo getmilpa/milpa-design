@@ -2,7 +2,7 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "switch",
   "layer": "primitive",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "stable",
   "class": "mui-switch",
   "summary": "Encendido/apagado de efecto inmediato (sin submit). <input type=\"checkbox\" role=\"switch\"> nativo con appearance:none: track 2.25×1.25rem radius-full + thumb que se desliza exactamente 1rem con --ease-settle. Unchecked = track var(--surface-raised) + borde var(--text-muted) (funciona también dentro de modales/drawers) + thumb var(--text-secondary). Checked en dark = track var(--accent) + thumb var(--text-on-accent); en light (regla 2, sin fill oro) = track var(--accent-subtle) + borde var(--accent) + thumb var(--accent-text), espejo del primario ghost.",
@@ -32,10 +32,20 @@
     "--focus",
     "--radius-full",
     "--space-0_5",
-    "--space-4",
     "--dur-fast",
     "--ease-standard",
-    "--ease-settle"
+    "--ease-settle",
+    "--border-width",
+    "--border-style",
+    "--focus-width",
+    "--focus-offset",
+    "--space-2",
+    "--control-min",
+    "--text-sm",
+    "--leading-normal",
+    "--space-px",
+    "--font-body",
+    "--text-xs"
   ],
   "a11y": {
     "element": "SIEMPRE <input type=\"checkbox\" role=\"switch\"> — el rol anuncia «interruptor» y el checked nativo se expone como aria-checked (HTML-AAM); no requiere JS del consumidor",
@@ -53,7 +63,11 @@
   },
   "motion": {
     "transitions": "track (background/border) en --dur-fast --ease-standard; thumb translate 1rem en --dur-fast --ease-settle — se desliza y se asienta, nunca rebota. En RTL el recorrido se invierte con :dir(rtl) (direccionalidad computada — cubre atributo dir, CSS direction e islotes ltr dentro de rtl; transform no es lógico)",
-    "reducedMotion": "contrato global de milpa-motion.css (1ms): el thumb salta al otro extremo en 1 frame — la posición final ES el estado, el trayecto es solo cortesía"
+    "reducedMotion": "El indicador cambia de extremo inmediatamente. La pista mantiene el estado visible.",
+    "patterns": [
+      "feedback",
+      "select"
+    ]
   },
   "examples": [
     {

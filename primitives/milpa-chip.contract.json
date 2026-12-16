@@ -1,0 +1,76 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "chip",
+  "layer": "primitive",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-chip",
+  "summary": "Criterio interactivo de un filtro. Usar badge para información de solo lectura.",
+  "element": [
+    "button"
+  ],
+  "anatomy": {
+    "root": ".mui-chip contiene el nombre visible del criterio."
+  },
+  "variants": {
+    "remove": ".mui-chip--remove añade una cruz decorativa a una acción de quitar."
+  },
+  "states": {
+    "pressed": "aria-pressed=\"true|false\" para un filtro que alterna.",
+    "disabled": "[disabled] bloquea la acción."
+  },
+  "tokens": [
+    "--space-2",
+    "--control-min",
+    "--space-1",
+    "--space-3",
+    "--text-secondary",
+    "--border-width",
+    "--border-style",
+    "--border",
+    "--radius-full",
+    "--text-sm",
+    "--leading-snug",
+    "--font-body",
+    "--border-strong",
+    "--text",
+    "--accent-text",
+    "--accent-subtle",
+    "--accent",
+    "--text-lg",
+    "--focus-width",
+    "--focus",
+    "--focus-offset",
+    "--dur-fast",
+    "--ease-standard",
+    "--ease-settle"
+  ],
+  "a11y": {
+    "element": "button",
+    "keyboard": [
+      "Enter y Espacio activan el botón. Tras quitarlo, enfocar el siguiente criterio o el campo que lo creó."
+    ],
+    "aria": [
+      "Al alternar, conservar el nombre estable. Al retirar, incluir criterio y acción en el nombre y omitir aria-pressed."
+    ]
+  },
+  "motion": {
+    "transitions": "Color, borde y presión cambian en --dur-fast.",
+    "reducedMotion": "Se conserva el estado final sin desplazamiento ni espera.",
+    "patterns": [
+      "feedback",
+      "press",
+      "select"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Alternar",
+      "html": "<button type=\"button\" class=\"mui-chip\" aria-pressed=\"true\">Con cupo</button>"
+    },
+    {
+      "title": "Quitar",
+      "html": "<button type=\"button\" class=\"mui-chip mui-chip--remove\" aria-label=\"Quitar filtro Norte\">Norte</button>"
+    }
+  ]
+}

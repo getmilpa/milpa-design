@@ -56,25 +56,29 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
       si no, se marchita y la nota dice qué falta. Al completar la tienda, todo se asienta en oro.</p>
     <div class="mui-plot" id="plot" role="group" aria-label="La milpa de la tienda">
       <div class="mui-plot__core"><strong>core</strong> provee: config</div>
-      <button class="mui-plot__cell" type="button" data-id="bd" data-provides="bd" data-requires="" aria-label="Sembrar Base de datos. Provee bd. Requiere nada.">
+      <button class="mui-plot__cell" type="button" data-id="bd" data-provides="bd" data-requires="">
         <span class="mui-plot__name">Base de datos</span>
-        <span class="mui-plot__contract">+ bd · ← nada</span>
-        <p class="mui-plot__note" hidden></p>
+        <span class="mui-sr-only">Provee bd. Requiere nada.</span>
+        <span class="mui-plot__contract" aria-hidden="true">+ bd · ← nada</span>
+        <span class="mui-plot__note" hidden></span>
       </button>
-      <button class="mui-plot__cell" type="button" data-id="cola" data-provides="cola" data-requires="" aria-label="Sembrar Cola. Provee cola. Requiere nada.">
+      <button class="mui-plot__cell" type="button" data-id="cola" data-provides="cola" data-requires="">
         <span class="mui-plot__name">Cola</span>
-        <span class="mui-plot__contract">+ cola · ← nada</span>
-        <p class="mui-plot__note" hidden></p>
+        <span class="mui-sr-only">Provee cola. Requiere nada.</span>
+        <span class="mui-plot__contract" aria-hidden="true">+ cola · ← nada</span>
+        <span class="mui-plot__note" hidden></span>
       </button>
-      <button class="mui-plot__cell" type="button" data-id="correo" data-provides="correo" data-requires="cola" aria-label="Sembrar Correo. Provee correo. Requiere cola.">
+      <button class="mui-plot__cell" type="button" data-id="correo" data-provides="correo" data-requires="cola">
         <span class="mui-plot__name">Correo</span>
-        <span class="mui-plot__contract">+ correo · ← cola</span>
-        <p class="mui-plot__note" hidden></p>
+        <span class="mui-sr-only">Provee correo. Requiere cola.</span>
+        <span class="mui-plot__contract" aria-hidden="true">+ correo · ← cola</span>
+        <span class="mui-plot__note" hidden></span>
       </button>
-      <button class="mui-plot__cell" type="button" data-id="tienda" data-provides="tienda" data-requires="correo,bd" aria-label="Sembrar Tienda. Provee tienda. Requiere correo y bd.">
+      <button class="mui-plot__cell" type="button" data-id="tienda" data-provides="tienda" data-requires="correo,bd">
         <span class="mui-plot__name">Tienda</span>
-        <span class="mui-plot__contract">+ tienda · ← correo, bd</span>
-        <p class="mui-plot__note" hidden></p>
+        <span class="mui-sr-only">Provee tienda. Requiere correo y bd.</span>
+        <span class="mui-plot__contract" aria-hidden="true">+ tienda · ← correo, bd</span>
+        <span class="mui-plot__note" hidden></span>
       </button>
     </div>
     <div class="pf-controls"><button class="mui-btn mui-btn--sm" id="plot-reset" type="button">Reiniciar parcela</button></div>
@@ -121,7 +125,7 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
         <button class="mui-btn" type="button" data-decision="waived">Exonerar</button>
       </div>
       <p class="mui-gate__outcome" role="status" id="gate-outcome"></p>
-      <ol class="mui-gate__audit" role="log" aria-label="Registro de pasajes" id="gate-audit"></ol>
+      <div role="log" aria-label="Registro de pasajes"><ol class="mui-gate__audit" id="gate-audit"></ol></div>
     </div>
     <div class="pf-controls"><button class="mui-btn mui-btn--sm" id="gate-reset" type="button">Nueva solicitud</button></div>
   </section>

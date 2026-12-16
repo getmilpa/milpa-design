@@ -10,6 +10,7 @@
     "header",
     "div"
   ],
+  "composes": ["badge", "button"],
   "anatomy": {
     "root": ".mui-page-header — flex wrap space-between align-end, gap space-4, margin-block-end space-6",
     "text": ".mui-page-header__text — wrapper de título/desc/meta (min-width 0)",
@@ -46,8 +47,11 @@
     "contrast": "text/bg y text-muted/bg verificados (npm test)"
   },
   "motion": {
-    "transitions": "ninguna propia; para la entrada de la vista puede componerse .m-rise (milpa-motion.css) en el consumidor",
-    "reducedMotion": "contrato global de milpa-motion.css (no hay animación que degradar)"
+    "transitions": "El título de una vista nueva admite data-motion=\"enter\". Mantenerlo estable al filtrar.",
+    "reducedMotion": "El título y las acciones aparecen directamente en su posición final.",
+    "patterns": [
+      "enter"
+    ]
   },
   "examples": [
     {

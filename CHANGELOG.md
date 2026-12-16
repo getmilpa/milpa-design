@@ -4,6 +4,44 @@ Formato: [Keep a Changelog](https://keepachangelog.com/) · SemVer.
 
 ## [Unreleased]
 
+## [0.10.0] — 2026-12-16
+
+### Dynamic UI v2
+
+- **Composición.** El catálogo pasa de 72 a 90 contratos. Se incorporan `chip`, `disclosure`,
+  `live-error`, `live-status`, `meter`, `segmented`, `agenda`, `board`, `calendar`, `entry`,
+  `filter-bar`, `kpi-strip`, `kv`, `state-track`, `thread`, `timeline`, `grid` y `split`.
+- **Migración de metadatos.** `composes` contiene identificadores por nombre. Las
+  descripciones anteriores se conservan en `compositionNotes`. El build valida las 112
+  relaciones y rechaza nombres duplicados, referencias inexistentes y ciclos. El esquema
+  v1 sigue aceptando los contratos de 0.9.0.
+- **Compatibilidad.** Gaps, divisores y distribución en stack y cluster. Nuevos tamaños de
+  badge, progress y tabs. Progreso indeterminado, pestañas verticales y avisos de éxito e
+  información. La navegación admite subpáginas, riel y barra superior. Se preservan los
+  hooks de Live Web para callout y disclosure.
+- **Temas.** Cinco recetas SafeThemeMorph, controles de densidad y contraste, geometría por
+  tokens, series categóricas y derivación OKLCH. `verify:theme` acepta CSS o JSON y añade
+  `--contrast=high` y `--high-contrast`. Se mantienen los pares AA históricos y se amplía la
+  verificación para recetas y alto contraste.
+- **Movimiento.** Contrato compartido de 30 patrones, regiones persistentes de espera y error,
+  y reordenamiento opcional con `animateMorph`. El adaptador `reorderKeyed` permite permutar
+  las filas sin interrumpir la edición. La aplicación y el sistema operativo pueden
+  reducir el movimiento incluso durante una animación.
+- **Aplicaciones.** Métricas, delta y tendencia, variantes de portada y planes, tabla
+  comparativa, opciones de producto y una demostración interactiva con siete vistas.
+- **Accesibilidad.** El modo de colores forzados conserva el progreso, la selección
+  y la espera. La agenda conserva el foco al recorrer el periodo con teclado.
+- **Documentación adaptable.** La cabecera redistribuye acciones en pantallas pequeñas.
+  La demostración de documentación permite recorrer la búsqueda y el menú de versiones
+  con teclado.
+- **Consumo.** Nuevas exportaciones `./catalog`, `./motion/contract`, `./theme-morph`, `./theme-reference`, `./skins/*`,
+  `./schemas/*` y `./examples/*`. Los esquemas y ejemplos viajan en el paquete. Los navegadores,
+  PHP y las fuentes de la demostración quedan en el entorno de desarrollo.
+- **Tailwind.** El preset de `@milpa/design/tailwind` conserva su ruta y ahora carga tanto
+  mediante `require` como con la importación por defecto de ES Modules.
+- **Verificación.** Pruebas locales contra el builder PHP, el DOM de Live Web y las operaciones
+  del runtime. Ver [instrucciones, compatibilidad y pasos pendientes del consumidor](DYNAMIC-UI.md).
+
 ## [0.9.0] — 2026-07-09
 
 > **El almácigo:** cuatro primitivas didácticas para material educativo de arquitectura,

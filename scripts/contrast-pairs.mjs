@@ -80,3 +80,32 @@ export const INVARIANTS = [
   'gold is never a solid fill in light theme (light primary = ghost)',
   '--bg debe ser opaco (es la referencia de composición para superficies translúcidas / glass).',
 ];
+
+// Las paletas paramétricas y el tema high cubren además los usos en superficies
+// elevadas, estados activos y botones con tinta. Se mantienen los pares AA de
+// las pieles L1 existentes, donde algunos bordes son sólo decorativos.
+const additional = [];
+function pairs(foregrounds, backgrounds, min) {
+  for (const fg of foregrounds) for (const bg of backgrounds) {
+    const current = PAIRS.find(p => p[0] === fg && p[1] === bg);
+    if (!current || current[2] < min || current[3]) additional.push([fg, bg, min]);
+  }
+}
+const surfaces = ['bg', 'surface', 'surface-raised', 'overlay'];
+pairs(['text', 'text-secondary', 'text-muted', 'accent-text', 'secondary-text',
+  'success', 'warning', 'danger', 'info'], surfaces, 4.5);
+pairs(['border', 'border-strong', 'focus', 'accent', 'secondary'], surfaces, 3);
+pairs(['text-on-accent'], ['accent', 'accent-hover', 'accent-active'], 4.5);
+pairs(['text-secondary', 'text-muted'], ['accent-subtle', 'secondary-subtle'], 4.5);
+pairs(['secondary-border'], ['secondary-subtle'], 3);
+pairs(['focus'], ['accent-subtle', 'secondary-subtle'], 3);
+for (const role of ['success', 'warning', 'danger', 'info']) {
+  pairs([role + '-border', 'focus'], [role + '-bg'], 3);
+}
+for (let i = 1; i <= 6; i++) pairs(['viz-' + i, 'viz-' + i + '-active'], surfaces, 3);
+export const MORPH_PAIRS = additional;
+
+export function contrastRole(fg, min) {
+  if (min === 3) return 'ui';
+  return fg === 'text-muted' ? 'muted' : 'text';
+}

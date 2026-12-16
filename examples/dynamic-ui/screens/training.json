@@ -1,0 +1,12 @@
+{
+  "name": "training",
+  "type": "training-session",
+  "props": {
+    "title": "Técnica de saque",
+    "schedule": "Sábado · 07:00 h CDMX",
+    "notes": "Nos vemos en la cancha 2. Trae tu raqueta.",
+    "completed": 3,
+    "total": 8,
+    "state": "waiting"
+  }
+}

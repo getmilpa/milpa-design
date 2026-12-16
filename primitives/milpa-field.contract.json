@@ -5,8 +5,9 @@
   "version": "0.1.0",
   "status": "stable",
   "class": "mui-field",
-  "summary": "Envoltura de cualquier control de formulario: label + control + hint/error. Es la pieza que garantiza el quality floor de formularios (label asociado, describedby, error accesible).",
+  "summary": "Campo de formulario con etiqueta, control, ayuda y error asociados.",
   "element": ["div"],
+  "composes": ["input", "select", "textarea", "checkbox", "radio", "switch"],
   "anatomy": {
     "root": ".mui-field — columna con gap --space-1_5",
     "label": ".mui-field__label — <label for> asociado al control",
@@ -20,6 +21,7 @@
   "states": {},
   "tokens": ["--space-1_5", "--space-2", "--text-secondary", "--text-muted", "--danger", "--font-body", "--font-mono", "--text-sm", "--text-xs", "--weight-medium"],
   "a11y": {
+    "keyboard": ["El foco corresponde al control etiquetado. Tab lo alcanza en el orden del formulario."],
     "label": "el <label> lleva for= hacia el id del control; nunca label vacío",
     "aria": [
       "hint y error llevan id; el control los referencia con aria-describedby (ambos, separados por espacio, si coexisten)",
@@ -27,7 +29,11 @@
     ],
     "contrast": "label/hint/error verificados AA sobre bg y surface (npm test)"
   },
-  "motion": { "transitions": "ninguna", "reducedMotion": "n/a" },
+  "motion": {
+    "transitions": "ninguna",
+    "reducedMotion": "Etiqueta, ayuda y error conservan su posición. El control aplica su propia preferencia de movimiento.",
+    "patterns": []
+  },
   "examples": [
     {
       "title": "Field con hint",

@@ -10,6 +10,7 @@
     "div",
     "section"
   ],
+  "composes": ["button"],
   "anatomy": {
     "root": ".mui-empty — flex column centrada, padding --space-12, text-align center",
     "icon": ".mui-empty__icon — glifo unicode o SVG a 2rem (1em), var(--text-muted), decorativo (aria-hidden)",
@@ -48,8 +49,11 @@
     "contrast": "título var(--text) y desc/icon var(--text-muted) verificados AA sobre --bg y --surface (npm test); el glifo muted supera de sobra el mínimo 3:1 de UI"
   },
   "motion": {
-    "transitions": "ninguna propia; para la entrada usar .m-rise / .m-fade de milpa-motion (germina y se asienta)",
-    "reducedMotion": "n/a (sin animación propia); .m-rise degrada globalmente a fade de 1ms"
+    "transitions": "Para mostrar el estado vacío por primera vez, el host puede aplicar data-motion=\"enter\".",
+    "reducedMotion": "El mensaje y sus acciones se presentan al instante.",
+    "patterns": [
+      "enter"
+    ]
   },
   "examples": [
     {

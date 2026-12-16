@@ -16,6 +16,7 @@
 @layer milpa.tokens, milpa.motion, milpa.primitives, milpa.components, milpa.artifacts, milpa.layouts;
 
 @layer milpa.artifacts {
+@layer base {
 
 
 /* ════════════════════════════════════════════════════════════════════
@@ -194,7 +195,7 @@
 .mui-terminal__line--error { color: var(--danger); }
 /* corriendo — cursor al final de la última línea. Pulso de opacity con
    tokens de motion (steps() queda fuera del molde); bajo reduced-motion
-   el contrato global (1ms × 1 iteración) lo deja ESTÁTICO y visible —
+   el contrato global lo deja estático y visible —
    bloque lleno fijo: la semántica la lleva aria-busy, no el parpadeo */
 .mui-terminal[aria-busy="true"] .mui-terminal__line:last-child::after {
   content: "";
@@ -203,7 +204,7 @@
   margin-inline-start: var(--space-1);
   vertical-align: text-bottom;
   background: var(--syntax-text);
-  animation: mui-terminal-blink var(--dur-deliberate) var(--ease-standard) infinite;
+  animation: var(--_milpa-loop, mui-terminal-blink) var(--dur-deliberate) var(--ease-standard) infinite;
 }
 @keyframes mui-terminal-blink { 50% { opacity: 0; } }
 
@@ -298,7 +299,7 @@
 }
 .mui-chart--bars .mui-chart__bar {
   height: var(--_v, 0%);
-  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+  border-radius: var(--radius-xs) var(--radius-xs) var(--radius-none) var(--radius-none);
   transition: height var(--dur-moderate) var(--ease-grano);
 }
 
@@ -309,7 +310,7 @@
 .mui-chart--bars-h .mui-chart__bar {
   width: var(--_v, 0%); height: var(--space-4);
   min-width: 1px;
-  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  border-radius: var(--radius-none) var(--radius-xs) var(--radius-xs) var(--radius-none);
   transition: width var(--dur-moderate) var(--ease-grano);
 }
 
@@ -455,7 +456,7 @@
 
 /* pull-quote — destacada en el flujo: la barra ya marca, fuera la comilla */
 .mui-quote--pull {
-  border-inline-start: 3px solid var(--accent);
+  border-inline-start: calc(3 * var(--border-width)) solid var(--accent);
   padding-inline-start: var(--space-5);
 }
 .mui-quote--pull .mui-quote__mark { display: none; }
@@ -492,10 +493,12 @@
 .mui-callout__body p + p { margin-block-start: var(--space-2); }
 
 /* variantes semánticas — el título nombra la naturaleza; el color refuerza */
+.mui-callout--info,
 .mui-callout--note    { background: var(--info-bg);          border-color: var(--info-border); }
 .mui-callout--tip     { background: var(--secondary-subtle); border-color: var(--secondary-border); }
 .mui-callout--warning { background: var(--warning-bg);       border-color: var(--warning-border); }
 .mui-callout--danger  { background: var(--danger-bg);        border-color: var(--danger-border); }
+.mui-callout--info    :is(.mui-callout__icon, .mui-callout__title),
 .mui-callout--note    .mui-callout__icon, .mui-callout--note    .mui-callout__title { color: var(--info); }
 .mui-callout--tip     .mui-callout__icon, .mui-callout--tip     .mui-callout__title { color: var(--secondary-text); }
 .mui-callout--warning .mui-callout__icon, .mui-callout--warning .mui-callout__title { color: var(--warning); }
@@ -503,6 +506,15 @@
 /* sobre --secondary-subtle el único par de texto verificado es
    secondary-text (≥4.5 en el gate) → el cuerpo del tip lo acompaña */
 .mui-callout--tip .mui-callout__body { color: var(--secondary-text); }
+
+/* live-web 0.33 emite --tip + data-tone="success". El atributo desambigua. */
+.mui-callout--success, .mui-callout[data-tone="success"] {
+  background: var(--success-bg); border-color: var(--success-border);
+}
+:is(.mui-callout--success, .mui-callout[data-tone="success"]) :is(.mui-callout__icon, .mui-callout__title) {
+  color: var(--success);
+}
+.mui-callout[data-tone="success"] .mui-callout__body { color: var(--text-secondary); }
 
 /* version — "Added in vX.Y": tinte de acento, borde var(--accent)
    (≥3:1 sobre accent-subtle, en el gate) y cuerpo a plena voz */
@@ -537,7 +549,7 @@
   inset-block-start: calc(var(--_marker) + var(--space-1));
   inset-block-end: var(--space-1);
   inset-inline-start: calc(var(--_marker) / 2 - 0.5px);
-  inline-size: 1px;
+  inline-size: var(--border-width);
   background: var(--border-subtle);
 }
 .mui-steps__item:last-child::before { display: none; }
@@ -762,7 +774,7 @@
     .mui-prose :is([class^="mui-"], [class*=" mui-"]):not(.mui-prose) *)) {
   color: var(--accent-text);
   text-decoration: underline;
-  text-decoration-thickness: 1px; text-underline-offset: 2px;
+  text-decoration-thickness: var(--border-width); text-underline-offset: 2px;
   border-radius: var(--radius-xs);
   transition: text-decoration-thickness var(--dur-fast) var(--ease-standard);
 }
@@ -848,7 +860,7 @@
     .mui-prose :is([class^="mui-"], [class*=" mui-"]):not(.mui-prose) *)) {
   margin-block: var(--space-5); margin-inline: 0;
   padding-inline-start: var(--space-4);
-  border-inline-start: 3px solid var(--border-strong);
+  border-inline-start: calc(3 * var(--border-width)) solid var(--border-strong);
   color: var(--text-secondary);
 }
 
@@ -922,7 +934,7 @@
   line-height: var(--leading-snug);
   color: var(--text);
   background: var(--surface-raised);
-  border: var(--border-width) var(--border-style) var(--border); border-block-end-width: 2px;
+  border: var(--border-width) var(--border-style) var(--border); border-block-end-width: calc(2 * var(--border-width));
   border-radius: var(--radius-xs);
   vertical-align: middle;
 }
@@ -972,7 +984,7 @@
    y surface (pares en el gate); pisa el border-subtle de la lista */
 .mui-toc__link[aria-current="location"]::before {
   content: ""; position: absolute;
-  inset-inline-start: -1px; inset-block: var(--space-1);
+  inset-inline-start: calc(-1 * var(--border-width)); inset-block: var(--space-1);
   width: 2px;
   border-radius: var(--radius-full);
   background: var(--accent);
@@ -1089,11 +1101,11 @@
    mui-search">): top layer, focus trap, Esc y backdrop vienen del
    Modal — acá solo la silueta: angosto, arriba, edge-to-edge. Patrón
    combobox + listbox con aria-activedescendant: el foco DOM vive en
-   __input y el ítem activo se marca con li[aria-selected="true"]
+   __input y el ítem activo se marca con a[aria-selected="true"]
    (JS del consumidor; el índice es del framework). */
 .mui-search-trigger {
   display: flex; align-items: center; gap: var(--space-2);
-  width: 100%; max-width: 16rem; height: 2.25rem;
+  width: 100%; max-width: 16rem; min-height: var(--control-min, 2.5rem);
   padding: 0 var(--space-2) 0 var(--space-3);
   font-family: var(--font-body); font-size: var(--text-sm);
   line-height: 1; white-space: nowrap;
@@ -1134,7 +1146,7 @@
   color: var(--text);
   background: transparent;
   border: 0; border-block-end: var(--border-width) var(--border-style) var(--border-subtle);
-  border-radius: var(--radius-xl) var(--radius-xl) 0 0; /* = radio del Modal */
+  border-radius: var(--radius-xl) var(--radius-xl) var(--radius-none) var(--radius-none); /* = radio del Modal */
 }
 .mui-search__input::placeholder { color: var(--text-muted); }
 .mui-search__input:focus-visible {
@@ -1186,10 +1198,11 @@
 /* activo — TODO el texto sube de contraste sobre el tinte oro:
    text-muted/accent-subtle no está en el gate → crumb pasa a
    accent-text; título y excerpt a var(--text) (pares gateados) */
-.mui-search__result[aria-selected="true"] > a { background: var(--accent-subtle); }
-.mui-search__result[aria-selected="true"] .mui-search__crumb { color: var(--accent-text); }
-.mui-search__result[aria-selected="true"] .mui-search__title-line,
-.mui-search__result[aria-selected="true"] .mui-search__excerpt { color: var(--text); }
+.mui-search__result[aria-selected="true"] > a,
+.mui-search__result > a[aria-selected="true"] { background: var(--accent-subtle); }
+:is(.mui-search__result, .mui-search__result > a)[aria-selected="true"] .mui-search__crumb { color: var(--accent-text); }
+:is(.mui-search__result, .mui-search__result > a)[aria-selected="true"] .mui-search__title-line,
+:is(.mui-search__result, .mui-search__result > a)[aria-selected="true"] .mui-search__excerpt { color: var(--text); }
 
 /* vacío — sin matches; para más ceremonia, componer .mui-empty acá */
 .mui-search__empty {
@@ -1227,7 +1240,7 @@
    el routing es del framework. */
 .mui-version-switcher {
   display: inline-flex; align-items: center; gap: var(--space-1_5);
-  height: 2rem; padding: 0 var(--space-2);
+  min-height: var(--control-min, 2.5rem); padding: 0 var(--space-2);
   font-family: var(--font-mono); font-size: var(--text-xs);
   font-weight: var(--weight-regular); line-height: 1;
   white-space: nowrap; user-select: none; cursor: pointer;
@@ -1246,8 +1259,8 @@
 .mui-version-switcher::after {
   content: ""; flex: none;
   inline-size: 0.4em; block-size: 0.4em;
-  border-inline-end: 1px solid currentColor;
-  border-block-end: 1px solid currentColor;
+  border-inline-end: var(--border-width) solid currentColor;
+  border-block-end: var(--border-width) solid currentColor;
   transform: translateY(-25%) rotate(45deg);
   transition: transform var(--dur-fast) var(--ease-settle);
 }
@@ -1306,7 +1319,7 @@
 .mui-version-banner__link {
   color: var(--text); font-weight: var(--weight-medium);
   text-decoration: underline;
-  text-decoration-thickness: 1px; text-underline-offset: 2px;
+  text-decoration-thickness: var(--border-width); text-underline-offset: 2px;
   border-radius: var(--radius-xs);
   transition: text-decoration-thickness var(--dur-fast) var(--ease-standard);
 }
@@ -1471,7 +1484,10 @@ button.mui-plot__cell[disabled] { cursor: not-allowed; color: var(--text-muted);
    un role="status" textual del consumidor. La canica (__marker) se
    posiciona con --_pipeline-progress (0..1), custom property que setea
    el consumidor — decorativa, aria-hidden. */
-.mui-pipeline { display: flex; flex-direction: column; gap: var(--space-3); }
+.mui-pipeline {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  container: milpa-pipeline / inline-size;
+}
 .mui-pipeline[hidden] { display: none; }
 .mui-pipeline__track {
   position: relative;
@@ -1493,7 +1509,7 @@ button.mui-plot__cell[disabled] { cursor: not-allowed; color: var(--text-muted);
   transition: inset-inline-start var(--dur-moderate) var(--ease-settle);
 }
 .mui-pipeline__stage {
-  flex: 1; min-width: 0;
+  flex: 1; min-width: 0; overflow-wrap: anywhere;
   display: flex; flex-direction: column; gap: var(--space-0_5);
   padding: var(--space-2) var(--space-3);
   background: var(--surface); border: var(--border-width) var(--border-style) var(--border);
@@ -1542,6 +1558,22 @@ button.mui-plot__cell[disabled] { cursor: not-allowed; color: var(--text-muted);
   inset-inline-start: calc(var(--space-1) - 0.1875rem);
   inset-block-start: clamp(0%, calc(var(--_pipeline-progress, 0) * 100%), calc(100% - 0.5rem));
   transition: inset-block-start var(--dur-moderate) var(--ease-settle);
+}
+/* También en un panel estrecho dentro de una ventana ancha. */
+@container milpa-pipeline (max-width: 38rem) {
+  .mui-pipeline__track {
+    flex-direction: column;
+    padding-block-start: 0; padding-inline-start: var(--space-3);
+  }
+  .mui-pipeline__track::before {
+    inset-inline: auto; inset-block: 0; inset-inline-start: var(--space-1);
+    width: 0.125rem; height: auto;
+  }
+  .mui-pipeline__marker {
+    inset-inline-start: calc(var(--space-1) - 0.1875rem);
+    inset-block-start: clamp(0%, calc(var(--_pipeline-progress, 0) * 100%), calc(100% - 0.5rem));
+    transition: inset-block-start var(--dur-moderate) var(--ease-settle);
+  }
 }
 
 /* ---------- Gate · .mui-gate ----------
@@ -1650,4 +1682,16 @@ button.mui-plot__cell[disabled] { cursor: not-allowed; color: var(--text-muted);
 }
 .mui-replay__stat-value { font-family: var(--font-mono); color: var(--text); font-weight: var(--weight-medium); }
 
+/* Un aviso condicional vuelve a entrar cuando visibleWhen retira hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  .mui-callout:is([role="status"], [role="alert"]):not([hidden]) {
+    animation: milpa-enter var(--dur-base) var(--ease-settle);
+  }
+}
+
+} /* base */
+
+/* Por encima de las reglas de la propia capa, incluso las que cambian
+   display por breakpoint. Sólo afecta a las piezas Milpa. */
+:where([class^="mui-"], [class*=" mui-"])[hidden] { display: none; }
 } /* @layer milpa.artifacts */

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
+  "name": "split",
+  "layer": "layout",
+  "version": "0.1.0",
+  "status": "stable",
+  "class": "mui-split",
+  "summary": "Dos paneles en orden de lectura, apilados bajo 768 px.",
+  "element": [
+    "div"
+  ],
+  "composes": ["button"],
+  "anatomy": {
+    "root": ".mui-split contiene dos hijos directos. El gap queda fuera de la proporción."
+  },
+  "variants": {
+    "size": {
+      "none": ".mui-split--none · 0",
+      "xs": ".mui-split--xs · --space-1",
+      "sm": ".mui-split--sm · --space-2",
+      "md": ".mui-split · --space-4 por defecto",
+      "lg": ".mui-split--lg · --space-6",
+      "xl": ".mui-split--xl · --space-8"
+    },
+    "ratio": {
+      "attribute": "data-ratio",
+      "values": [
+        "50-50",
+        "30-70",
+        "70-30",
+        "40-60"
+      ],
+      "default": "50-50"
+    }
+  },
+  "states": {
+    "hidden": "[hidden] retira el conjunto."
+  },
+  "tokens": [
+    "--space-4",
+    "--space-1",
+    "--space-2",
+    "--space-6",
+    "--space-8"
+  ],
+  "a11y": {
+    "element": "div",
+    "keyboard": [
+      "El contenedor no recibe foco. Tab recorre los controles en el orden del documento."
+    ],
+    "aria": [
+      "Nombrar cada región por su encabezado. Conservar el panel principal primero en el DOM."
+    ]
+  },
+  "motion": {
+    "transitions": "La estructura permanece estable. Los controles conservan sus propias transiciones.",
+    "reducedMotion": "Lectura y controles disponibles en el mismo orden.",
+    "patterns": [
+      "enter"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Maestro y detalle",
+      "html": "<div class=\"mui-split\" data-ratio=\"30-70\"><nav aria-label=\"Grupos\"><a class=\"mui-btn mui-btn--ghost\" href=\"#grupo-a\">Grupo A</a></nav><section id=\"grupo-a\"><h2>Grupo A</h2></section></div>"
+    }
+  ]
+}

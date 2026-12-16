@@ -98,7 +98,7 @@ No importás `primitives.css`/`components.css`/`artifacts.css`/`layouts.css` y t
 `theme.contract.json`:
 
 - **`requiredTokens`** — proveés los tokens semánticos con esos nombres (color, type, space,
-  radius, z-index, motion, elevation). Son la lingua franca: cualquier pieza de otro plugin que
+  radius, z-index, motion, elevation, size, effect). Son la lingua franca: cualquier pieza de otro plugin que
   caiga en tu página se pinta con TU piel a través de ellos.
 - **`contrast.pairs`** — tus valores pasan los mismos pares AA, en dark y light.
 - **`invariants`** — verbatim del contrato:
@@ -112,10 +112,25 @@ No importás `primitives.css`/`components.css`/`artifacts.css`/`layouts.css` y t
 ## 6. Validación
 
 ```bash
-npm run verify:theme -- mi-skin.css   # scripts/verify-theme.mjs
+npm run verify:theme -- mi-skin.css
+npm run verify:theme -- mi-receta.json
+npm run verify:theme -- --contrast=standard
+npm run verify:theme -- --contrast=high
+npm run verify:theme -- --high-contrast tokens/skins/cristal.json
 ```
 
-Un PASS garantiza dos cosas, y solo dos (`theme.contract.json.validation`):
+Sin ruta, el comando verifica las cinco recetas. Al pasar una receta JSON valida su
+forma cerrada y la prueba en dark y light. Si omitís el perfil de contraste,
+usa el de cada receta o `standard` para una piel CSS. `--high-contrast` y
+`--contrast=high` son equivalentes.
+
+Las pieles CSS estándar usan los 193 pares base. Los temas paramétricos y
+las pruebas de contraste alto incluyen también `contrast.morphPairs`. Son
+176 pares en dark y 173 en light por receta. Cada par declara `min` y `high`.
+El perfil alto aplica los umbrales de producto de la sección 9. La conformidad
+WCAG de una página completa requiere evaluar su contenido y su interacción.
+
+El validador aplica dos controles definidos en `theme.contract.json.validation`.
 
 1. **`hard` — contraste WCAG AA.** Todos los pares de `contrast.pairs` cumplen su umbral, en
    dark y en light, sobre la paleta resultante (valores del skin sobre los defaults de Milpa).
@@ -133,7 +148,7 @@ Un PASS garantiza dos cosas, y solo dos (`theme.contract.json.validation`):
    que reporta el gate — sanity-checkeá manualmente el contraste sobre esos backdrops más ruidosos
    antes de shipear un glass skin.
 2. **`form` — buena forma de los tokens no-color que el skin fija.** Cualquier `--token` de los
-   grupos `type` / `space` / `radius` / `zIndex` / `motion` / `elevation` / `size` que el skin
+   grupos `type` / `space` / `radius` / `zIndex` / `motion` / `elevation` / `size` / `effect` que el skin
    declare se valida por TIPO y no-vacío (p. ej. `--dur-base` debe ser un `<time>`, `--font-body`
    no puede quedar vacío, `--border-width` debe ser un `<length>`) — ver `validation.form.types`
    para la tabla completa por grupo. Sale con código 1 si algún token declarado está mal formado.
@@ -143,9 +158,9 @@ igual — lo que no fijás se hereda de Milpa) ni **magnitudes con buen gusto** 
 5000ms` bien formado pasa el gate aunque sea una animación pésima; eso es criterio humano, no
 contrato). Tampoco parsea los internals de una función CSS: `verify-theme` valida los tokens
 no-color por FORMA (tipo + no-vacío), así que un valor como `calc(...)`/`min(...)` se acepta como
-length-expression bien formada sin chequear su aritmética. El gate reporta qué tokens de
-`requiredTokens.color` provee el skin (informativo) y qué grupos toca; nada de esto sustituye una
-revisión de diseño.
+length-expression bien formada sin chequear su aritmética. Para CSS, el lector de Nivel 1
+acepta valores literales en `:root`, `[data-theme]` y `[data-contrast]`. No ejecuta la cascada
+del navegador, selectores complejos, consultas de medios ni expresiones de color con `var()`.
 
 Es la implementación de referencia de lo que `coa` correrá al instalar un plugin con theme
 propio: **nada se siembra sin contrato — tampoco un theme.**
@@ -156,9 +171,8 @@ cadencia, 193/193 en el gate, 0 malformados) vistiendo el blog completo en `proo
 `proof/skins/broken-skin.css` (3 tokens mal formados → FAIL) y
 `proof/skins/valid-partial-skin.css` (skin parcial bien formado → PASS). Fixture de
 translucidez: `proof/skins/glass-broken-skin.css` (`--surface` translúcido oscuro compuesto
-sobre un `--bg` claro rompe AA en 18 pares reales del tema light → FAIL); el contrapunto
-positivo — un glass skin real calibrado para pasar compuesto — llega en el próximo paso del
-plan 0.8.
+sobre un `--bg` claro incumple el umbral). Ver también la piel translúcida válida
+`proof/skins/glass-skin.css` y la receta [Cristal](tokens/skins/cristal.json).
 
 ## 7. Qué NO hacer
 
@@ -169,7 +183,7 @@ plan 0.8.
 - **No** conviertas el oro en fill sólido en light si usás la paleta Milpa (queda ilegible — por
   eso el primario light es ghost).
 - **No** rompas la paridad reduced-motion: si tu motion system anima, el contrato global debe
-  seguir neutralizándolo bajo `prefers-reduced-motion`.
+  seguir neutralizándolo bajo `prefers-reduced-motion` y `data-reduced-motion="true"`.
 - **No** estilices estados con clases (`.active`, `.is-open`): el hook de estilo ES el atributo
   ARIA/nativo. Tu theme se integra a un ecosistema que se introspecciona por contratos.
 
@@ -252,3 +266,35 @@ Grotesk — cero CSS estructural, un solo token:
      en el stack original), overrideá --font-serif en vez de --font-body. */
 }
 ```
+
+## 9. Dynamic UI y SafeThemeMorph
+
+La [guía de integración](DYNAMIC-UI.md) describe el adaptador de navegador y la entrada de `ui:theme:set`. El [esquema JSON](lat/schemas/safe-theme-morph.v1.json) se genera desde `axes` en [theme-morph.mjs](tokens/theme-morph.mjs). Estos siete grupos corresponden a los doce controles del personalizador.
+
+| Grupo | Cómo afecta al sistema |
+| --- | --- |
+| `mode` | El primario siempre lleva contorno sobre fondo claro, incluida la franja de oro de 55° a 105°. Las tintas de relleno se comprueban en reposo, hover y activo. |
+| `density` | `compact`, `comfortable` y `spacious` multiplican los pasos hasta `--space-8` por 0.8, 1 y 1.25. Los mínimos correspondientes de `--control-min` son 32, 40 y 50 píxeles con escalado en rem. |
+| `contrast` | `standard` usa 4.5 para texto y 3 para límites de interfaz. `high` usa 7 para texto, 5.5 para texto atenuado y 4.5 para límites. El generador también reserva 7 para el texto atenuado. |
+| `palette` | El acento se expresa en grados. Los niveles de croma parten de 0.09, 0.145 o 0.20. Los neutros son cálidos, neutros o fríos. La tinta de marca secundaria gira alrededor de 115° con una amplitud de 3°. Éxito permanece a 150°. |
+| `geometry` | `none`, `subtle`, `rounded` y `pill` ajustan los radios de `xs` a `2xl`. Los bordes admiten 0.5, 1 y 2 px. La pareja `cool` + `hairline` activa Cristal, con superficies translúcidas y desenfoque. |
+| `typography` | `grotesk-mono`, `system-sans` y `editorial-serif` resuelven las cuatro familias de la sección 8. `sm`, `md` y `lg` escalan el texto por 0.92, 1 y 1.08. |
+| `chrome` | `sidebar`, `rail` y `topbar` reservan 16, 4.5 y 0 rem laterales en escritorio. `reducedMotion: true` pone duraciones y esperas a cero. El CSS respeta la preferencia del sistema de forma independiente. |
+
+### Derivación de color
+
+La referencia parte de OKLCH, busca el mayor croma reproducible en sRGB y cuantiza a bytes. Si el color no alcanza su objetivo de contraste contra el peor fondo aplicable, busca la luminosidad más próxima que lo cumpla. Para un relleno comprueba también su tinta. Tanto el ajuste de gama como el de luminosidad usan 16 iteraciones. Las fórmulas y el redondeo son comunes al selector, al generador y a las pruebas.
+
+El paquete exporta [21 casos de referencia](dist/theme-reference.json) en `@milpa/design/theme-reference`. Cada caso contiene un identificador, la entrada normalizada y los tokens esperados. La [prueba de paridad](DYNAMIC-UI.md#paridad-del-generador-php) compara la salida de otra implementación con estos datos.
+
+`--secondary` conserva una distancia angular mínima de 30° respecto a `--success` en los colores resultantes. Las seis series de datos mantienen sus matices de referencia y rotan para empezar por el más cercano al acento. La permutación es estable entre modos. Las pruebas controlan la separación en OKLab de cada serie y su variante activa con simulaciones de protanopía, deuteranopía y tritanopía. Acompañá el color con etiquetas, símbolos o estilos de línea.
+
+### Recetas de partida
+
+- [Tierra & Oro](tokens/skins/tierra-oro.json) es el valor por defecto del objeto paramétrico. El CSS base sin receta mantiene las rampas DTCG históricas.
+- [Cal & Olivo](tokens/skins/cal-olivo.json) combina encabezados editoriales, navegación horizontal y superficies claras.
+- [Obsidiana Alta](tokens/skins/obsidiana-alta.json) usa alto contraste, densidad compacta, esquinas rectas y riel lateral.
+- [Nopal](tokens/skins/nopal.json) interpreta la piel del blog con acento vivo, neutros puros y radio cero. Los estilos particulares del blog y los tiempos a medida quedan fuera de los ejes cerrados.
+- [Cristal](tokens/skins/cristal.json) activa la combinación fría de borde fino. El fondo de referencia sigue siendo opaco.
+
+Para una interfaz sin generación de recetas completa, `data-density` y `data-contrast="high"` en la raíz activan las variantes que ya incluye `dist/milpa-tokens.css`. Cuando se genera una receta, sustituí en la misma operación el bloque completo y los atributos de la raíz para que reflejen los mismos valores.

@@ -118,13 +118,16 @@ Estas reglas son **innegociables**; los valores hex exactos son un *baseline a r
    - Danger: **más oscuro en light** (`danger-700`); `on-danger` se invierte (tinta oscura en dark,
      clara en light). Igual `on-secondary` para el fill verde.
 3. **Todo par texto/UI cumple WCAG AA:** 4.5:1 texto normal, 3:1 boundary de componente. (Set
-   actual: 193/193 ✓ — los pares viven como datos en `scripts/contrast-pairs.mjs`.)
+   base de 193 pares en `scripts/contrast-pairs.mjs`.) El contraste alto de Dynamic UI
+   comprueba 7:1 para texto, 5.5:1 para texto atenuado y 4.5:1 para límites de controles.
+   La referencia paramétrica mantiene también el texto atenuado en 7:1.
 4. **Botones sólidos llevan un auto-borde sutil** (un paso más oscuro de su propio color) para
    definir el boundary, sobre todo en light.
 5. **El verde (olivo) es marca fría / secundario** y **cielo es solo `info`** — ninguno compite con
    el oro como acción primaria.
 6. **El verde de marca (olivo, hue ~124°) vive lejos del verde de `success` (~150°)** para no
-   confundir "marca" con "estado ok": olivo lee caqui/campo, success lee pasto.
+   confundir marca con éxito. La derivación paramétrica mantiene al menos 30° entre
+   el secundario y el color de éxito al cambiar de acento.
 
 ### Tokens semánticos
 
@@ -156,10 +159,27 @@ tesis de marca hecha movimiento: muchos módulos → una identidad. Muy sutil.
 
 **Tokens:** durations (`instant→deliberate`), 4 easings — `standard`, `settle`, **`grano`**
 (`cubic-bezier(.16,1,.3,1)`, expo-out, el gesto de ensamblar/germinar), `in` — `stagger`, `rise`.
-Ver `milpa-motion.css` (primitivas `m-rise`/`m-pop`/`m-transition`) y `milpa-motion.js` (config GSAP).
+El [contrato de movimiento](motion/contract.json) reúne disparadores, tokens y alternativas
+estáticas. Los contratos de las piezas enlazan esos patrones desde `motion.patterns`. Una
+pieza estática puede delegar el movimiento en sus controles hijos.
 
-**Contrato de reduced-motion (innegociable):** toda animación tiene fallback reducido (opacity-only /
-instantáneo). Ninguna pieza se mueve contra la preferencia del usuario.
+- **Interacción.** Responder a la pulsación en 120 ms. Una selección, un cambio de etapa o
+  la apertura de una sección deben quedar claros al terminar la transición.
+- **Actualización.** Reservar la entrada para contenido nuevo y el resalte para el dato que
+  cambió. Mantener quietos los campos editables y las filas sin cambios. Durante un envío
+  conservar las dimensiones del control y anunciar el resultado en texto.
+- **Continuidad.** Al ordenar, conservar los nodos por clave e interpolar sólo los desplazados.
+  La API opcional `animateMorph` admite una lista o varias columnas. Para permutar las filas
+  de una lista editable, `reorderKeyed` mantiene conectada la que contiene el foco.
+  El renderer decide el orden final y gestiona el foco si desaparece una fila.
+- **Secuencia.** El primer montaje puede escalonarse de 40 en 40 ms hasta un máximo de
+  120 ms de demora. No volver a reproducir el conjunto tras cada respuesta del servidor.
+- **Preferencias.** Respetar `prefers-reduced-motion: reduce` o
+  `data-reduced-motion="true"` desde el primer dibujo y también a mitad de una transición.
+  Toda operación funciona con el contenido directamente en su posición final.
+
+La [guía de integración](DYNAMIC-UI.md) muestra el uso con Milpa Live. El módulo de
+movimiento mantiene además la configuración de GSAP para secuencias de marca.
 
 ---
 
@@ -237,14 +257,12 @@ ensamblar UI sabiendo exactamente qué expone cada pieza, sin adivinar. Plantill
 - Navegable por **teclado**, con `:focus-visible`.
 - Label / `aria` correctos (`aria-invalid`, `aria-busy`, `aria-describedby`, etc.).
 
-**Guard `[hidden]` (piezas compuestas):** cuando el `display` propio de una pieza (flex/grid) pisaría
-el `display:none` nativo del atributo `[hidden]`, el selector debe excluirlo explícitamente
-(precedente `ea72ac3`: el `display` del autor no debe pisar al UA — ver `mui-callout`, `mui-media-grid__item`).
-El guard aplica al **toggle-target/contenedor** que un filtro oculta o muestra (p.ej.
-`.mui-media-grid__item[hidden]`) — **no** a las reglas de **medios internos** (`mui-card__media`, los
-slots `:is(img, svg, picture)`), que nunca son en sí mismos el objetivo de un toggle de visibilidad;
-por eso sus reglas de `display` intencionalmente no llevan guard `[hidden]`. (Resuelve la pregunta de
-política abierta del review de 0.3.0 — sin cambio de código.)
+**Visibilidad.** Mantener la semántica de `[hidden]` aun cuando una pieza use flex, grid
+o cambie de presentación en otro ancho de pantalla. Las cuatro capas de piezas sitúan
+sus reglas en la subcapa `base`. La regla compartida para `mui-*` con `[hidden]` queda en
+la capa padre con prioridad sobre esa subcapa. Un selector específico como
+`.mui-stack[hidden]` también puede expresar la intención local. Los estilos del host
+deben preservar la misma garantía.
 
 **Naming:** clases `mui-*`; tokens `--{categoría}-{nombre}`; contratos `{componente}.contract.json`.
 
@@ -305,7 +323,13 @@ la cruce. Sin scrim, `--overlay` sobre foto es un uso indebido del contrato, no 
 | `scripts/build-tokens.mjs`        | generador de `dist/` (cero deps) + drift gate (`--check`) |
 | `scripts/verify-governance.mjs`   | gate estructural: token-purity, contratos válidos y coherentes |
 | `motion/milpa-motion.css`         | primitivas de motion + contrato reduced-motion    |
-| `motion/milpa-motion.js`          | config de motion para GSAP / ScrollTrigger        |
+| `motion/milpa-motion.js`          | animateMorph, reorderKeyed, preferencias de movimiento y configuración de GSAP |
+| `motion/contract.json`          | Patrones de movimiento con sus alternativas estáticas |
+| `dist/component-catalog.json`   | Índice generado de las cuatro capas de piezas |
+| `tokens/theme-morph.mjs` + `tokens/skins/` | Referencia de SafeThemeMorph y recetas |
+| `lat/schemas/` | Esquemas de componente y de tema |
+| `DYNAMIC-UI.md` + `examples/dynamic-ui/` | Guía de integración y entradas de operaciones PHP |
+| `proof/dynamic-ui-v2.html` | Academia, tablero, comunidad, galería, planes, movimiento y catálogo |
 | `proof/milpa-ds-proof.html`       | página de prueba visual (storybook v0)            |
 | `proof/milpa-admin-proof.html`    | battle-test del panel admin (shell + componentes compuestos, dark/light) |
 | `scripts/verify-contrast.mjs`     | gate WCAG AA (`npm test`) — consume los pares de `contrast-pairs.mjs` (193 checks) |
@@ -313,12 +337,12 @@ la cruce. Sin scrim, `--overlay` sobre foto es un uso indebido del contrato, no 
 | `scripts/verify-theme.mjs`        | validador de referencia de themes inyectados (`npm run verify:theme`) |
 | `theme.contract.json`             | contrato de theming — **generado** (tokens requeridos + pares + invariantes) |
 | `THEMING.md`                      | los 3 niveles de inyección de look & feel (cascade layers) |
-| `primitives/milpa-primitives.css` | *el grano*: Button, Field, Input, Textarea, Select, Checkbox, Radio, Switch, Badge (+variantes de estabilidad), Kbd, Avatar, Spinner, Progress, Divider — **el molde vive en el header del archivo** |
+| `primitives/milpa-primitives.css` | *el grano*: Button, Field, Input, Textarea, Select, Checkbox, Radio, Switch, Badge, Kbd, Avatar, Spinner, Progress, Divider, Disclosure, Chip, Meter, Segmented, LiveStatus, LiveError — **el molde vive en el header del archivo** |
 | `primitives/milpa-*.contract.json`| contratos de las primitivas (plantilla: `milpa-button.contract.json`) |
-| `components/milpa-components.css` | *el frijol*: Tooltip, Menu, Card (+`__media`), Stat, Empty, Skeleton, Table, Pagination, Tabs, Breadcrumbs, Alert, Toast, Modal, Drawer, Shell/Sidebar/Topbar/PageHeader, Byline + commerce (ProductCard, Price, Rating, MediaGallery, CartLine) |
+| `components/milpa-components.css` | *el frijol*: Tooltip, Menu, Card (+`__media`), Stat, Empty, Skeleton, Table, Pagination, Tabs, Breadcrumbs, Alert, Toast, Modal, Drawer, Shell/Sidebar/Topbar/PageHeader, Byline, Calendar, Agenda, KpiStrip, Kv, FilterBar, Board, StateTrack, Timeline, Entry, Thread + commerce (ProductCard, Price, Rating, MediaGallery, CartLine) |
 | `components/milpa-*.contract.json`| contratos de los componentes (comportamiento JS del consumidor en `a11y.behavior`) |
 | `artifacts/milpa-artifacts.css`   | *el elote*: Code (tokens `--syntax-*`), Terminal, CodeGroup, Chart (`--viz-*`), Quote, Callout, Api, Steps, FileTree, Prose, Toc, Search + kit de versionado (VersionSwitcher, VersionBanner, Changelog) + el almácigo didáctico (Plot, Pipeline, Gate, Replay — 0.9.0) |
-| `layouts/milpa-layouts.css`       | *la parcela*: Docs (shell de documentación versionada), Header (el header público — barra + off-canvas + overlay), Page/Section/Container, Hero, FeatureGrid, CtaBand, Pricing, Faq, Testimonial, Footer, MediaGrid, Lightbox |
+| `layouts/milpa-layouts.css`       | *la parcela*: Docs (shell de documentación versionada), Header (el header público — barra + off-canvas + overlay), Page/Section/Container, Stack, Cluster, Grid, Split, Hero, FeatureGrid, CtaBand, Pricing, Faq, Testimonial, Footer, MediaGrid, Lightbox |
 | `proof/docs.html` · `blog` · `commerce` · `gallery` · `saas` · `almacigo` | battle-tests de casos de uso — compuestos SOLO del sistema |
 | `proof/themed.html` + `themed-skin.css` | la prueba del contrato de theming: el blog con el skin "Nopal" (193/193) |
 | `logo/*`                          | kit de logo: símbolo Grano, wordmark grano-i, lockups h/v, app icon (mono-oro) |

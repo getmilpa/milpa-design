@@ -2,38 +2,79 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "stack",
   "layer": "layout",
-  "version": "0.6.0",
+  "version": "0.10.0",
   "status": "stable",
   "class": "mui-stack",
-  "summary": "Ritmo vertical: apila sus hijos en columna con un gap consistente — el reemplazo del margin-block ad-hoc entre piezas de un grupo pequeño (texto + acciones, badges + botones, campos de un form). Sin fondo, sin borde, sin semántica propia: es puro layout, mapeado a los tokens de spacing de la casa. El gap por defecto es space-4; --sm/--lg lo mueven a space-2/space-6 (mismo patrón de tamaño que .mui-section/.mui-container).",
+  "summary": "Columna flexible con ritmo vertical y alineación stretch por defecto.",
   "element": [
     "div (.mui-stack — envoltorio neutral; también aplica a <ul>/<ol> con list-style:none del consumidor, o a cualquier contenedor de flujo)"
   ],
+  "composes": ["cluster", "button", "badge"],
   "anatomy": {
     "root": ".mui-stack — columna flex con gap por variante de tamaño"
   },
   "variants": {
     "size": {
-      "sm": ".mui-stack--sm — gap var(--space-2): grupos densos (campos de un form, filas de metadata)",
-      "lg": ".mui-stack--lg — gap var(--space-6): grupos con más aire (bloques de contenido separados)"
+      "none": ".mui-stack--none · 0",
+      "xs": ".mui-stack--xs · --space-1",
+      "sm": ".mui-stack--sm · --space-2",
+      "md": ".mui-stack · --space-4 por defecto",
+      "lg": ".mui-stack--lg · --space-6",
+      "xl": ".mui-stack--xl · --space-8"
+    },
+    "align": {
+      "attribute": "data-align",
+      "values": [
+        "start",
+        "center",
+        "end",
+        "stretch",
+        "baseline"
+      ]
+    },
+    "justify": {
+      "attribute": "data-justify",
+      "values": [
+        "start",
+        "center",
+        "end",
+        "between",
+        "around",
+        "evenly"
+      ]
     }
   },
-  "states": {},
+  "states": {
+    "wrap": "data-wrap=\"true|false\" activa o desactiva el salto de línea.",
+    "dividers": "data-dividers=\"true\" coloca un borde lógico entre hermanos visibles. Para hijos con borde propio usar una envoltura. Se omiten [hidden], script, style y template.",
+    "hidden": "[hidden] retira el grupo completo del flujo."
+  },
   "tokens": [
     "--space-2",
     "--space-4",
-    "--space-6"
+    "--space-6",
+    "--space-1",
+    "--space-8",
+    "--border-width",
+    "--border-subtle"
   ],
   "a11y": {
     "element": "presentacional — no aporta rol ni semántica propia; el elemento real (div, ul, section…) y su rol los decide el consumidor",
     "aria": [
       "ningún atributo propio — el orden visual (columna) coincide siempre con el orden del documento, así que no hay nada que reordenar para lectores"
     ],
-    "contrast": "n/a — no pinta fondo ni texto; el contraste lo llevan los hijos"
+    "contrast": "n/a — no pinta fondo ni texto; el contraste lo llevan los hijos",
+    "keyboard": [
+      "El contenedor no recibe foco. Tab recorre los controles en el orden del documento."
+    ]
   },
   "motion": {
-    "transitions": "ninguna — es layout estático, sin estados que animar",
-    "reducedMotion": "n/a"
+    "transitions": "data-motion=\"stagger\" escalona los hijos con data-milpa-key. animateMorph puede desplazar los nodos conservados al reordenar.",
+    "reducedMotion": "Las filas aparecen y cambian de lugar de inmediato.",
+    "patterns": [
+      "stagger",
+      "reorder"
+    ]
   },
   "examples": [
     {
@@ -43,6 +84,18 @@
     {
       "title": "Variante --sm — grupo denso",
       "html": "<div class=\"mui-stack mui-stack--sm\"><span class=\"mui-badge\">v1.2</span><span class=\"mui-badge mui-badge--accent\">SOC 2 Type II</span></div>"
+    },
+    {
+      "title": "Filas que llegan por el wire",
+      "html": "<div class=\"mui-stack mui-stack--xs\" data-align=\"start\" data-justify=\"between\" data-dividers=\"true\" data-wrap=\"false\" data-motion=\"stagger\"><div data-milpa-key=\"north\">Norte</div><div hidden>Sur</div><div data-milpa-key=\"center\">Centro</div></div>"
+    },
+    {
+      "title": "Filas que llegan por el wire",
+      "html": "<div class=\"mui-stack mui-stack--xs\" data-align=\"start\" data-justify=\"between\" data-dividers=\"true\" data-wrap=\"false\" data-motion=\"stagger\"><div data-milpa-key=\"north\">Norte</div><div hidden>Sur</div><div data-milpa-key=\"center\">Centro</div></div>"
+    },
+    {
+      "title": "Filas que llegan por el wire",
+      "html": "<div class=\"mui-stack mui-stack--xs\" data-align=\"start\" data-justify=\"between\" data-dividers=\"true\" data-wrap=\"false\" data-motion=\"stagger\"><div data-milpa-key=\"north\">Norte</div><div hidden>Sur</div><div data-milpa-key=\"center\">Centro</div></div>"
     }
   ]
 }

@@ -2,14 +2,15 @@
   "$schema": "https://milpa.lat/schemas/component-contract.v1.json",
   "name": "header",
   "layer": "layout",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "status": "stable",
   "class": "mui-header",
   "summary": "Public/marketing site header: sticky bar with brand, primary nav and actions. ≤880px the inline nav hides and the toggle opens a sibling <dialog class=\"mui-drawer\"> (showModal — top layer, native focus trap/Esc/backdrop) holding the duplicated links plus whatever bar actions don't fit (e.g. search); optional overlay variant that sits over a hero and solidifies on scroll. The third header of the system, distinct from mui-topbar (admin) and mui-docs__topbar (docs).",
   "element": [
     "<header class=\"mui-header\"> — landmark banner gratis cuando es hijo directo del body (o de .mui-page). Adentro un solo .mui-header__row de contenido; el menú móvil ≤880px NO vive dentro del header — es un <dialog class=\"mui-drawer\"> HERMANO, justo después de </header> (ver mui-drawer.contract.json)"
   ],
-  "composes": [
+  "composes": ["button", "drawer", "stack"],
+  "compositionNotes": [
     "button (links del __nav y el CTA de __actions: .mui-btn mui-btn--ghost / mui-btn--primary; el toggle: .mui-btn mui-btn--ghost mui-btn--icon)",
     "wordmark (el símbolo Grano + logotipo dentro de .mui-header__brand — mismo slot que .mui-docs__brand; el header no lo redeclara)",
     "drawer (el menú móvil ≤880px: <dialog class=\"mui-drawer\"> hermano del header con los links del nav duplicados + las acciones de barra que no caben — ver mui-drawer.contract.json; el header no redeclara su CSS ni su JS)"
@@ -40,9 +41,16 @@
     "--space-4",
     "--z-sticky",
     "--dur-moderate",
-    "--ease-standard"
+    "--ease-standard",
+    "--blur-lg",
+    "--border-width",
+    "--border-style",
+    "--header-h",
+    "--focus-width",
+    "--focus-offset"
   ],
   "a11y": {
+    "aria": ["Nombrar cada navegación y el control que la abre. Sincronizar aria-expanded con su estado."],
     "landmarks": "estructura: <header class=\"mui-header\"> (banner) hijo directo del body/.mui-page, con <nav aria-label=\"primary\"> adentro; el menú móvil ≤880px vive en un <dialog class=\"mui-drawer\"> HERMANO del header (fuera, no dentro — ver mui-drawer.contract.json). El cierre accesible del panel vive en Esc, el backdrop nativo y el botón de cierre del drawer, no en el header",
     "contrast": "brand/nav text es --text sobre el velo translúcido de --bg (par text/bg del gate: el velo es color-mix de --bg consigo mismo, lo de encima lee sobre --bg efectivo). El borde border-subtle es decorativo (exento de 1.4.11). La variante --overlay NO auto-garantiza AA sobre arte de hero arbitrario — ver invariant",
     "keyboard": [
@@ -57,12 +65,16 @@
   },
   "motion": {
     "transitions": "Overlay: background + border-color en --dur-moderate --ease-standard al ganar [data-scrolled] — la única animación que declara el propio mui-header. El menú móvil (<dialog class=\"mui-drawer\">) trae su propia entrada — ver mui-drawer.contract.json (motion.enter)",
-    "reducedMotion": "contrato global de milpa-motion.css: la solidificación del overlay cae a 1 frame estático. El <dialog class=\"mui-drawer\"> reduce por su propio contrato"
+    "reducedMotion": "contrato global de milpa-motion.css: la solidificación del overlay cae a 1 frame estático. El <dialog class=\"mui-drawer\"> reduce por su propio contrato",
+    "patterns": [
+      "header",
+      "slide"
+    ]
   },
   "examples": [
     {
       "title": "Barra base: brand + nav + actions (+ toggle móvil → dialog hermano)",
-      "html": "<header class=\"mui-header\"><div class=\"mui-header__row\"><a class=\"mui-header__brand\" href=\"/\"><!-- Grano SVG -->Milpa</a><nav class=\"mui-header__nav\" id=\"site-nav\" aria-label=\"primary\"><a class=\"mui-btn mui-btn--ghost\" href=\"/producto\">Producto</a><a class=\"mui-btn mui-btn--ghost\" href=\"/precios\">Precios</a><a class=\"mui-btn mui-btn--ghost\" href=\"/docs\">Docs</a></nav><div class=\"mui-header__actions\"><button type=\"button\" class=\"mui-btn mui-btn--ghost mui-btn--icon\" aria-label=\"Cambiar tema\"><!-- ícono --></button><a class=\"mui-btn mui-btn--primary\" href=\"/signup\">Empezar</a><button type=\"button\" class=\"mui-btn mui-btn--ghost mui-btn--icon mui-header__toggle\" aria-expanded=\"false\" aria-controls=\"mobile-menu\" aria-label=\"Abrir menú\"><!-- ícono hamburguesa --></button></div></div></header><dialog class=\"mui-drawer\" id=\"mobile-menu\" aria-labelledby=\"mobile-menu-title\"><header class=\"mui-drawer__header\"><h2 class=\"mui-drawer__title\" id=\"mobile-menu-title\">Menu</h2><button class=\"mui-btn mui-btn--ghost mui-btn--icon\" type=\"button\" aria-label=\"Cerrar menú\">✕</button></header><div class=\"mui-drawer__body\"><nav class=\"mui-stack\" aria-label=\"Menu\"><a class=\"mui-btn mui-btn--ghost\" href=\"/producto\">Producto</a><a class=\"mui-btn mui-btn--ghost\" href=\"/precios\">Precios</a><a class=\"mui-btn mui-btn--ghost\" href=\"/docs\">Docs</a></nav></div></dialog><!-- JS consumidor: toggle.onclick = () => { dlg.showModal(); toggle.setAttribute('aria-expanded','true'); }; dlg.addEventListener('close', () => toggle.setAttribute('aria-expanded','false')) -->"
+      "html": "<header class=\"mui-header\"><div class=\"mui-header__row\"><a class=\"mui-header__brand\" href=\"/\"><!-- Grano SVG -->Milpa</a><nav class=\"mui-header__nav\" id=\"site-nav\" aria-label=\"primary\"><a class=\"mui-btn mui-btn--ghost\" href=\"/producto\">Producto</a><a class=\"mui-btn mui-btn--ghost\" href=\"/precios\">Precios</a><a class=\"mui-btn mui-btn--ghost\" href=\"/docs\">Docs</a></nav><div class=\"mui-header__actions\"><button type=\"button\" class=\"mui-btn mui-btn--ghost mui-btn--icon\" aria-label=\"Cambiar tema\"><!-- ícono --></button><a class=\"mui-btn mui-btn--primary\" href=\"/signup\">Empezar</a><button type=\"button\" class=\"mui-btn mui-btn--ghost mui-btn--icon mui-header__toggle\" aria-expanded=\"false\" aria-controls=\"mobile-menu\" aria-label=\"Abrir menú\"><!-- ícono hamburguesa --></button></div></div></header><dialog class=\"mui-drawer\" id=\"mobile-menu\" aria-labelledby=\"mobile-menu-title\"><div class=\"mui-drawer__header\"><h2 class=\"mui-drawer__title\" id=\"mobile-menu-title\">Menu</h2><button class=\"mui-btn mui-btn--ghost mui-btn--icon\" type=\"button\" aria-label=\"Cerrar menú\">✕</button></div><div class=\"mui-drawer__body\"><nav class=\"mui-stack\" aria-label=\"Menu\"><a class=\"mui-btn mui-btn--ghost\" href=\"/producto\">Producto</a><a class=\"mui-btn mui-btn--ghost\" href=\"/precios\">Precios</a><a class=\"mui-btn mui-btn--ghost\" href=\"/docs\">Docs</a></nav></div></dialog><!-- JS consumidor: toggle.onclick = () => { dlg.showModal(); toggle.setAttribute('aria-expanded','true'); }; dlg.addEventListener('close', () => toggle.setAttribute('aria-expanded','false')) -->"
     },
     {
       "title": "Variante overlay sobre un hero (JS pone [data-scrolled] al bajar)",

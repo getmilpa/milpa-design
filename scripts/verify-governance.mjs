@@ -8,6 +8,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { contractTokens } from './contract-tokens.mjs';
 import { LAYER_ORDER } from './contrast-pairs.mjs';
 import { firstUnlayeredRule } from './layer-guard.mjs';
 
@@ -59,6 +60,10 @@ for (const file of CSS_FILES) {
   const durRaw = css.match(/(?:animation|transition)[^;{]*\b\d+(?:\.\d+)?m?s\b/g);
   durRaw ? fail(`duración hardcodeada: ${[...new Set(durRaw)].join(' | ')}`) : pass('motion solo por tokens');
 
+  const rawGeometry = css.match(/\bborder[\w-]*\s*:\s*[^;{}]*?\b\d+(?:\.\d+)?px\b|\bborder[\w-]*radius\s*:[^;{}]*?\b\d+(?:\.\d+)?(?:rem|em|%)\b/g);
+  if (rawGeometry) fail(`geometría literal: ${rawGeometry.join(', ')}`);
+  if (!css.includes('[hidden] { display: none; }')) fail('falta el guard de visibilidad');
+
   // toda var() usada existe (en tokens, definida localmente, o privada --_)
   const local = new Set([...css.matchAll(/--([\w-]+)\s*:/g)].map((m) => m[1]));
   const missing = new Set();
@@ -70,9 +75,25 @@ for (const file of CSS_FILES) {
 }
 
 // @layer: declaración canónica + wrap propio en cada CSS publicado
+const motion = JSON.parse(readFileSync(join(root, 'motion/contract.json'), 'utf8'));
+const published = Object.keys(LAYERED).map(file => stripComments(readFileSync(join(root, file), 'utf8'))).join('\n');
+const keyframes = new Set([...published.matchAll(/@keyframes\s+([\w-]+)\s*\{/g)].map(m => m[1]));
 console.log('\n@layer');
 for (const [file, layer] of Object.entries(LAYERED)) {
   const raw = readFileSync(join(root, file), 'utf8');
+  if (/@import|url\s*\(/i.test(raw)) fail(`${file}: dependencia no admitida por live-web`);
+  if (layer === 'milpa.motion') {
+    const css = stripComments(raw);
+    const outside = css.replace(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(?:[^{}]|\{[^{}]*\})*\}/g, '');
+    if (/!\s*important/i.test(outside)) fail(`${file}: !important fuera de reduced-motion`);
+    for (const [name, pattern] of Object.entries(motion.patterns)) {
+      if (!pattern.reducedMotion) fail(`motion.${name}: falta reducedMotion`);
+      if (pattern.keyframes && !keyframes.has(pattern.keyframes)) fail(`motion.${name}: faltan keyframes`);
+      for (const key of ['duration', 'easing', 'distance', 'delay']) {
+        if (pattern[key] && !defined.has(pattern[key].slice(2))) fail(`motion.${name}: token desconocido ${pattern[key]}`);
+      }
+    }
+  }
   raw.includes(LAYER_ORDER) ? pass(`${file}: declara el orden canónico`) : fail(`${file}: falta la declaración @layer canónica`);
   const leftover = firstUnlayeredRule(raw, layer);
   leftover === '' ? pass(`${file}: toda regla vive dentro de @layer ${layer}`)
@@ -80,19 +101,44 @@ for (const [file, layer] of Object.entries(LAYERED)) {
 }
 
 // contratos: JSON válido + campos requeridos + tokens declarados existentes
-const REQUIRED = ['name', 'layer', 'version', 'class', 'summary', 'states', 'tokens', 'a11y'];
+const schema = JSON.parse(readFileSync(join(root, 'lat/schemas/component-contract.v1.json'), 'utf8'));
+const names = new Set();
+const guidance = value => [value].flat().some(item => typeof item === 'string' && item.trim());
 let nContracts = 0;
 for (const dir of CONTRACT_DIRS) {
+  const css = stripComments(readFileSync(join(root, dir, `milpa-${dir}.css`), 'utf8'));
   for (const f of readdirSync(join(root, dir)).filter((f) => f.endsWith('.contract.json'))) {
     nContracts++;
     const path = `${dir}/${f}`;
     let c;
     try { c = JSON.parse(readFileSync(join(root, dir, f), 'utf8')); }
     catch (e) { fail(`${path}: JSON inválido — ${e.message}`); continue; }
-    const missing = REQUIRED.filter((k) => !(k in c));
+    const missing = schema.required.filter((k) => !(k in c));
     if (missing.length) { fail(`${path}: faltan campos ${missing.join(', ')}`); continue; }
-    const ghost = (c.tokens || []).filter((t) => !defined.has(String(t).replace(/^--/, '')) && !String(t).replace(/^--/, '').startsWith('_'));
-    ghost.length ? fail(`${path}: declara tokens inexistentes ${ghost.join(', ')}`) : null;
+    if (c.$schema !== schema.$id || c.layer + 's' !== dir || f !== `milpa-${c.name}.contract.json`) fail(`${path}: identidad incoherente`);
+    if (names.has(c.name)) fail(`${path}: nombre duplicado`);
+    names.add(c.name);
+    for (const key of ['name', 'version', 'class']) {
+      if (!new RegExp(schema.properties[key].pattern).test(c[key])) fail(`${path}: ${key} inválido`);
+    }
+    if (!guidance(c.a11y?.keyboard) || !guidance(c.a11y?.aria) || !guidance(c.motion?.reducedMotion)) fail(`${path}: faltan instrucciones de teclado, ARIA o movimiento reducido`);
+    const patterns = c.motion?.patterns;
+    if (!Array.isArray(patterns) || new Set(patterns).size !== patterns.length) fail(`${path}: lista de motion.patterns inválida`);
+    else for (const name of patterns) {
+      if (!Object.hasOwn(motion.patterns, name)) fail(`${path}: motion.patterns desconocido ${name}`);
+    }
+    if (!c.examples?.length || !c.examples.every(e => e.title && e.html?.includes(c.class))) fail(`${path}: ejemplo incompleto`);
+    if (!Array.isArray(c.tokens)) { fail(`${path}: tokens debe ser una lista`); continue; }
+    if (new Set(c.tokens).size !== c.tokens.length) fail(`${path}: tokens repetidos`);
+    const refs = contractTokens(css, c.class, defined);
+    if (!refs.size) fail(`${path}: familia sin reglas con tokens`);
+    if ([...refs].some(t => t.startsWith('--dur-')) && !patterns?.length) {
+      fail(`${path}: usa tiempos de animación sin declarar motion.patterns`);
+    }
+    const absent = [...refs].filter(t => !c.tokens.includes(t));
+    const extra = c.tokens.filter(t => !refs.has(t));
+    if (absent.length) fail(`${path}: tokens sin declarar ${absent.join(', ')}`);
+    if (extra.length) fail(`${path}: tokens no consumidos ${extra.join(', ')}`);
   }
 }
 console.log(`\ncontratos: ${nContracts} revisados`);

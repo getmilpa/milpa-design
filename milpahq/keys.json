@@ -1,0 +1,15 @@
+{
+  "schema": "milpahq/keys@1",
+  "keys": [
+    {
+      "keyId": "milpahq-2026",
+      "alg": "ed25519",
+      "publicKey": "hIfIKx472nwJUDLYXLRk2bmicXLewfNxKwA8JgFf+c8=",
+      "sha256_fingerprint": "0e4e3f0863d3d52c9e92e8440f5b976bf1426d456952ac5fdb28394e1a7f4fa0",
+      "status": "active",
+      "validFrom": "2026-12-19T02:37:17Z",
+      "validUntil": "2028-12-19T02:37:17Z",
+      "purpose": "Verify milpahq/index@1 capability catalogues"
+    }
+  ]
+}

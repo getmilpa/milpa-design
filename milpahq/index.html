@@ -369,13 +369,35 @@ code {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+.hq-evidence-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
 a.hq-evidence-id {
+  display: grid;
+  gap: var(--space-1_5);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) var(--border-style) var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  text-decoration: none;
+}
+.hq-evidence-title {
   color: var(--accent-text);
-  border-color: var(--border);
-  min-height: var(--space-6);
+  font-weight: var(--weight-medium);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+.hq-evidence-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}
+.hq-evidence-id code { font: var(--text-xs)/var(--leading-normal) var(--font-mono); }
 a.hq-evidence-id:hover { background: var(--accent-subtle); }
 a.hq-evidence-id:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 code.hq-evidence-id { border-style: dashed; }
@@ -587,6 +609,7 @@ code.hq-evidence-id { border-style: dashed; }
 
     <nav class="mui-header__nav" aria-label="primary">
       <a class="mui-btn mui-btn--ghost mui-btn--sm" href="#catalog">Catalog</a>
+      <a class="mui-btn mui-btn--ghost mui-btn--sm" href="./evidence/">Evidence</a>
       <a class="mui-btn mui-btn--ghost mui-btn--sm" href="#cannot-say">Cannot say</a>
       <a class="mui-btn mui-btn--ghost mui-btn--sm" href="https://milpa.lat">milpa.lat</a>
       <a class="mui-btn mui-btn--ghost mui-btn--sm" href="https://getmilpa.com">getmilpa.com</a>
@@ -616,6 +639,7 @@ code.hq-evidence-id { border-style: dashed; }
   <div class="mui-drawer__body">
     <nav class="hq-mobile-nav" aria-label="mobile navigation">
       <a class="mui-btn mui-btn--ghost" href="#catalog">Catalog</a>
+      <a class="mui-btn mui-btn--ghost" href="./evidence/">Evidence</a>
       <a class="mui-btn mui-btn--ghost" href="#cannot-say">What this index cannot say</a>
       <a class="mui-btn mui-btn--ghost" href="#verification">Signature verification</a>
       <hr class="mui-divider">
@@ -752,7 +776,8 @@ code.hq-evidence-id { border-style: dashed; }
           <h2 class="mui-section__title" id="catalogHeading">Capability catalog</h2>
           <p class="mui-section__lede">
             Each entry shows the latest published <code>extra.milpa.capability</code> manifest.
-            Graduation evidence applies to the cited release. Open a citation to see what was checked and which packages cite it.
+            Graduation evidence applies to the cited release. The catalog signature covers the citations.
+            Titles and scope labels come from separate <a class="hq-link" href="./evidence/">public evidence cards</a>.
           </p>
         </div>
         <div class="mui-page-header__actions">
@@ -847,6 +872,7 @@ code.hq-evidence-id { border-style: dashed; }
       <p class="mui-section__lede">
         A signed document turns silence into a claim. Everything the index builder could not prove —
         install-time declarations, unreadable release histories, or unchecked registries — is named explicitly below.
+        <a class="hq-link" href="./evidence/">Read the evidence guide</a> to distinguish direct checks, shared trials and policy decisions.
       </p>
 
       <div class="hq-honesty-grid" id="cannotSayGrid"></div>
@@ -926,7 +952,7 @@ code.hq-evidence-id { border-style: dashed; }
 </footer>
 
 <script type="module">
-import { fetchAndVerifyIndex, verifyIndex } from './verifier.js';
+import { fetchAndVerifyIndex, sha256Hex, verifyIndex } from './verifier.js';
 
 /* ---------- Theme toggle (dark-first, persisted) ---------- */
 const root = document.documentElement;
@@ -1087,6 +1113,7 @@ const state = {
   document: null,
   keysDocument: null,
   verification: null,
+  evidenceLabels: new Map(),
   entries: [],
   cannotSay: [],
   invisible: [],
@@ -1474,11 +1501,72 @@ function releaseBadges({ latest, graduated, status }) {
   ];
 }
 
-function evidenceChip(reference) {
+function evidenceHref(reference, pkg) {
+  if (typeof reference !== 'string' || typeof pkg !== 'string' || !PACKAGE_NAME_RE.test(pkg)) return null;
   const match = /^greenhouse:(decisions|evidence)\/([0-9]{4})$/.exec(reference);
-  const props = { className: 'mui-badge mui-badge--sm hq-evidence-id', text: reference };
-  if (!match || match[0] !== reference) return el('code', props);
-  return el('a', { ...props, href: `./evidence/${match[1]}/${match[2]}.html` });
+  if (!match || match[0] !== reference) return null;
+  return `./evidence/${match[1]}/${match[2]}.html#pkg-${pkg.replace('/', '-')}`;
+}
+
+// The digest pairs two downloads. The inventory is unsigned and can only label
+// links already derived from the catalog. Ignore stale or ambiguous labels.
+function readEvidenceLabels(inventory, digest) {
+  if (!digest || inventory?.schema !== 'milpahq/evidence@1' ||
+      inventory.indexSha256 !== digest || !Array.isArray(inventory.cards)) return null;
+
+  const scopes = new Map([['direct', 'Direct'], ['combined', 'Combined'], ['context', 'Policy / prereq']]);
+  const entries = new Map(state.entries.map((entry) => [entry.package, entry]));
+  const labels = new Map();
+  const seen = new Set();
+  for (const card of inventory.cards) {
+    if (typeof card?.id !== 'string' || seen.has(card.id) || !Array.isArray(card.citedBy) ||
+        card.kind !== (card.id.startsWith('greenhouse:decisions/') ? 'decision' : 'evidence') ||
+        typeof card.title !== 'string' || card.title.trim() !== card.title ||
+        !/^[A-Za-z0-9][A-Za-z0-9 .,'()-]{0,119}$/.test(card.title)) return null;
+    seen.add(card.id);
+    for (const row of card.citedBy) {
+      const entry = entries.get(row?.package);
+      const href = evidenceHref(card.id, row?.package);
+      if (!entry || !href || labels.has(href) || !scopes.has(row.basis) ||
+          !strings(entry.evidence).includes(card.id) || !entry._release.graduated ||
+          row.graduated !== entry._release.graduated || row.latest !== entry._release.latest) return null;
+      labels.set(href, { title: card.title, scope: scopes.get(row.basis) });
+    }
+  }
+  return labels;
+}
+
+function labelEvidence(link) {
+  const label = state.evidenceLabels.get(link.getAttribute('href'));
+  if (!label) return;
+  const { reference, pkg } = link.dataset;
+  const code = reference.slice('greenhouse:'.length);
+  link.replaceChildren(
+    el('span', { className: 'hq-evidence-title', text: label.title }),
+    el('span', { className: 'hq-evidence-meta' },
+      el('code', { text: code }),
+      el('span', { className: 'mui-badge mui-badge--sm', text: label.scope })
+    )
+  );
+  link.setAttribute('aria-label', `${label.title} · ${code} · ${label.scope} for ${pkg}`);
+}
+
+function evidenceChip(reference, pkg) {
+  const href = evidenceHref(reference, pkg);
+  if (!href) return el('code', { className: 'mui-badge mui-badge--sm hq-evidence-id', text: reference });
+  const link = el(
+    'a',
+    {
+      className: 'hq-evidence-id',
+      href,
+      dataset: { reference, pkg },
+      'aria-label': `View public summary ${reference} for ${pkg}`,
+    },
+    el('span', { className: 'hq-evidence-title', text: 'View public summary' }),
+    el('code', { text: reference })
+  );
+  labelEvidence(link);
+  return link;
 }
 
 function entrySearchHaystack(entry) {
@@ -1590,12 +1678,12 @@ function renderCapabilityCard(entry) {
   const evidenceNode = el(
     'div',
     { className: 'hq-cap-card__group' },
-    el('span', { className: 'hq-micro-label', text: 'Audit evidence' }),
+    el('span', { className: 'hq-micro-label', text: 'Evidence and decisions' }),
     evidence.length > 0
       ? el(
           'div',
-          { className: 'hq-token-list' },
-          evidence.map(evidenceChip)
+          { className: 'hq-evidence-list' },
+          evidence.map((reference) => evidenceChip(reference, pkg))
         )
       : el(
           'span',
@@ -1875,8 +1963,8 @@ function openDetailDrawer(entry, triggerEl = null) {
       ? [
           el(
             'div',
-            { className: 'hq-token-list' },
-            evidence.map(evidenceChip)
+            { className: 'hq-evidence-list' },
+            evidence.map((reference) => evidenceChip(reference, pkg))
           ),
           el('p', {
             className: 'hq-detail-note',
@@ -1906,7 +1994,7 @@ function openDetailDrawer(entry, triggerEl = null) {
   }
 
   sections.push(
-    el('section', { className: 'hq-detail-section' }, el('h3', { className: 'hq-detail-heading', text: 'House audit evidence' }), ...evidenceContent)
+    el('section', { className: 'hq-detail-section' }, el('h3', { className: 'hq-detail-heading', text: 'Evidence and decisions' }), ...evidenceContent)
   );
 
   detailBody.replaceChildren(...sections.filter(Boolean));
@@ -2040,11 +2128,25 @@ function renderHonestySection(cannotSay, invisible) {
   }
 }
 
-/* ---------- Boot: fetch index.json & keys.json, verify, render ---------- */
+// Hash the exact response that the verifier reads, including its final newline.
+// A missing fingerprint must never prevent catalog verification.
+async function catalogFingerprint(response) {
+  return sha256Hex(new Uint8Array(await response.clone().arrayBuffer()));
+}
+
 async function boot() {
+  const inventory = fetch('./evidence/index.json', { cache: 'no-store' })
+    .then((response) => response.ok ? response.json() : null)
+    .catch(() => null);
+  let fingerprint = null;
   const result = await fetchAndVerifyIndex({
     indexUrl: './index.json',
     keysUrl: './keys.json',
+    fetchImpl: async (url, options) => {
+      const response = await fetch(url, options);
+      if (url === './index.json' && response.ok) fingerprint = catalogFingerprint(response).catch(() => null);
+      return response;
+    },
   });
 
   renderVerification(result.verification);
@@ -2117,6 +2219,14 @@ async function boot() {
   renderTraitChips();
   renderCatalog();
   renderHonestySection(state.cannotSay, state.invisible);
+
+  // Render first. A slow inventory must not block search or steal focus from
+  // the current card or drawer when its labels arrive.
+  if (result.verification.state !== 'verified') return;
+  const labels = readEvidenceLabels(await inventory, await fingerprint);
+  if (!labels) return;
+  state.evidenceLabels = labels;
+  document.querySelectorAll('a.hq-evidence-id').forEach(labelEvidence);
 }
 
 boot();

@@ -201,6 +201,26 @@ code {
   align-items: center;
   gap: var(--space-3);
 }
+#statusTablist {
+  flex-wrap: wrap;
+  max-width: 100%;
+  overflow: visible;
+}
+#statusTablist .mui-tabs__tab {
+  max-width: 100%;
+  white-space: normal;
+  line-height: var(--leading-snug);
+}
+@media (max-width: 40rem) {
+  #statusTablist { width: 100%; }
+  #statusTablist .mui-tabs__tab {
+    flex: 1 1 calc(50% - var(--space-1));
+    min-width: 0;
+    justify-content: center;
+    padding-inline: var(--space-2);
+    font-size: var(--text-xs);
+  }
+}
 .hq-search-wrap {
   flex: 1 1 20rem;
   min-width: 0;
@@ -344,9 +364,21 @@ code {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.hq-evidence-id {
-  border-style: dashed;
+.hq-evidence-id, .hq-version {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
+a.hq-evidence-id {
+  color: var(--accent-text);
+  border-color: var(--border);
+  min-height: var(--space-6);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+a.hq-evidence-id:hover { background: var(--accent-subtle); }
+a.hq-evidence-id:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+code.hq-evidence-id { border-style: dashed; }
 .hq-evidence-none {
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
@@ -686,9 +718,9 @@ code {
           <span class="mui-stat__meta" id="statTotalMeta">published capabilities</span>
         </div>
         <div class="mui-stat">
-          <span class="mui-stat__label">Graduated</span>
+          <span class="mui-stat__label">Current graduated</span>
           <span class="mui-stat__value" id="statGraduated">—</span>
-          <span class="mui-stat__meta" id="statGraduatedMeta">cited by house evidence</span>
+          <span class="mui-stat__meta" id="statGraduatedMeta">awaiting graduation history</span>
         </div>
         <div class="mui-stat">
           <span class="mui-stat__label">Cannot say</span>
@@ -719,8 +751,8 @@ code {
           <p class="mui-section__kicker">capabilities · compatibility by contract</p>
           <h2 class="mui-section__title" id="catalogHeading">Capability catalog</h2>
           <p class="mui-section__lede">
-            Filter by graduation status, traits, or contracts. Every entry mirrors its published
-            <code>extra.milpa.capability</code> manifest and cites its exact house audit identifiers.
+            Each entry shows the latest published <code>extra.milpa.capability</code> manifest.
+            Graduation evidence applies to the cited release. Open a citation to see what was checked and which packages cite it.
           </p>
         </div>
         <div class="mui-page-header__actions">
@@ -744,8 +776,11 @@ code {
             <button type="button" class="mui-tabs__tab" role="tab" id="tab-all" aria-controls="catalogPanel" aria-selected="true" tabindex="0" data-status="all">
               All <span class="mui-badge mui-badge--sm" id="countAll">0</span>
             </button>
-            <button type="button" class="mui-tabs__tab" role="tab" id="tab-graduated" aria-controls="catalogPanel" aria-selected="false" tabindex="-1" data-status="graduated">
-              Graduated <span class="mui-badge mui-badge--sm" id="countGraduated">0</span>
+            <button type="button" class="mui-tabs__tab" role="tab" id="tab-current" aria-controls="catalogPanel" aria-selected="false" tabindex="-1" data-status="current">
+              Current graduated <span class="mui-badge mui-badge--sm" id="countCurrent">0</span>
+            </button>
+            <button type="button" class="mui-tabs__tab" role="tab" id="tab-ahead" aria-controls="catalogPanel" aria-selected="false" tabindex="-1" data-status="ahead">
+              Newer than graduation <span class="mui-badge mui-badge--sm" id="countAhead">0</span>
             </button>
             <button type="button" class="mui-tabs__tab" role="tab" id="tab-ungraduated" aria-controls="catalogPanel" aria-selected="false" tabindex="-1" data-status="ungraduated">
               Ungraduated <span class="mui-badge mui-badge--sm" id="countUngraduated">0</span>
@@ -879,6 +914,7 @@ code {
       <ul class="mui-footer__links">
         <li><a href="./index.json" class="hq-mono">index.json — milpahq/index@1</a></li>
         <li><a href="./keys.json" class="hq-mono">keys.json — milpahq/keys@1</a></li>
+        <li><a href="./evidence/index.json" class="hq-mono">evidence/index.json — public evidence cards</a></li>
         <li><a href="#verification">Client-side Ed25519 verifier</a></li>
         <li><a href="#cannot-say">What this index cannot say</a></li>
       </ul>
@@ -1055,7 +1091,7 @@ const state = {
   cannotSay: [],
   invisible: [],
   search: '',
-  statusFilter: 'all', // 'all' | 'graduated' | 'ungraduated'
+  statusFilter: 'all', // 'all' | 'current' | 'ahead' | 'ungraduated'
   kindFilter: 'all',
   activeTraits: new Set(),
   traitDefs: [],
@@ -1416,11 +1452,42 @@ resetFiltersBtn.addEventListener('click', resetAllFilters);
 emptyResetBtn.addEventListener('click', resetAllFilters);
 
 /* ---------- Filtering & search matching ---------- */
+// Keep the exact version strings. A citation covers the displayed manifest only on equality.
+function releaseFor(entry) {
+  const version = (value) => typeof value === 'string' && value.trim() ? value : null;
+  const latest = version(entry.versions?.latest);
+  const graduated = version(entry.versions?.graduated);
+  const status = !graduated ? 'ungraduated' : latest === graduated ? 'current' : 'ahead';
+  return { latest, graduated, status };
+}
+
+function releaseBadges({ latest, graduated, status }) {
+  const base = 'mui-badge mui-badge--sm hq-version';
+  const tone = status === 'current' ? ' mui-badge--success' : status === 'ahead' ? ' mui-badge--warning' : '';
+  const label = { current: 'Current graduated', ahead: 'Newer than graduation', ungraduated: 'Ungraduated' }[status];
+  return [
+    el('span', { className: base, text: `Manifest shown: ${latest || 'unavailable'}` }),
+    el('span', { className: base + tone, title: label },
+      `Graduation evidence: ${graduated || 'none'}`,
+      el('span', { className: 'mui-sr-only', text: ` (${label})` })
+    ),
+  ];
+}
+
+function evidenceChip(reference) {
+  const match = /^greenhouse:(decisions|evidence)\/([0-9]{4})$/.exec(reference);
+  const props = { className: 'mui-badge mui-badge--sm hq-evidence-id', text: reference };
+  if (!match || match[0] !== reference) return el('code', props);
+  return el('a', { ...props, href: `./evidence/${match[1]}/${match[2]}.html` });
+}
+
 function entrySearchHaystack(entry) {
   const cap = entry.capability || {};
   const parts = [
     entry.package,
     entry.kind,
+    entry.versions?.latest,
+    entry.versions?.graduated,
     cap.id,
     cap.title,
     cap.briefing,
@@ -1443,9 +1510,7 @@ function getFilteredEntries() {
   const terms = query ? query.split(/\s+/).filter(Boolean) : [];
 
   return state.entries.filter((entry) => {
-    const graduated = Boolean(entry.versions?.graduated);
-    if (state.statusFilter === 'graduated' && !graduated) return false;
-    if (state.statusFilter === 'ungraduated' && graduated) return false;
+    if (state.statusFilter !== 'all' && entry._release.status !== state.statusFilter) return false;
     if (state.kindFilter !== 'all' && entry.kind !== state.kindFilter) return false;
 
     for (const traitId of state.activeTraits) {
@@ -1472,24 +1537,13 @@ function renderCapabilityCard(entry) {
   const cap = entry.capability || {};
   const pkg = entry.package || '';
   const capId = cap.id || '';
-  const latest = entry.versions?.latest || '—';
-  const graduated = entry.versions?.graduated || null;
+  const release = entry._release;
   const publisher = entry.provenance?.publisher || '';
   const repoUrl = repoBrowseUrl(entry.provenance?.repository);
   const evidence = strings(entry.evidence);
   const provides = strings(cap.provides);
   const unlocks = strings(cap.unlocks);
   const cmd = installCommandFor(entry);
-
-  const badgeNodes = [
-    el('span', { className: 'mui-badge mui-badge--sm', text: latest }),
-    graduated
-      ? el('span', {
-          className: 'mui-badge mui-badge--success mui-badge--sm',
-          text: graduated === latest ? 'graduated' : `graduated ${graduated}`,
-        })
-      : el('span', { className: 'mui-badge mui-badge--warning mui-badge--sm', text: 'ungraduated' }),
-  ];
 
   const idRow = el(
     'div',
@@ -1503,7 +1557,7 @@ function renderCapabilityCard(entry) {
         : null,
       cap.dev === true ? el('span', { className: 'mui-badge mui-badge--info mui-badge--sm', text: 'dev' }) : null
     ),
-    el('div', { className: 'hq-cap-card__badges' }, badgeNodes)
+    el('div', { className: 'hq-cap-card__badges' }, releaseBadges(release))
   );
 
   const provItems = [
@@ -1541,13 +1595,7 @@ function renderCapabilityCard(entry) {
       ? el(
           'div',
           { className: 'hq-token-list' },
-          evidence.map((ev) =>
-            el('span', {
-              className: 'mui-badge mui-badge--sm hq-evidence-id',
-              title: 'House audit citation identifier (immutable ledger reference, not a public URL)',
-              text: ev,
-            })
-          )
+          evidence.map(evidenceChip)
         )
       : el(
           'span',
@@ -1619,7 +1667,7 @@ function renderCapabilityCard(entry) {
 
   return el(
     'article',
-    { className: 'mui-card hq-cap-card', dataset: { package: pkg, capabilityId: capId, graduated: String(Boolean(graduated)) } },
+    { className: 'mui-card hq-cap-card', dataset: { package: pkg, capabilityId: capId, status: release.status } },
     el('div', { className: 'hq-cap-card__head' }, idRow),
     el(
       'div',
@@ -1699,8 +1747,7 @@ function openDetailDrawer(entry, triggerEl = null) {
   const cap = entry.capability || {};
   const pkg = entry.package || '';
   const capId = cap.id || '';
-  const latest = entry.versions?.latest || '—';
-  const graduated = entry.versions?.graduated || null;
+  const release = entry._release;
   const publisher = entry.provenance?.publisher || '';
   const repoRaw = entry.provenance?.repository || '';
   const repoUrl = repoBrowseUrl(repoRaw);
@@ -1718,10 +1765,7 @@ function openDetailDrawer(entry, triggerEl = null) {
   detailBadges.replaceChildren(...[
     el('span', { className: 'mui-badge mui-badge--sm', text: pkg }),
     el('span', { className: 'mui-badge mui-badge--accent mui-badge--sm', text: `id: ${capId}` }),
-    el('span', { className: 'mui-badge mui-badge--sm', text: latest }),
-    graduated
-      ? el('span', { className: 'mui-badge mui-badge--success mui-badge--sm', text: `graduated ${graduated}` })
-      : el('span', { className: 'mui-badge mui-badge--warning mui-badge--sm', text: 'ungraduated' }),
+    ...releaseBadges(release),
     cap.dev === true ? el('span', { className: 'mui-badge mui-badge--info mui-badge--sm', text: 'dev' }) : null
   ].filter(Boolean));
   detailTitle.textContent = cap.title || pkg;
@@ -1767,8 +1811,8 @@ function openDetailDrawer(entry, triggerEl = null) {
     kvRow('Package', el('span', { className: 'hq-mono', text: pkg })),
     kvRow('Capability ID', el('span', { className: 'hq-mono', text: capId })),
     kvRow('Kind', el('span', { className: 'hq-mono', text: entry.kind || 'capability' })),
-    kvRow('Latest stable', el('span', { className: 'hq-mono', text: latest })),
-    kvRow('Graduated release', el('span', { className: 'hq-mono', text: graduated || 'none claimed' })),
+    kvRow('Manifest shown', el('span', { className: 'hq-mono', text: release.latest || 'unavailable' })),
+    kvRow('Graduation evidence', el('span', { className: 'hq-mono', text: release.graduated || 'none claimed' })),
     kvRow('Dev dependency', el('span', { className: 'hq-mono', text: cap.dev === true ? 'yes (--dev)' : 'no (runtime)' })),
     kvRow('Publisher', el('span', { className: 'hq-mono', text: publisher || 'unasserted' })),
     kvRow(
@@ -1832,11 +1876,11 @@ function openDetailDrawer(entry, triggerEl = null) {
           el(
             'div',
             { className: 'hq-token-list' },
-            evidence.map((ev) => el('span', { className: 'mui-badge mui-badge--sm hq-evidence-id', text: ev }))
+            evidence.map(evidenceChip)
           ),
           el('p', {
             className: 'hq-detail-note',
-            text: 'Audit identifiers reference immutable decisions and evidence records in the Milpa Greenhouse house ledger (not public web URLs).',
+            text: 'Each linked citation opens a public summary with its scope, limits and source fingerprint. The catalog signature covers the index alone.',
           }),
         ]
       : [
@@ -2023,6 +2067,7 @@ async function boot() {
   const doc = result.document;
   state.entries = (Array.isArray(doc.entries) ? doc.entries : []).map((entry) => ({
     ...entry,
+    _release: releaseFor(entry),
     _haystack: entrySearchHaystack(entry),
   }));
   state.cannotSay = Array.isArray(doc.cannotSay) ? doc.cannotSay : [];
@@ -2033,11 +2078,12 @@ async function boot() {
   document.getElementById('schemaKicker').textContent = `${schemaText} · ${result.verification.state === 'verified' ? 'signed' : 'unsigned'} capability catalog`;
 
   const total = state.entries.length;
-  const gradCount = state.entries.filter((e) => Boolean(e.versions?.graduated)).length;
-  const ungradCount = total - gradCount;
+  const counts = { current: 0, ahead: 0, ungraduated: 0 };
+  for (const entry of state.entries) counts[entry._release.status]++;
 
   document.getElementById('statTotal').textContent = String(total);
-  document.getElementById('statGraduated').textContent = `${gradCount} / ${total}`;
+  document.getElementById('statGraduated').textContent = `${counts.current} / ${total}`;
+  document.getElementById('statGraduatedMeta').textContent = `${counts.current + counts.ahead} / ${total} with graduation history`;
   document.getElementById('statCannotSay').textContent = String(state.cannotSay.length);
   document.getElementById('statGenerated').textContent = formatUtcShort(doc.generatedAt);
   document.getElementById('statGeneratedIso').textContent = typeof doc.generatedAt === 'string' ? doc.generatedAt : 'unknown';
@@ -2051,8 +2097,9 @@ async function boot() {
 
   // Tab counts
   document.getElementById('countAll').textContent = String(total);
-  document.getElementById('countGraduated').textContent = String(gradCount);
-  document.getElementById('countUngraduated').textContent = String(ungradCount);
+  document.getElementById('countCurrent').textContent = String(counts.current);
+  document.getElementById('countAhead').textContent = String(counts.ahead);
+  document.getElementById('countUngraduated').textContent = String(counts.ungraduated);
 
   // Dynamic kind selector (only shown when > 1 distinct kind exists)
   const kinds = [...new Set(state.entries.map((e) => e.kind).filter(Boolean))].sort();

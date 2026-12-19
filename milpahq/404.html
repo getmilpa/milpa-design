@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 — Not found · Milpa HQ</title>
-<meta name="description" content="This path does not exist on Milpa HQ. Browse the signed capability catalog or read index.json and keys.json directly.">
+<meta name="description" content="This path does not exist on Milpa HQ. Browse the signed capability catalog, find a public evidence card or check the available JSON files.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.10.0/logo/symbol/milpa-symbol-color.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -142,9 +142,8 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
       <p class="hq-404__code">HTTP 404 · Not found</p>
       <h1 class="hq-404__title">Nothing is stored at this path.</h1>
       <p class="hq-404__copy">
-        Milpa HQ serves an explicit <code>404</code> for unknown routes rather than silently falling
-        back to <code>200 text/html</code>, so automated clients and signature verifiers never mistake
-        an HTML page for a missing JSON feed.
+        Check the address or choose a published file below. To find a citation, open the
+        evidence index and look up its record number.
       </p>
       <ul class="hq-404__endpoints" aria-label="Public Milpa HQ endpoints">
         <li>
@@ -158,6 +157,10 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
         <li>
           <a href="/keys.json">/keys.json</a>
           <span>Published milpahq/keys@1 Ed25519 public keys</span>
+        </li>
+        <li>
+          <a href="/evidence/index.json">/evidence/index.json</a>
+          <span>Public evidence cards, hashes and citing packages</span>
         </li>
       </ul>
       <div class="hq-404__actions">

@@ -4,110 +4,536 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RCSD5QTT0T"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('set',{language:'en',page_type:'landing'});gtag('config','G-RCSD5QTT0T');</script>
-<title>Milpa HQ — the marketplace is germinating</title>
-<meta name="description" content="The granary of the Milpa ecosystem: bundles of plugins that form applications — compatibility by contract, metadata only. Germinating.">
-<meta property="og:title" content="Milpa HQ — the marketplace is germinating">
-<meta property="og:description" content="Bundles of plugins that form applications — compatibility by contract, metadata only. Germinating.">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('set',{language:'en',page_type:'catalog'});gtag('config','G-RCSD5QTT0T');</script>
+<title>Milpa HQ — Signed Capability Catalog</title>
+<meta name="description" content="The granary of the milpa: a signed, metadata-only capability catalog over Packagist — compatibility by contract, graduation by evidence, and explicit limits under signature.">
+<meta property="og:title" content="Milpa HQ — Signed Capability Catalog">
+<meta property="og:description" content="Signed capability index (milpahq/index@1) verified client-side with Ed25519 over RFC 8785 JCS. Metadata only; Packagist stays the supply chain.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://milpahq.com">
 <link rel="canonical" href="https://milpahq.com/">
-<link rel="icon" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.9.0/logo/symbol/milpa-symbol-color.svg" type="image/svg+xml">
+<link rel="icon" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.10.0/logo/symbol/milpa-symbol-color.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.9.0/dist/milpa-tokens.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.9.0/motion/milpa-motion.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.9.0/primitives/milpa-primitives.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.9.0/components/milpa-components.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.9.0/artifacts/milpa-artifacts.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.9.0/layouts/milpa-layouts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.10.0/dist/milpa-tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.10.0/motion/milpa-motion.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.10.0/primitives/milpa-primitives.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.10.0/components/milpa-components.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.10.0/artifacts/milpa-artifacts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@milpa/design@0.10.0/layouts/milpa-layouts.css">
 <style>
-/* ===== milpahq (hq-*) — one-screen teaser: la troje, el registry germinando.
-   Todo tokens; el sistema pone page/header/footer, el hq-* pone el momento. ===== */
+/* ===== milpahq (hq-*) — Signed capability catalog (milpahq/index@1)
+   Semantic @milpa/design@0.10.0 tokens only; unlayered overrides stay clean and minimal. ===== */
 * { box-sizing: border-box; }
 body { margin: 0; -webkit-font-smoothing: antialiased; }
 .hq-mono { font-family: var(--font-mono); }
-
+.wm { color: var(--text); }
 .mui-header__brand .wm { height: 1.05rem; width: auto; display: block; }
+.hq-footer-brand-row { display: inline-flex; align-items: center; gap: var(--space-2); }
+.hq-footer-wm { height: 1rem; width: auto; display: block; }
 
-/* logo vivo — mismo gesto que los docs generados (gen-docs Shell) */
+/* Living M-plot emblem (same gesture as generated docs & milpahq teaser) */
 @media (prefers-reduced-motion: no-preference) {
   .ld-plot rect { animation: ld-plot-twinkle 16s ease-in-out infinite; }
-  .ld-plot rect:nth-child(2n) { animation-delay: .4s; }
-  .ld-plot rect:nth-child(3n) { animation-delay: .9s; }
+  .ld-plot rect:nth-child(2n) { animation-delay: 0.4s; }
+  .ld-plot rect:nth-child(3n) { animation-delay: 0.9s; }
   .ld-plot rect:nth-child(5n) { animation-delay: 1.3s; }
 }
-@keyframes ld-plot-twinkle { 0%, 80%, 100% { opacity: 1 } 87% { opacity: .35 } 93% { opacity: 1 } }
+@keyframes ld-plot-twinkle { 0%, 80%, 100% { opacity: 1; } 87% { opacity: 0.35; } 93% { opacity: 1; } }
 
-/* ---- el teaser: una pantalla ---- */
+/* ---- Hero & Verification Banner ---- */
 .hq-hero {
-  min-height: calc(100svh - 3.5rem);
-  display: grid; align-items: center;
-  padding-block: var(--space-12);
+  padding-block: clamp(var(--space-8), 5vw, var(--space-12)) clamp(var(--space-6), 4vw, var(--space-10));
 }
-.hq-grid {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: clamp(var(--space-8), 6vw, var(--space-16)); align-items: center;
+.hq-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(var(--space-6), 4vw, var(--space-10));
+  align-items: start;
 }
-.hq-grid > * { min-width: 0; } /* mui-code scrollea interno, no ensancha la página */
-.hq-grid > div:first-child { position: relative; z-index: 1; }
-.hq-tag {
-  margin-top: var(--space-5);
-  font-family: var(--font-mono); font-size: clamp(var(--text-sm), 2vw, var(--text-lg));
+.hq-hero__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.hq-hero__title {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+.hq-hero__tag {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
   color: var(--text-secondary);
 }
-.hq-sub { margin-top: var(--space-4); color: var(--text-muted); max-width: 46ch; font-size: var(--text-base); line-height: var(--leading-relaxed); }
-/* Anchors de prosa — el design system (accent), no el azul UA. */
-.hq-mono a, .hq-mono a:visited { color: var(--accent-text); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-.hq-mono a:hover { color: var(--accent-hover); }
-.hq-cta { margin-top: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
-.hq-meta { margin-top: var(--space-5); display: flex; gap: var(--space-2); flex-wrap: wrap; }
-.hq-coa {
-  margin-top: var(--space-6); display: inline-flex; gap: var(--space-2); align-items: baseline;
-  font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-muted);
+.hq-hero__sub {
+  margin: var(--space-3) 0 0;
+  color: var(--text-muted);
+  max-width: 58ch;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
 }
-.hq-coa .hq-prompt { color: var(--secondary-text); }
+.hq-hero__sub strong { color: var(--text-secondary); font-weight: var(--weight-medium); }
+.hq-verify-pill {
+  cursor: pointer;
+  appearance: none;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hq-verify-pill:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+.hq-hero__terminal {
+  min-width: 0;
+}
+.hq-hero__terminal .mui-terminal__bar {
+  justify-content: space-between;
+}
+.hq-terminal-title {
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  margin-inline-end: auto;
+}
+.hq-hero__terminal .mui-terminal__body {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-xs);
+}
+.hq-hero__terminal .mui-terminal__line + .mui-terminal__line {
+  margin-top: var(--space-1);
+}
+.hq-hero__terminal .mui-terminal__out,
+.hq-cap-card__cmd code,
+.hq-detail-cmd-row code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.hq-terminal-comment {
+  color: var(--syntax-comment);
+}
 
-/* ---- la troje: el registry llenándose (decoración, aria-hidden) ----
-   Granos "slot" tenues = lugares del registry; granos sembrados = bundles.
-   Una oleada de germinación recorre la parcela; reduced-motion = estado
-   estático (mezcla sembrada), cero movimiento. */
-.hq-troje { justify-self: center; width: min(56vmin, 26rem); }
-.hq-troje svg { width: 100%; height: auto; display: block; }
-.hq-troje .slot { fill: transparent; stroke: var(--border); stroke-width: 1; }
-.hq-troje .sown { fill: var(--oro-300); }
-@media (prefers-reduced-motion: no-preference) {
-  .hq-troje .sown { animation: hq-breathe 7s ease-in-out infinite; animation-delay: calc(var(--i) * .33s); }
-  .hq-troje .slot { animation: hq-sprout 21s ease-in-out infinite; animation-delay: calc(var(--i) * 1s); }
+/* Verification alert & inspector stack */
+.hq-verify-stack {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
-@keyframes hq-breathe { 0%, 100% { opacity: 1 } 50% { opacity: .55 } }
-@keyframes hq-sprout {
-  0%, 90%, 100% { fill: transparent; stroke: var(--border); }
-  94%, 96% { fill: var(--olivo-500); stroke: var(--olivo-500); }
+.hq-verify-inspector .mui-disclosure__trigger {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
 }
-.hq-caption {
-  margin-top: var(--space-4); text-align: center;
-  font-family: var(--font-mono); font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-muted);
+.hq-verify-inspector .mui-disclosure__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.hq-hash-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.hq-hash {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.hq-pin-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: flex-end;
+  padding-top: var(--space-3);
+  border-top: var(--border-width) var(--border-style) var(--border-subtle);
+}
+.hq-pin-form .mui-field {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.hq-pin-form .hq-pin-keyid {
+  flex: 0 1 12rem;
+}
+.hq-pin-result {
+  flex-basis: 100%;
+  font-size: var(--text-xs);
 }
 
-/* el manifiesto del bundle (mui-code) respira abajo del texto */
-.hq-manifest { margin-top: var(--space-8); max-width: 34rem; }
+/* KPI summary strip */
+.hq-kpi {
+  margin-top: var(--space-6);
+}
+.hq-kpi .mui-stat__value {
+  font-size: var(--text-2xl);
+}
+.hq-kpi__link {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.hq-kpi__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.hq-kpi__link:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 
-.wm { color: var(--text); }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+/* ---- Catalog controls & filter bar ---- */
+.hq-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.hq-controls__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.hq-search-wrap {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+.hq-search-icon {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+.hq-kind-wrap {
+  flex: 0 1 12rem;
+  min-width: 10rem;
+}
+.hq-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.hq-chips-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-muted);
+}
+.hq-chip-sm {
+  min-height: 2rem;
+  padding: var(--space-0_5) var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+.hq-count-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.hq-catalog-panel {
+  padding-top: 0;
+}
+
+/* ---- Capability Cards ---- */
+.hq-cards {
+  --min-col: 20rem;
+}
+.hq-cap-card {
+  height: 100%;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+.hq-cap-card:hover {
+  border-color: var(--border);
+}
+.hq-cap-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-5) var(--space-3);
+}
+.hq-cap-card__idrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.hq-cap-card__pkg {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.hq-cap-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1_5);
+}
+.hq-cap-card__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0 var(--space-5) var(--space-4);
+}
+.hq-cap-card__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  color: var(--text);
+}
+.hq-cap-card__prov {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1_5) var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.hq-cap-card__prov a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.hq-cap-card__prov a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.hq-cap-card__prov a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+.hq-cap-card__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1_5);
+}
+.hq-micro-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-muted);
+}
+.hq-token-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1_5);
+}
+.hq-unlock-pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: var(--space-0_5) var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--text-secondary);
+  background: var(--bg);
+  border: var(--border-width) var(--border-style) var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hq-evidence-id {
+  border-style: dashed;
+}
+.hq-evidence-none {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+}
+.hq-evidence-none a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hq-cap-card__cmd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding: var(--space-2) var(--space-3);
+  background: var(--syntax-bg);
+  border: var(--border-width) var(--border-style) var(--border-subtle);
+  border-radius: var(--radius-base);
+}
+.hq-cap-card__cmd code {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--syntax-text);
+}
+.hq-cap-card__footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.hq-cap-card__footer .mui-btn:not(.mui-btn--primary, .mui-btn--secondary, .mui-btn--subtle, .mui-btn--danger, .mui-btn--ghost) {
+  border-color: var(--border-strong);
+}
+
+/* ---- Detail Drawer ---- */
+.hq-detail-drawer {
+  --drawer-width: 40rem;
+}
+.hq-detail-header-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1_5);
+}
+.hq-detail-section {
+  margin-top: var(--space-5);
+}
+.hq-detail-section:first-child {
+  margin-top: 0;
+}
+.hq-detail-heading {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-regular);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--secondary-text);
+}
+.hq-detail-briefing {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  overflow-wrap: anywhere;
+}
+.hq-detail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1_5);
+}
+.hq-detail-list li {
+  padding: var(--space-1_5) var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text);
+  background: var(--bg);
+  border: var(--border-width) var(--border-style) var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+.hq-detail-cmd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.hq-detail-cmd-row + .hq-detail-cmd-row {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: var(--border-width) var(--border-style) var(--border-subtle);
+}
+.hq-detail-cmd-row code {
+  min-width: 0;
+  font-size: var(--text-xs);
+  color: var(--syntax-text);
+}
+.hq-detail-note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ---- Cannot Say & Invisible Section ---- */
+.hq-honesty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+.hq-cannotsay-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.hq-cannotsay-card__why {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-normal);
+}
+.hq-invisible-box {
+  margin-top: var(--space-6);
+}
+.hq-pkg-jump {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.hq-pkg-jump:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+/* Mobile nav drawer list */
+.hq-mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.hq-mobile-nav a {
+  justify-content: flex-start;
+}
+
+/* Loading skeleton cards */
+.hq-skeleton-card {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Inline prose links */
+.hq-link {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.hq-link:hover { color: var(--accent-hover); }
+.hq-link:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+.hq-pin-form[hidden],
+.hq-cards[hidden],
+.hq-kind-wrap[hidden] { display: none; }
 
 @media (max-width: 880px) {
-  .hq-grid { grid-template-columns: 1fr; gap: var(--space-10); }
-  .hq-troje { order: -1; width: min(60vmin, 17rem); }
-  .hq-manifest { max-width: 100%; }
+  .hq-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .hq-cards { --min-col: 16rem; }
 }
 </style>
 </head>
 <body class="mui-page">
 
-<!-- kit wordmark as a reusable symbol (official snippet — logo/README.txt) -->
+<a class="mui-shell__skip" href="#main">Skip to catalog</a>
+
+<!-- Official Milpa wordmark symbol -->
 <svg style="display:none" aria-hidden="true"><symbol id="wm-milpa" viewBox="0 0 2406.90 900.00"><g fill="currentColor"><path d="M76.299560546875 0V492.500244140625H177.201171875V435.00048828125H193.101318359375Q206.80126953125 460.700439453125 237.8511962890625 480.9503173828125Q268.901123046875 501.2001953125 322.100830078125 501.2001953125Q377.20068359375 501.2001953125 410.77557373046875 478.42535400390625Q444.3504638671875 455.6505126953125 461.00048828125 420.900634765625H476.900634765625Q493.900634765625 455.00048828125 526.6505126953125 478.100341796875Q559.400390625 501.2001953125 619.2001953125 501.2001953125Q666.60009765625 501.2001953125 703.9251098632812 481.3502197265625Q741.2501220703125 461.500244140625 763.2251586914062 423.0501708984375Q785.2001953125 384.60009765625 785.2001953125 328.4498291015625V0H682.298583984375V320.499755859375Q682.298583984375 365.3494873046875 657.6238403320312 389.69921875Q632.9490966796875 414.0489501953125 588.299560546875 414.0489501953125Q540.0499267578125 414.0489501953125 511.12530517578125 383.0491943359375Q482.20068359375 352.0494384765625 482.20068359375 293.699951171875V0H379.299072265625V320.499755859375Q379.299072265625 365.3494873046875 354.62432861328125 389.69921875Q329.9495849609375 414.0489501953125 285.300048828125 414.0489501953125Q237.0504150390625 414.0489501953125 208.12579345703125 383.0491943359375Q179.201171875 352.0494384765625 179.201171875 293.699951171875V0Z" transform="translate(-76.30,700.00) scale(1,-1)"/><path d="M76.299560546875 0V492.500244140625H179.201171875V0Z" transform="translate(760.70,700.00) scale(1,-1)"/><path d="M76.299560546875 0V700H179.201171875V0Z" transform="translate(996.70,700.00) scale(1,-1)"/><path d="M76.299560546875 -200V492.500244140625H177.201171875V422.3509521484375H193.101318359375Q211.501220703125 455.20068359375 250.47601318359375 480.8504638671875Q289.4508056640625 506.500244140625 361.00048828125 506.500244140625Q422.7503662109375 506.500244140625 474.4503173828125 476.6502685546875Q526.1502685546875 446.80029296875 557.3252563476562 390.1502685546875Q588.500244140625 333.500244140625 588.500244140625 253.5501708984375V238.9500732421875Q588.500244140625 159.3499755859375 557.500244140625 102.52496337890625Q526.500244140625 45.699951171875 474.80029296875 15.8499755859375Q423.100341796875 -14 361.00048828125 -14Q313.20068359375 -14 280.2508544921875 -2.10009765625Q247.301025390625 9.7998046875 227.0511474609375 28.57464599609375Q206.80126953125 47.3494873046875 195.101318359375 66.79931640625H179.201171875V-200ZM331.39990234375 76.4013671875Q398.79931640625 76.4013671875 441.8489990234375 119.32598876953125Q484.898681640625 162.2506103515625 484.898681640625 241.60009765625V250.900146484375Q484.898681640625 330.2496337890625 441.52398681640625 373.17425537109375Q398.1492919921875 416.098876953125 331.39990234375 416.098876953125Q265.00048828125 416.098876953125 221.4508056640625 373.17425537109375Q177.901123046875 330.2496337890625 177.901123046875 250.900146484375V241.60009765625Q177.901123046875 162.2506103515625 221.4508056640625 119.32598876953125Q265.00048828125 76.4013671875 331.39990234375 76.4013671875Z" transform="translate(1232.70,700.00) scale(1,-1)"/><path d="M228.5496826171875 -14Q176.2496337890625 -14 134.42462158203125 4.1500244140625Q92.599609375 22.300048828125 68.27459716796875 57.27508544921875Q43.9495849609375 92.2501220703125 43.9495849609375 142.2001953125Q43.9495849609375 192.500244140625 68.27459716796875 226.12530517578125Q92.599609375 259.7503662109375 135.22467041015625 276.72540283203125Q177.8497314453125 293.700439453125 231.7498779296875 293.700439453125H382.4488525390625V325.5501708984375Q382.4488525390625 368.9495849609375 356.2491455078125 395.12432861328125Q330.0494384765625 421.299072265625 276.099853515625 421.299072265625Q223.1502685546875 421.299072265625 195.07562255859375 396.29931640625Q167.0009765625 371.299560546875 157.901123046875 330.6500244140625L62.19970703125 361.9505615234375Q74.19970703125 401.700439453125 100.52471923828125 434.2503662109375Q126.8497314453125 466.80029296875 170.82476806640625 486.6502685546875Q214.7998046875 506.500244140625 277.39990234375 506.500244140625Q373.300048828125 506.500244140625 428.02520751953125 457.8502197265625Q482.7503662109375 409.2001953125 482.7503662109375 318.6500244140625V115.80126953125Q482.7503662109375 85.80126953125 510.7503662109375 85.80126953125H553.2001953125V0H476.19970703125Q441.299560546875 0 419.3994140625 18.17498779296875Q397.499267578125 36.3499755859375 397.499267578125 67.0499267578125V70.1497802734375H381.6490478515625Q374.499267578125 54.6500244140625 358.22442626953125 34.62506103515625Q341.9495849609375 14.60009765625 310.899658203125 0.300048828125Q279.8497314453125 -14 228.5496826171875 -14ZM244.2501220703125 71.201171875Q305.6495361328125 71.201171875 344.0491943359375 106.6507568359375Q382.4488525390625 142.100341796875 382.4488525390625 203.699462890625V214.3994140625H237.9500732421875Q197.00048828125 214.3994140625 171.92584228515625 196.77459716796875Q146.8511962890625 179.1497802734375 146.8511962890625 145.1502685546875Q146.8511962890625 111.1507568359375 172.92584228515625 91.17596435546875Q199.00048828125 71.201171875 244.2501220703125 71.201171875Z" transform="translate(1853.70,700.00) scale(1,-1)"/></g><rect x="818.99" y="40.80" width="138.92" height="138.92" rx="34.73" fill="var(--oro-300)"/></symbol></svg>
 
 <!-- ============ HEADER ============ -->
@@ -126,68 +552,303 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
       <svg class="wm" viewBox="0 0 2406.90 900.00" role="img" aria-label="milpa"><use href="#wm-milpa"/></svg>
       <span class="mui-badge">hq</span>
     </a>
+
     <nav class="mui-header__nav" aria-label="primary">
+      <a class="mui-btn mui-btn--ghost mui-btn--sm" href="#catalog">Catalog</a>
+      <a class="mui-btn mui-btn--ghost mui-btn--sm" href="#cannot-say">Cannot say</a>
       <a class="mui-btn mui-btn--ghost mui-btn--sm" href="https://milpa.lat">milpa.lat</a>
       <a class="mui-btn mui-btn--ghost mui-btn--sm" href="https://getmilpa.com">getmilpa.com</a>
       <a class="mui-btn mui-btn--ghost mui-btn--sm" href="https://github.com/getmilpa">GitHub</a>
       <a class="mui-btn mui-btn--ghost mui-btn--sm" href="https://academy.milpa.lat/">Academy</a>
     </nav>
+
     <div class="mui-header__actions">
       <button class="mui-btn mui-btn--sm hq-mono" id="themeBtn" type="button" aria-label="Toggle theme">◐ dark</button>
+      <button class="mui-btn mui-btn--ghost mui-btn--icon mui-btn--sm mui-header__toggle" id="mobileNavBtn" type="button" aria-label="Open navigation menu" aria-controls="mobileNavDrawer" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+      </button>
     </div>
   </div>
 </header>
 
-<main>
-  <!-- ============ EL TEASER · la troje ============ -->
-  <section class="hq-hero" aria-label="Milpa HQ — the marketplace">
-    <div class="mui-container hq-grid">
-      <div>
-        <p class="mui-section__kicker">the marketplace · compatibility by contract</p>
-        <h1 style="margin:var(--space-4) 0 0; font-size:clamp(var(--text-3xl), 6vw, var(--text-5xl)); font-weight:var(--weight-medium); letter-spacing:var(--tracking-display); line-height:var(--leading-tight)">
-          The granary of the milpa
-        </h1>
-        <p class="hq-tag" lang="es">Donde se guarda la cosecha.</p>
-        <p class="hq-sub">Bundles of plugins that form applications — installed and composed by
-          developers and agents alike. Every bundle declares what it
-          <b style="color:var(--text-secondary)">provides</b> and what it
-          <b style="color:var(--text-secondary)">requires</b> — so compatibility is a fact you can
-          check, not a promise you have to trust. Metadata only: the registry points, it doesn't hold.</p>
-        <div class="mui-code hq-manifest" aria-label="A bundle manifest, illustrative">
-          <div class="mui-code__header">
-            <span class="mui-code__file">bundle.json</span>
-            <span class="mui-code__lang">json</span>
+<!-- Mobile navigation drawer (mui-header contract <= 880px) -->
+<dialog class="mui-drawer mui-drawer--start" id="mobileNavDrawer" aria-labelledby="mobileNavTitle">
+  <header class="mui-drawer__header">
+    <h2 class="mui-drawer__title" id="mobileNavTitle">Milpa HQ</h2>
+    <form method="dialog">
+      <button type="submit" class="mui-btn mui-btn--ghost mui-btn--icon mui-btn--sm" aria-label="Close navigation menu">
+        <span aria-hidden="true">✕</span>
+      </button>
+    </form>
+  </header>
+  <div class="mui-drawer__body">
+    <nav class="hq-mobile-nav" aria-label="mobile navigation">
+      <a class="mui-btn mui-btn--ghost" href="#catalog">Catalog</a>
+      <a class="mui-btn mui-btn--ghost" href="#cannot-say">What this index cannot say</a>
+      <a class="mui-btn mui-btn--ghost" href="#verification">Signature verification</a>
+      <hr class="mui-divider">
+      <a class="mui-btn mui-btn--ghost" href="https://milpa.lat">milpa.lat — the field</a>
+      <a class="mui-btn mui-btn--ghost" href="https://getmilpa.com">getmilpa.com — the framework</a>
+      <a class="mui-btn mui-btn--ghost" href="https://github.com/getmilpa">GitHub</a>
+      <a class="mui-btn mui-btn--ghost" href="https://academy.milpa.lat/">Academy</a>
+      <hr class="mui-divider">
+      <a class="mui-btn mui-btn--ghost hq-mono" href="./index.json">./index.json</a>
+      <a class="mui-btn mui-btn--ghost hq-mono" href="./keys.json">./keys.json</a>
+    </nav>
+  </div>
+</dialog>
+
+<main id="main">
+  <!-- ============ HERO & CRYPTOGRAPHIC VERIFICATION ============ -->
+  <section class="mui-section hq-hero" aria-labelledby="heroTitle">
+    <div class="mui-container">
+      <div class="hq-hero__grid">
+        <div>
+          <div class="hq-hero__top">
+            <p class="mui-section__kicker" id="schemaKicker">milpahq/index@1 · capability catalog</p>
+            <button type="button" class="mui-badge mui-badge--dot hq-verify-pill" id="verifyStatusPill" aria-expanded="false" aria-controls="verifyInspector">
+              Verifying Ed25519…
+            </button>
           </div>
-          <div class="mui-code__body"><pre><code><span class="mui-code__line"><span class="tok-punc">{</span></span><span class="mui-code__line">  <span class="tok-attr">"bundle"</span><span class="tok-punc">:</span> <span class="tok-str">"acme/shop"</span><span class="tok-punc">,</span></span><span class="mui-code__line">  <span class="tok-attr">"forms"</span><span class="tok-punc">:</span> <span class="tok-str">"an application"</span><span class="tok-punc">,</span></span><span class="mui-code__line">  <span class="tok-attr">"provides"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"catalog"</span><span class="tok-punc">,</span> <span class="tok-str">"cart"</span><span class="tok-punc">,</span> <span class="tok-str">"checkout"</span><span class="tok-punc">],</span></span><span class="mui-code__line">  <span class="tok-attr">"requires"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"database"</span><span class="tok-punc">,</span> <span class="tok-str">"mail"</span><span class="tok-punc">],</span></span><span class="mui-code__line">  <span class="tok-attr">"status"</span><span class="tok-punc">:</span> <span class="tok-str">"germinating"</span></span><span class="mui-code__line"><span class="tok-punc">}</span></span></code></pre></div>
+          <h1 class="hq-hero__title" id="heroTitle">The granary of the milpa</h1>
+          <p class="hq-hero__tag" lang="es">Donde se guarda la cosecha.</p>
+          <p class="hq-hero__sub">
+            The curated capability index for the Milpa ecosystem: manifests mirrored from
+            <strong>Packagist</strong>, graduation cited only from verifiable house release evidence,
+            and every epistemic gap named in <strong>cannotSay</strong>. Metadata only — Packagist stays the supply chain.
+          </p>
         </div>
-        <p class="hq-coa"><span class="hq-prompt">$</span> coa siembra acme/shop <span style="color:var(--text-muted)">· when the field is ready</span></p>
-        <p class="hq-mono" style="margin-top:var(--space-2); font-size:var(--text-sm); color:var(--text-muted)">When <code>requires</code> doesn't match <code>provides</code>, the resolver's error already teaches you why — code, why and fix · <a href="https://academy.milpa.lat/">→ the lesson, at the Academy</a></p>
-        <div class="hq-cta">
-          <a class="mui-btn mui-btn--primary" href="https://github.com/getmilpa">Follow getmilpa</a>
-          <a class="mui-btn" href="https://milpa.lat">Meanwhile, visit the field</a>
-        </div>
-        <div class="hq-meta">
-          <span class="mui-badge mui-badge--secondary">germinating</span>
-          <span class="mui-badge">metadata only</span>
-          <span class="mui-badge">foundations first, scale after</span>
+
+        <div class="mui-terminal hq-hero__terminal" role="group" aria-label="Install and refresh Milpa capabilities via CLI">
+          <div class="mui-terminal__bar">
+            <span class="hq-terminal-title">coa · real commands</span>
+            <button type="button" class="mui-btn mui-btn--ghost mui-btn--sm" id="copyQuickstartBtn" aria-label="Copy quickstart commands">Copy</button>
+          </div>
+          <div class="mui-terminal__body" tabindex="0" role="region" aria-label="Quickstart CLI commands">
+            <div class="mui-terminal__line"><span class="mui-terminal__prompt">$</span><span class="mui-terminal__out">composer create-project milpa/framework my-app</span></div>
+            <div class="mui-terminal__line"><span class="mui-terminal__prompt">$</span><span class="mui-terminal__out">cd my-app</span></div>
+            <div class="mui-terminal__line"><span class="mui-terminal__prompt">$</span><span class="mui-terminal__out">php bin/coa capabilities</span></div>
+            <div class="mui-terminal__line"><span class="mui-terminal__prompt">$</span><span class="mui-terminal__out">php bin/coa capabilities:enable admin --sign</span></div>
+            <div class="mui-terminal__line"><span class="mui-terminal__prompt">$</span><span class="mui-terminal__out">php bin/coa capabilities:refresh</span></div>
+          </div>
         </div>
       </div>
-      <!-- La troje: el registry llenándose. Slots tenues = lugares por sembrar;
-           granos de oro = bundles guardados; de vez en cuando un slot germina
-           (verde olivo) — la milpa viva entrando a la troje. Decorativo. -->
-      <div class="hq-troje" aria-hidden="true">
-        <svg id="troje" viewBox="0 0 122.5 85"></svg>
-        <p class="hq-caption">registry · filling as the field grows</p>
+
+      <!-- Verification Banner & Cryptographic Proof Inspector -->
+      <div class="hq-verify-stack" id="verification">
+        <div id="verifyAlertHost" aria-live="polite"></div>
+
+        <details class="mui-disclosure mui-disclosure--card hq-verify-inspector" id="verifyInspector">
+          <summary class="mui-disclosure__trigger">
+            <span id="verifySummaryText">Inspect client-side Ed25519 verification</span>
+            <span class="mui-disclosure__meta hq-mono" id="verifySummaryMeta">RFC 8785 JCS</span>
+          </summary>
+          <div class="mui-disclosure__body">
+            <dl class="mui-kv" id="verifyKv"></dl>
+
+            <div class="mui-alert mui-alert--info" role="note">
+              <span class="mui-alert__icon" aria-hidden="true">i</span>
+              <div class="mui-alert__content">
+                <p class="mui-alert__title">What this signature proves</p>
+                <p class="mui-alert__desc">
+                  The browser applies RFC 8785 JCS to <code>index.json</code>, including
+                  <code>signature.alg</code> and <code>signature.keyId</code>. It omits only
+                  <code>signature.value</code> and checks that Ed25519 signature against <code>keys.json</code>.
+                  This detects mismatched files. Anyone who controls this site can replace both files and the verifier.
+                  You can check another public key below. For independent verification, use a separately trusted key
+                  and verifier offline.
+                </p>
+              </div>
+            </div>
+
+            <form class="hq-pin-form" id="pinVerifyForm" novalidate>
+              <div class="mui-field">
+                <label class="mui-field__label" for="pinnedKeyInput">Pin-check against out-of-band public key (base64, 32 bytes)</label>
+                <input class="mui-input mui-input--sm hq-mono" id="pinnedKeyInput" type="text" autocomplete="off" spellcheck="false" placeholder="Paste a trusted base64 public key…">
+              </div>
+              <div class="mui-field hq-pin-keyid">
+                <label class="mui-field__label" for="pinnedKeyIdInput">Expected keyId (optional)</label>
+                <input class="mui-input mui-input--sm hq-mono" id="pinnedKeyIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. milpahq-2026">
+              </div>
+              <button type="submit" class="mui-btn mui-btn--sm">Verify pinned key</button>
+              <button type="button" class="mui-btn mui-btn--ghost mui-btn--sm" id="pinResetBtn" hidden>Reset</button>
+              <div class="hq-pin-result" id="pinVerifyResult" aria-live="polite"></div>
+            </form>
+          </div>
+        </details>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="mui-kpi-strip hq-kpi" role="group" aria-label="Index summary metrics">
+        <div class="mui-stat">
+          <span class="mui-stat__label">Entries</span>
+          <span class="mui-stat__value" id="statTotal">—</span>
+          <span class="mui-stat__meta" id="statTotalMeta">published capabilities</span>
+        </div>
+        <div class="mui-stat">
+          <span class="mui-stat__label">Graduated</span>
+          <span class="mui-stat__value" id="statGraduated">—</span>
+          <span class="mui-stat__meta" id="statGraduatedMeta">cited by house evidence</span>
+        </div>
+        <div class="mui-stat">
+          <span class="mui-stat__label">Cannot say</span>
+          <span class="mui-stat__value" id="statCannotSay">—</span>
+          <span class="mui-stat__meta"><a class="hq-kpi__link" href="#cannot-say">named epistemic limits</a></span>
+        </div>
+        <div class="mui-stat">
+          <span class="mui-stat__label">Generated</span>
+          <span class="mui-stat__value" id="statGenerated">—</span>
+          <span class="mui-stat__meta hq-mono" id="statGeneratedIso">awaiting index.json</span>
+        </div>
+        <div class="mui-stat">
+          <span class="mui-stat__label">Supply chain</span>
+          <span class="mui-stat__value" id="statSupply">Packagist</span>
+          <span class="mui-stat__meta" id="statSupplyMeta">
+            <a class="hq-kpi__link" id="statSupplyLink" href="https://packagist.org/packages/milpa/">packagist.org</a>
+          </span>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- ============ INTERACTIVE CAPABILITY CATALOG ============ -->
+  <section class="mui-section mui-section--tight" id="catalog" aria-labelledby="catalogHeading">
+    <div class="mui-container">
+      <div class="mui-page-header">
+        <div class="mui-page-header__text">
+          <p class="mui-section__kicker">capabilities · compatibility by contract</p>
+          <h2 class="mui-section__title" id="catalogHeading">Capability catalog</h2>
+          <p class="mui-section__lede">
+            Filter by graduation status, traits, or contracts. Every entry mirrors its published
+            <code>extra.milpa.capability</code> manifest and cites its exact house audit identifiers.
+          </p>
+        </div>
+        <div class="mui-page-header__actions">
+          <a class="mui-btn mui-btn--sm hq-mono" href="./index.json">index.json</a>
+          <a class="mui-btn mui-btn--sm hq-mono" href="./keys.json">keys.json</a>
+        </div>
+      </div>
+
+      <div class="hq-controls">
+        <div class="hq-controls__row">
+          <div class="mui-input-group mui-input-group--prefix mui-input-group--suffix hq-search-wrap">
+            <span class="mui-input-group__prefix" aria-hidden="true">
+              <svg class="hq-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <label class="mui-sr-only" for="catalogSearch">Search capabilities</label>
+            <input type="search" id="catalogSearch" class="mui-input" placeholder="Search packages and capabilities" autocomplete="off" spellcheck="false">
+            <span class="mui-input-group__suffix" aria-hidden="true"><kbd class="mui-kbd">/</kbd></span>
+          </div>
+
+          <div class="mui-tabs mui-tabs--pill" role="tablist" aria-label="Filter by graduation status" id="statusTablist">
+            <button type="button" class="mui-tabs__tab" role="tab" id="tab-all" aria-controls="catalogPanel" aria-selected="true" tabindex="0" data-status="all">
+              All <span class="mui-badge mui-badge--sm" id="countAll">0</span>
+            </button>
+            <button type="button" class="mui-tabs__tab" role="tab" id="tab-graduated" aria-controls="catalogPanel" aria-selected="false" tabindex="-1" data-status="graduated">
+              Graduated <span class="mui-badge mui-badge--sm" id="countGraduated">0</span>
+            </button>
+            <button type="button" class="mui-tabs__tab" role="tab" id="tab-ungraduated" aria-controls="catalogPanel" aria-selected="false" tabindex="-1" data-status="ungraduated">
+              Ungraduated <span class="mui-badge mui-badge--sm" id="countUngraduated">0</span>
+            </button>
+          </div>
+
+          <div class="mui-select-wrap hq-kind-wrap" id="kindFilterWrap" hidden>
+            <label class="mui-sr-only" for="kindFilter">Filter by entry kind</label>
+            <select id="kindFilter" class="mui-select mui-select--sm"></select>
+          </div>
+        </div>
+
+        <div class="hq-chips-row" id="traitChipsWrap" hidden>
+          <span class="hq-chips-label">Filter:</span>
+          <div class="mui-cluster mui-cluster--sm" id="traitChips" role="group" aria-label="Capability traits and domains"></div>
+        </div>
+
+        <div class="hq-count-row">
+          <p class="mui-filter-bar__count" id="resultCount" role="status" aria-live="polite">Loading catalog…</p>
+          <button type="button" class="mui-btn mui-btn--ghost mui-btn--sm" id="resetFiltersBtn" hidden>Reset filters</button>
+        </div>
+      </div>
+
+      <!-- Single tabpanel controlled by status tabs -->
+      <div class="mui-tabs__panel hq-catalog-panel" id="catalogPanel" role="tabpanel" aria-labelledby="tab-all">
+        <div class="mui-grid hq-cards" id="catalogGrid" aria-busy="true">
+          <div class="mui-card hq-skeleton-card" aria-hidden="true">
+            <span class="mui-skeleton mui-skeleton--text" style="width:45%"></span>
+            <span class="mui-skeleton mui-skeleton--text" style="width:85%"></span>
+            <span class="mui-skeleton mui-skeleton--text" style="width:70%"></span>
+            <span class="mui-skeleton mui-skeleton--block" style="height:2.25rem"></span>
+          </div>
+          <div class="mui-card hq-skeleton-card" aria-hidden="true">
+            <span class="mui-skeleton mui-skeleton--text" style="width:50%"></span>
+            <span class="mui-skeleton mui-skeleton--text" style="width:90%"></span>
+            <span class="mui-skeleton mui-skeleton--text" style="width:65%"></span>
+            <span class="mui-skeleton mui-skeleton--block" style="height:2.25rem"></span>
+          </div>
+          <div class="mui-card hq-skeleton-card" aria-hidden="true">
+            <span class="mui-skeleton mui-skeleton--text" style="width:40%"></span>
+            <span class="mui-skeleton mui-skeleton--text" style="width:80%"></span>
+            <span class="mui-skeleton mui-skeleton--text" style="width:75%"></span>
+            <span class="mui-skeleton mui-skeleton--block" style="height:2.25rem"></span>
+          </div>
+        </div>
+
+        <div class="mui-empty" id="catalogEmpty" hidden>
+          <div class="mui-empty__icon" aria-hidden="true">◇</div>
+          <h3 class="mui-empty__title" id="emptyTitle">No capabilities match your filters</h3>
+          <p class="mui-empty__desc" id="emptyDesc">Try clearing the search query or removing active filter chips.</p>
+          <div class="mui-empty__actions">
+            <button type="button" class="mui-btn mui-btn--primary mui-btn--sm" id="emptyResetBtn">Clear all filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT THIS INDEX CANNOT SAY & INVISIBLE ============ -->
+  <section class="mui-section mui-section--tight" id="cannot-say" aria-labelledby="cannotSayHeading">
+    <div class="mui-container">
+      <p class="mui-section__kicker">epistemic limits · honesty under signature</p>
+      <h2 class="mui-section__title" id="cannotSayHeading">What this index cannot say</h2>
+      <p class="mui-section__lede">
+        A signed document turns silence into a claim. Everything the index builder could not prove —
+        install-time declarations, unreadable release histories, or unchecked registries — is named explicitly below.
+      </p>
+
+      <div class="hq-honesty-grid" id="cannotSayGrid"></div>
+      <div class="hq-invisible-box" id="invisibleHost"></div>
+    </div>
+  </section>
 </main>
+
+<!-- ============ CAPABILITY DETAIL DRAWER ============ -->
+<dialog class="mui-drawer hq-detail-drawer" id="detailDrawer" aria-labelledby="detailTitle">
+  <header class="mui-drawer__header">
+    <div class="hq-detail-header-text">
+      <div class="hq-cap-card__badges" id="detailBadges"></div>
+      <h2 class="mui-drawer__title" id="detailTitle">Capability</h2>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="mui-btn mui-btn--ghost mui-btn--icon mui-btn--sm" aria-label="Close capability inspector">
+        <span aria-hidden="true">✕</span>
+      </button>
+    </form>
+  </header>
+  <div class="mui-drawer__body" id="detailBody"></div>
+  <footer class="mui-drawer__footer" id="detailFooter">
+    <form method="dialog">
+      <button type="submit" class="mui-btn">Close</button>
+    </form>
+  </footer>
+</dialog>
+
+<!-- Toast viewport for clipboard feedback -->
+<div class="mui-toast-viewport" id="toastViewport" aria-live="polite" aria-atomic="true"></div>
 
 <!-- ============ FOOTER ============ -->
 <footer class="mui-footer">
   <div class="mui-footer__grid">
     <div class="mui-footer__brand">
-      <span style="display:inline-flex; align-items:center; gap:var(--space-2)">
+      <span class="hq-footer-brand-row">
         <svg class="ld-plot" aria-hidden="true" width="16" height="16" viewBox="0 0 60 60">
           <g fill="var(--oro-300)">
             <rect x="0" y="0" width="10" height="10" rx="2.5"/><rect x="50" y="0" width="10" height="10" rx="2.5"/>
@@ -197,10 +858,11 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
             <rect x="0" y="50" width="10" height="10" rx="2.5"/><rect x="50" y="50" width="10" height="10" rx="2.5"/>
           </g>
         </svg>
-        <svg class="wm" style="height:1rem" viewBox="0 0 2406.90 900.00" role="img" aria-label="milpa"><use href="#wm-milpa"/></svg>
+        <svg class="wm hq-footer-wm" viewBox="0 0 2406.90 900.00" role="img" aria-label="milpa"><use href="#wm-milpa"/></svg>
       </span>
       <p class="mui-footer__mantra" lang="es">Siembra módulos, cosecha aplicaciones.</p>
     </div>
+
     <nav aria-labelledby="ft-eco">
       <p class="mui-footer__heading" id="ft-eco">Ecosystem</p>
       <ul class="mui-footer__links">
@@ -211,39 +873,1209 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
         <li><a href="https://packagist.org/packages/milpa/">Packagist — the whole milpa/ vendor, published</a></li>
       </ul>
     </nav>
+
+    <nav aria-labelledby="ft-reg">
+      <p class="mui-footer__heading" id="ft-reg">Registry feeds</p>
+      <ul class="mui-footer__links">
+        <li><a href="./index.json" class="hq-mono">index.json — milpahq/index@1</a></li>
+        <li><a href="./keys.json" class="hq-mono">keys.json — milpahq/keys@1</a></li>
+        <li><a href="#verification">Client-side Ed25519 verifier</a></li>
+        <li><a href="#cannot-say">What this index cannot say</a></li>
+      </ul>
+    </nav>
   </div>
   <div class="mui-footer__legal">
-    <p>© 2026 Milpa · created by Rodrigo Vicente · with <a href="https://teamx.agency" style="color:inherit">TeamX Agency</a> · Apache-2.0</p>
+    <p>© 2026 Milpa · created by Rodrigo Vicente · with <a href="https://teamx.agency">TeamX Agency</a> · Apache-2.0</p>
   </div>
 </footer>
 
-<script>
-/* ---------- tema ---------- */
-const root = document.documentElement, btn = document.getElementById('themeBtn');
-const setTheme = (t) => { root.dataset.theme = t; btn.textContent = t === 'dark' ? '◐ dark' : '◐ light'; localStorage.setItem('milpa-theme', t); };
-setTheme(localStorage.getItem('milpa-theme') || 'dark');
-btn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+<script type="module">
+import { fetchAndVerifyIndex, verifyIndex } from './verifier.js';
 
-/* ---------- la troje: parcela 10×7, determinista (cero azar) ----------
-   Sembrado = patrón fijo por índice (i*7 % 11 < 4): ~1/3 de la troje tiene
-   grano; el resto son slots que esperan. Decorativo (aria-hidden); las
-   animaciones (breathe/sprout) viven en CSS tras prefers-reduced-motion. */
-(() => {
-  const COLS = 10, ROWS = 7, CELL = 10, GAP = 2.5;
-  const svg = document.getElementById('troje');
-  let out = '';
-  for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS; c++) {
-      const i = r * COLS + c;
-      const sown = (i * 7) % 11 < 4;
-      out += `<rect class="${sown ? 'sown' : 'slot'}" style="--i:${(i * 5) % 21}" x="${c * (CELL + GAP)}" y="${r * (CELL + GAP)}" width="${CELL}" height="${CELL}" rx="2.5"/>`;
+/* ---------- Theme toggle (dark-first, persisted) ---------- */
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(theme) {
+  const next = theme === 'light' ? 'light' : 'dark';
+  root.dataset.theme = next;
+  themeBtn.textContent = next === 'dark' ? '◐ dark' : '◐ light';
+  themeBtn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
+  try { localStorage.setItem('milpa-theme', next); } catch {}
+}
+let savedTheme = 'dark';
+try { savedTheme = localStorage.getItem('milpa-theme') || 'dark'; } catch {}
+applyTheme(savedTheme);
+themeBtn.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+/* ---------- Mobile nav drawer ---------- */
+const mobileNavBtn = document.getElementById('mobileNavBtn');
+const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+if (mobileNavBtn && mobileNavDrawer) {
+  mobileNavBtn.addEventListener('click', () => {
+    mobileNavBtn.setAttribute('aria-expanded', 'true');
+    mobileNavDrawer.showModal();
+  });
+  mobileNavDrawer.addEventListener('close', () => {
+    mobileNavBtn.setAttribute('aria-expanded', 'false');
+    mobileNavBtn.focus();
+  });
+  mobileNavDrawer.addEventListener('click', (e) => {
+    if (e.target === mobileNavDrawer || e.target.closest('a')) {
+      mobileNavDrawer.close();
+    }
+  });
+}
+
+/* ---------- Safe DOM helpers (zero innerHTML for untrusted data) ---------- */
+const PACKAGE_NAME_RE = /^(?!.*\.\.)[a-z0-9](?:[a-z0-9_.-]*[a-z0-9])?\/[a-z0-9](?:[a-z0-9_.-]*[a-z0-9])?$/i;
+const CAPABILITY_ID_RE = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/i;
+
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, val] of Object.entries(props)) {
+    if (val === undefined || val === null || val === false) continue;
+    if (key === 'className') node.className = val;
+    else if (key === 'text') node.textContent = String(val);
+    else if (key === 'dataset' && typeof val === 'object') {
+      for (const [dk, dv] of Object.entries(val)) node.dataset[dk] = String(dv);
+    } else if (key.startsWith('on') && typeof val === 'function') {
+      node.addEventListener(key.slice(2).toLowerCase(), val);
+    } else if (val === true) {
+      node.setAttribute(key, '');
+    } else {
+      node.setAttribute(key, String(val));
     }
   }
-  svg.innerHTML = out;
-})();
+  for (const child of children.flat()) {
+    if (child === undefined || child === null || child === false) continue;
+    node.append(typeof child === 'string' || typeof child === 'number' ? document.createTextNode(String(child)) : child);
+  }
+  return node;
+}
+
+function safeHttpUrl(raw) {
+  if (typeof raw !== 'string' || raw.trim() === '') return null;
+  try {
+    const parsed = new URL(raw.trim());
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+    if (parsed.username || parsed.password) return null;
+    return parsed.href;
+  } catch {
+    return null;
+  }
+}
+
+function repoBrowseUrl(raw) {
+  const safe = safeHttpUrl(raw);
+  if (!safe) return null;
+  return safe.endsWith('.git') ? safe.slice(0, -4) : safe;
+}
+
+function packagistUrl(pkg) {
+  if (typeof pkg !== 'string' || !PACKAGE_NAME_RE.test(pkg)) return null;
+  return `https://packagist.org/packages/${pkg}`;
+}
+
+function formatUtcShort(iso) {
+  if (typeof iso !== 'string') return '—';
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return iso;
+  const d = new Date(ms);
+  const yyyy = d.getUTCFullYear();
+  const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(d.getUTCDate()).padStart(2, '0');
+  const hh = String(d.getUTCHours()).padStart(2, '0');
+  const mi = String(d.getUTCMinutes()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd} ${hh}:${mi}Z`;
+}
+
+function installCommandFor(entry) {
+  // Signatures authenticate metadata. A shell argument still needs its own grammar.
+  const capId = entry?.capability?.id;
+  if (state.verification?.state !== 'verified' || !packagistUrl(entry?.package) ||
+      typeof capId !== 'string' || !CAPABILITY_ID_RE.test(capId)) return null;
+  return `php bin/coa capabilities:enable ${capId} --sign`;
+}
+
+/* ---------- Clipboard + Toast feedback ---------- */
+const toastViewport = document.getElementById('toastViewport');
+let toastTimer = null;
+
+function showToast(title, desc, tone = 'success') {
+  toastViewport.replaceChildren();
+  const toast = el(
+    'div',
+    { className: `mui-toast mui-toast--${tone}`, role: 'status' },
+    el('p', { className: 'mui-toast__title', text: title }),
+    desc ? el('p', { className: 'mui-toast__desc hq-mono', text: desc }) : null
+  );
+  toastViewport.append(toast);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.remove(), 2600);
+}
+
+async function copyText(text, label = 'Copied to clipboard') {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = el('textarea', { value: text, readonly: true });
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.append(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    showToast(label, text, 'success');
+    return true;
+  } catch {
+    showToast('Copy failed', 'Select and copy the command manually.', 'warning');
+    return false;
+  }
+}
+
+document.getElementById('copyQuickstartBtn')?.addEventListener('click', () => {
+  const commands = [
+    'composer create-project milpa/framework my-app',
+    'cd my-app',
+    'php bin/coa capabilities',
+    'php bin/coa capabilities:enable admin --sign',
+    'php bin/coa capabilities:refresh',
+  ].join('\n');
+  copyText(commands, 'Quickstart commands copied');
+});
+
+/* ---------- Application state ---------- */
+const state = {
+  document: null,
+  keysDocument: null,
+  verification: null,
+  entries: [],
+  cannotSay: [],
+  invisible: [],
+  search: '',
+  statusFilter: 'all', // 'all' | 'graduated' | 'ungraduated'
+  kindFilter: 'all',
+  activeTraits: new Set(),
+  traitDefs: [],
+  lastDrawerTrigger: null,
+};
+
+/* ---------- Verification UI rendering ---------- */
+const verifyStatusPill = document.getElementById('verifyStatusPill');
+const verifyInspector = document.getElementById('verifyInspector');
+const verifyAlertHost = document.getElementById('verifyAlertHost');
+const verifySummaryText = document.getElementById('verifySummaryText');
+const verifySummaryMeta = document.getElementById('verifySummaryMeta');
+const verifyKv = document.getElementById('verifyKv');
+const pinVerifyForm = document.getElementById('pinVerifyForm');
+const pinnedKeyInput = document.getElementById('pinnedKeyInput');
+const pinnedKeyIdInput = document.getElementById('pinnedKeyIdInput');
+const pinVerifyResult = document.getElementById('pinVerifyResult');
+const pinResetBtn = document.getElementById('pinResetBtn');
+
+verifyStatusPill.addEventListener('click', () => {
+  verifyInspector.open = !verifyInspector.open;
+  verifyStatusPill.setAttribute('aria-expanded', String(verifyInspector.open));
+  verifyInspector.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+verifyInspector.addEventListener('toggle', () => {
+  verifyStatusPill.setAttribute('aria-expanded', String(verifyInspector.open));
+});
+
+function kvRow(label, valueNode) {
+  return el(
+    'div',
+    { className: 'mui-kv__row' },
+    el('dt', { className: 'mui-kv__label', text: label }),
+    el('dd', { className: 'mui-kv__value' }, valueNode)
+  );
+}
+
+function renderVerification(verdict) {
+  state.verification = verdict;
+  verifyAlertHost.replaceChildren();
+  verifyKv.replaceChildren();
+
+  verifyStatusPill.className = 'mui-badge mui-badge--dot hq-verify-pill';
+  verifyStatusPill.dataset.verifyState = verdict.state;
+
+  if (verdict.state === 'verified') {
+    verifyStatusPill.classList.add('mui-badge--success');
+    verifyStatusPill.textContent = `Verified · Ed25519 · ${verdict.keyId}`;
+    verifySummaryText.textContent = `Ed25519 signature verified in-browser (${verdict.keySource === 'pinned' ? 'pinned key' : 'keys.json'})`;
+    verifySummaryMeta.textContent = verdict.keyId;
+  } else if (verdict.state === 'unsigned') {
+    verifyStatusPill.classList.add('mui-badge--warning');
+    verifyStatusPill.textContent = 'Unsigned · no signature';
+    verifySummaryText.textContent = 'Unsigned index — inspect canonical payload digest';
+    verifySummaryMeta.textContent = 'no signature';
+
+    verifyAlertHost.append(
+      el(
+        'div',
+        { className: 'mui-alert mui-alert--warning', role: 'status', dataset: { verifyAlert: 'unsigned' } },
+        el('span', { className: 'mui-alert__icon', 'aria-hidden': 'true', text: '!' }),
+        el(
+          'div',
+          { className: 'mui-alert__content' },
+          el('p', { className: 'mui-alert__title', text: 'Unsigned index (no cryptographic provenance claimed)' }),
+          el('p', { className: 'mui-alert__desc', text: `${verdict.message} Package install commands are hidden.` })
+        )
+      )
+    );
+  } else {
+    verifyStatusPill.classList.add('mui-badge--danger');
+    verifyStatusPill.textContent = `Verification failed · ${verdict.reason || 'invalid'}`;
+    verifySummaryText.textContent = 'Verification failed — inspect diagnostic details';
+    verifySummaryMeta.textContent = verdict.reason || 'failed';
+
+    verifyAlertHost.append(
+      el(
+        'div',
+        { className: 'mui-alert mui-alert--danger', role: 'alert', dataset: { verifyAlert: 'failed' } },
+        el('span', { className: 'mui-alert__icon', 'aria-hidden': 'true', text: '✕' }),
+        el(
+          'div',
+          { className: 'mui-alert__content' },
+          el('p', { className: 'mui-alert__title', text: `Signature verification failed (${verdict.reason || 'error'})` }),
+          el('p', { className: 'mui-alert__desc', text: verdict.message })
+        )
+      )
+    );
+  }
+
+  verifyKv.append(
+    kvRow('Verification state', el('span', { className: 'hq-mono', text: `${verdict.state} (${verdict.reason})` })),
+    kvRow('Algorithm', el('span', { className: 'hq-mono', text: verdict.alg ? `${verdict.alg} over RFC 8785 JCS` : 'none' }))
+  );
+
+  if (verdict.keyId) {
+    verifyKv.append(kvRow('Signing key ID', el('span', { className: 'hq-mono', text: verdict.keyId })));
+  }
+
+  if (verdict.publicKeyFingerprint) {
+    verifyKv.append(
+      kvRow(
+        'Public key fingerprint',
+        el('span', { className: 'hq-hash', text: `${verdict.publicKeyFingerprint} (${verdict.publicKeySha256})` })
+      )
+    );
+  }
+
+  if (verdict.publicKeyBase64) {
+    verifyKv.append(
+      kvRow(
+        'Public key (base64)',
+        el(
+          'div',
+          { className: 'hq-hash-row' },
+          el('code', { className: 'hq-hash', text: verdict.publicKeyBase64 }),
+          verdict.state === 'verified' ? el('button', {
+            type: 'button',
+            className: 'mui-btn mui-btn--ghost mui-btn--sm',
+            text: 'Copy key',
+            onClick: () => copyText(verdict.publicKeyBase64, 'Public key copied'),
+          }) : null
+        )
+      )
+    );
+  }
+
+  if (verdict.keyMeta) {
+    const windowStr = [
+      verdict.keyMeta.status ? `status: ${verdict.keyMeta.status}` : null,
+      verdict.keyMeta.validFrom ? `from: ${verdict.keyMeta.validFrom}` : null,
+      verdict.keyMeta.validUntil ? `until: ${verdict.keyMeta.validUntil}` : 'until: open-ended',
+    ].filter(Boolean).join(' · ');
+    verifyKv.append(kvRow('Key window', el('span', { className: 'hq-mono', text: windowStr })));
+  }
+
+  if (verdict.payloadSha256) {
+    verifyKv.append(
+      kvRow(
+        'Canonical payload SHA-256',
+        el('span', { className: 'hq-hash', text: `${verdict.payloadSha256} (${verdict.canonicalBytesLength} bytes)` })
+      )
+    );
+  }
+}
+
+pinVerifyForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!state.document) return;
+  const pub = pinnedKeyInput.value.trim();
+  const expectedKeyId = pinnedKeyIdInput.value.trim() || undefined;
+  pinVerifyResult.replaceChildren();
+  if (!pub) {
+    pinVerifyResult.append(el('span', { className: 'mui-field__error', text: 'Enter a 32-byte base64 Ed25519 public key to check.' }));
+    return;
+  }
+  const pinnedVerdict = await verifyIndex(state.document, state.keysDocument, {
+    pinnedPublicKey: pub,
+    expectedKeyId,
+  });
+  pinResetBtn.hidden = false;
+  const tone = pinnedVerdict.state === 'verified' ? 'success' : pinnedVerdict.state === 'unsigned' ? 'warning' : 'danger';
+  pinVerifyResult.append(
+    el(
+      'div',
+      { className: `mui-alert mui-alert--${tone}`, role: tone === 'danger' ? 'alert' : 'status' },
+      el('div', { className: 'mui-alert__content' },
+        el('p', { className: 'mui-alert__title', text: pinnedVerdict.state === 'verified' ? 'Pinned key match' : `Pinned key check: ${pinnedVerdict.state} (${pinnedVerdict.reason})` }),
+        el('p', { className: 'mui-alert__desc', text: pinnedVerdict.message })
+      )
+    )
+  );
+});
+
+pinResetBtn.addEventListener('click', () => {
+  pinnedKeyInput.value = '';
+  pinnedKeyIdInput.value = '';
+  pinVerifyResult.replaceChildren();
+  pinResetBtn.hidden = true;
+});
+
+/* ---------- Dynamic trait & domain filters ---------- */
+// Mirrored manifests may contain unfamiliar shapes. Keep the signed document intact for pin checks.
+function strings(value) {
+  return Array.isArray(value) ? value.filter((item) => typeof item === 'string') : [];
+}
+
+function buildTraitDefs(entries) {
+  const defs = [];
+  const hasCli = (e) => strings(e.capability?.unlocks).some((u) => u.includes('bin/coa'));
+  const hasDev = entries.some((e) => e.capability?.dev === true);
+  const hasPlugins = entries.some((e) => Array.isArray(e.capability?.plugins) && e.capability.plugins.length > 0);
+  const hasScopes = entries.some((e) => Array.isArray(e.capability?.operator_scopes) && e.capability.operator_scopes.length > 0);
+
+  if (entries.some(hasCli)) {
+    defs.push({
+      id: 'trait:cli',
+      label: 'CLI commands',
+      match: hasCli,
+    });
+  }
+  if (hasDev) {
+    defs.push({
+      id: 'trait:dev',
+      label: 'Dev packages',
+      match: (e) => e.capability?.dev === true,
+    });
+  }
+  if (hasPlugins) {
+    defs.push({
+      id: 'trait:plugins',
+      label: 'Plugins',
+      match: (e) => Array.isArray(e.capability?.plugins) && e.capability.plugins.length > 0,
+    });
+  }
+  if (hasScopes) {
+    defs.push({
+      id: 'trait:scopes',
+      label: 'Operator scopes',
+      match: (e) => Array.isArray(e.capability?.operator_scopes) && e.capability.operator_scopes.length > 0,
+    });
+  }
+
+  // Extract top capability domains from `provides` prefixes (with >= 2 entries)
+  const domainCounts = new Map();
+  for (const e of entries) {
+    const domains = new Set();
+    for (const p of strings(e.capability?.provides)) {
+      const prefix = p.split(/[.-]/)[0];
+      if (prefix && prefix.length >= 3) domains.add(prefix);
+    }
+    for (const d of domains) domainCounts.set(d, (domainCounts.get(d) || 0) + 1);
+  }
+  const topDomains = [...domainCounts.entries()]
+    .filter(([, count]) => count >= 2)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 6);
+
+  for (const [domain] of topDomains) {
+    defs.push({
+      id: `domain:${domain}`,
+      label: domain,
+      match: (e) => strings(e.capability?.provides).some((p) => p.split(/[.-]/)[0] === domain),
+    });
+  }
+
+  return defs;
+}
+
+const traitChipsWrap = document.getElementById('traitChipsWrap');
+const traitChips = document.getElementById('traitChips');
+
+function renderTraitChips() {
+  traitChips.replaceChildren();
+  if (state.traitDefs.length === 0) {
+    traitChipsWrap.hidden = true;
+    return;
+  }
+  traitChipsWrap.hidden = false;
+  for (const def of state.traitDefs) {
+    const active = state.activeTraits.has(def.id);
+    const btn = el('button', {
+      type: 'button',
+      className: 'mui-chip hq-chip-sm',
+      'aria-pressed': active ? 'true' : 'false',
+      text: def.label,
+      onClick: () => {
+        if (state.activeTraits.has(def.id)) state.activeTraits.delete(def.id);
+        else state.activeTraits.add(def.id);
+        renderTraitChips();
+        renderCatalog();
+      },
+    });
+    traitChips.append(btn);
+  }
+}
+
+/* ---------- Tabs (ARIA single-tabpanel pattern + keyboard roving tabindex) ---------- */
+const statusTablist = document.getElementById('statusTablist');
+const statusTabs = [...statusTablist.querySelectorAll('[role="tab"]')];
+const catalogPanel = document.getElementById('catalogPanel');
+
+function activateStatusTab(tab, moveFocus = false) {
+  state.statusFilter = tab.dataset.status || 'all';
+  for (const t of statusTabs) {
+    const selected = t === tab;
+    t.setAttribute('aria-selected', String(selected));
+    t.tabIndex = selected ? 0 : -1;
+  }
+  catalogPanel.setAttribute('aria-labelledby', tab.id);
+  if (moveFocus) tab.focus();
+  renderCatalog();
+}
+
+for (const tab of statusTabs) {
+  tab.addEventListener('click', () => activateStatusTab(tab, false));
+}
+
+statusTablist.addEventListener('keydown', (e) => {
+  const idx = statusTabs.indexOf(document.activeElement);
+  if (idx === -1) return;
+  let nextIdx = null;
+  if (e.key === 'ArrowRight') nextIdx = (idx + 1) % statusTabs.length;
+  else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + statusTabs.length) % statusTabs.length;
+  else if (e.key === 'Home') nextIdx = 0;
+  else if (e.key === 'End') nextIdx = statusTabs.length - 1;
+  if (nextIdx !== null) {
+    e.preventDefault();
+    activateStatusTab(statusTabs[nextIdx], true);
+  }
+});
+
+/* ---------- Search, kind selector, reset ---------- */
+const catalogSearch = document.getElementById('catalogSearch');
+const kindFilterWrap = document.getElementById('kindFilterWrap');
+const kindFilter = document.getElementById('kindFilter');
+const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+const emptyResetBtn = document.getElementById('emptyResetBtn');
+
+catalogSearch.addEventListener('input', () => {
+  state.search = catalogSearch.value.trim();
+  renderCatalog();
+});
+
+catalogSearch.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && catalogSearch.value) {
+    catalogSearch.value = '';
+    state.search = '';
+    renderCatalog();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = document.activeElement?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable) return;
+  if (document.querySelector('dialog[open]')) return;
+  e.preventDefault();
+  catalogSearch.focus();
+});
+
+kindFilter.addEventListener('change', () => {
+  state.kindFilter = kindFilter.value;
+  renderCatalog();
+});
+
+function resetAllFilters() {
+  state.search = '';
+  catalogSearch.value = '';
+  state.kindFilter = 'all';
+  if (kindFilter.options.length > 0) kindFilter.value = 'all';
+  state.activeTraits.clear();
+  renderTraitChips();
+  activateStatusTab(statusTabs[0], false);
+}
+
+resetFiltersBtn.addEventListener('click', resetAllFilters);
+emptyResetBtn.addEventListener('click', resetAllFilters);
+
+/* ---------- Filtering & search matching ---------- */
+function entrySearchHaystack(entry) {
+  const cap = entry.capability || {};
+  const parts = [
+    entry.package,
+    entry.kind,
+    cap.id,
+    cap.title,
+    cap.briefing,
+    ...strings(cap.unlocks),
+    ...strings(cap.provides),
+    ...Object.keys(cap.contracts || {}),
+    ...Object.values(cap.contracts || {}),
+    ...strings(cap.plugins),
+    ...strings(cap.operations),
+    ...strings(cap.operator_scopes),
+    ...strings(cap.phpstan_extensions),
+    ...strings(entry.evidence),
+    entry.provenance?.publisher,
+  ];
+  return strings(parts).join('\n').toLowerCase();
+}
+
+function getFilteredEntries() {
+  const query = state.search.toLowerCase();
+  const terms = query ? query.split(/\s+/).filter(Boolean) : [];
+
+  return state.entries.filter((entry) => {
+    const graduated = Boolean(entry.versions?.graduated);
+    if (state.statusFilter === 'graduated' && !graduated) return false;
+    if (state.statusFilter === 'ungraduated' && graduated) return false;
+    if (state.kindFilter !== 'all' && entry.kind !== state.kindFilter) return false;
+
+    for (const traitId of state.activeTraits) {
+      const def = state.traitDefs.find((d) => d.id === traitId);
+      if (def && !def.match(entry)) return false;
+    }
+
+    if (terms.length > 0) {
+      const hay = entry._haystack;
+      for (const term of terms) {
+        if (!hay.includes(term)) return false;
+      }
+    }
+    return true;
+  });
+}
+
+/* ---------- Capability Card & Grid Rendering ---------- */
+const catalogGrid = document.getElementById('catalogGrid');
+const catalogEmpty = document.getElementById('catalogEmpty');
+const resultCount = document.getElementById('resultCount');
+
+function renderCapabilityCard(entry) {
+  const cap = entry.capability || {};
+  const pkg = entry.package || '';
+  const capId = cap.id || '';
+  const latest = entry.versions?.latest || '—';
+  const graduated = entry.versions?.graduated || null;
+  const publisher = entry.provenance?.publisher || '';
+  const repoUrl = repoBrowseUrl(entry.provenance?.repository);
+  const evidence = strings(entry.evidence);
+  const provides = strings(cap.provides);
+  const unlocks = strings(cap.unlocks);
+  const cmd = installCommandFor(entry);
+
+  const badgeNodes = [
+    el('span', { className: 'mui-badge mui-badge--sm', text: latest }),
+    graduated
+      ? el('span', {
+          className: 'mui-badge mui-badge--success mui-badge--sm',
+          text: graduated === latest ? 'graduated' : `graduated ${graduated}`,
+        })
+      : el('span', { className: 'mui-badge mui-badge--warning mui-badge--sm', text: 'ungraduated' }),
+  ];
+
+  const idRow = el(
+    'div',
+    { className: 'hq-cap-card__idrow' },
+    el(
+      'div',
+      { className: 'hq-cap-card__badges' },
+      el('span', { className: 'hq-cap-card__pkg', text: pkg }),
+      capId && capId !== pkg.split('/')[1]
+        ? el('span', { className: 'mui-badge mui-badge--accent mui-badge--sm', text: capId })
+        : null,
+      cap.dev === true ? el('span', { className: 'mui-badge mui-badge--info mui-badge--sm', text: 'dev' }) : null
+    ),
+    el('div', { className: 'hq-cap-card__badges' }, badgeNodes)
+  );
+
+  const provItems = [
+    el('span', { text: publisher ? `publisher: ${publisher}` : 'publisher: unasserted' }),
+  ];
+  if (repoUrl) {
+    provItems.push(
+      el('a', {
+        href: repoUrl,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        text: 'GitHub ↗',
+        'aria-label': `Open ${pkg} repository on GitHub`,
+      })
+    );
+  }
+  const pkUrl = packagistUrl(pkg);
+  if (pkUrl) {
+    provItems.push(
+      el('a', {
+        href: pkUrl,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        text: 'Packagist ↗',
+        'aria-label': `Open ${pkg} on Packagist`,
+      })
+    );
+  }
+
+  const evidenceNode = el(
+    'div',
+    { className: 'hq-cap-card__group' },
+    el('span', { className: 'hq-micro-label', text: 'Audit evidence' }),
+    evidence.length > 0
+      ? el(
+          'div',
+          { className: 'hq-token-list' },
+          evidence.map((ev) =>
+            el('span', {
+              className: 'mui-badge mui-badge--sm hq-evidence-id',
+              title: 'House audit citation identifier (immutable ledger reference, not a public URL)',
+              text: ev,
+            })
+          )
+        )
+      : el(
+          'span',
+          { className: 'hq-evidence-none' },
+          'No house citation · ',
+          el('a', { href: '#cannot-say', text: 'see cannotSay' })
+        )
+  );
+
+  const unlocksPreview = unlocks.slice(0, 3);
+  const unlocksExtra = unlocks.length - unlocksPreview.length;
+  const unlocksNode =
+    unlocks.length > 0
+      ? el(
+          'div',
+          { className: 'hq-cap-card__group' },
+          el('span', { className: 'hq-micro-label', text: 'Unlocks' }),
+          el(
+            'div',
+            { className: 'hq-token-list' },
+            unlocksPreview.map((u) => el('span', { className: 'hq-unlock-pill', title: u, text: u })),
+            unlocksExtra > 0 ? el('span', { className: 'mui-badge mui-badge--sm', text: `+${unlocksExtra} more` }) : null
+          )
+        )
+      : null;
+
+  const providesNode =
+    provides.length > 0
+      ? el(
+          'div',
+          { className: 'hq-cap-card__group' },
+          el('span', { className: 'hq-micro-label', text: 'Provides' }),
+          el(
+            'div',
+            { className: 'hq-token-list' },
+            provides.map((p) => el('span', { className: 'mui-badge mui-badge--secondary mui-badge--sm', text: p }))
+          )
+        )
+      : null;
+
+  const copyBtn = el('button', {
+    type: 'button',
+    className: 'mui-btn mui-btn--ghost mui-btn--sm',
+    text: 'Copy',
+    'aria-label': `Copy install command for ${pkg}`,
+    onClick: async () => {
+      const ok = await copyText(cmd, `Copied enable command for ${capId}`);
+      if (ok) {
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+      }
+    },
+  });
+
+  const cmdBar = el(
+    'div',
+    { className: 'hq-cap-card__cmd' },
+    el('code', { text: cmd }),
+    copyBtn
+  );
+
+  const inspectBtn = el('button', {
+    type: 'button',
+    className: 'mui-btn mui-btn--subtle mui-btn--sm',
+    text: 'Inspect',
+    'aria-label': `Inspect ${pkg} capability details`,
+    onClick: (e) => openDetailDrawer(entry, e.currentTarget),
+  });
+
+  return el(
+    'article',
+    { className: 'mui-card hq-cap-card', dataset: { package: pkg, capabilityId: capId, graduated: String(Boolean(graduated)) } },
+    el('div', { className: 'hq-cap-card__head' }, idRow),
+    el(
+      'div',
+      { className: 'hq-cap-card__body' },
+      el('h3', { className: 'hq-cap-card__title', text: cap.title || pkg }),
+      el('div', { className: 'hq-cap-card__prov' }, provItems),
+      providesNode,
+      unlocksNode,
+      evidenceNode,
+      cmd ? cmdBar : null
+    ),
+    el(
+      'div',
+      { className: 'mui-card__footer hq-cap-card__footer' },
+      el('span', { className: 'hq-mono mui-badge mui-badge--sm', text: `id: ${capId}` }),
+      inspectBtn
+    )
+  );
+}
+
+function renderCatalog() {
+  if (!state.verification || state.verification.state === 'failed') return;
+  const filtered = getFilteredEntries();
+  const total = state.entries.length;
+  const hasFilters =
+    state.search.length > 0 ||
+    state.statusFilter !== 'all' ||
+    state.kindFilter !== 'all' ||
+    state.activeTraits.size > 0;
+
+  resetFiltersBtn.hidden = !hasFilters;
+  resultCount.textContent =
+    filtered.length === total
+      ? `Showing all ${total} capabilities`
+      : `Showing ${filtered.length} of ${total} capabilities`;
+
+  catalogGrid.removeAttribute('aria-busy');
+  catalogGrid.replaceChildren();
+
+  if (filtered.length === 0) {
+    catalogGrid.hidden = true;
+    catalogEmpty.hidden = false;
+    return;
+  }
+
+  catalogGrid.hidden = false;
+  catalogEmpty.hidden = true;
+  const frag = document.createDocumentFragment();
+  for (const entry of filtered) {
+    frag.append(renderCapabilityCard(entry));
+  }
+  catalogGrid.append(frag);
+}
+
+/* ---------- Detail Inspection Drawer (<dialog class="mui-drawer">) ---------- */
+const detailDrawer = document.getElementById('detailDrawer');
+const detailTitle = document.getElementById('detailTitle');
+const detailBadges = document.getElementById('detailBadges');
+const detailBody = document.getElementById('detailBody');
+const detailFooter = document.getElementById('detailFooter');
+
+detailDrawer.addEventListener('close', () => {
+  if (state.lastDrawerTrigger && typeof state.lastDrawerTrigger.focus === 'function') {
+    state.lastDrawerTrigger.focus();
+  }
+  state.lastDrawerTrigger = null;
+});
+
+detailDrawer.addEventListener('click', (e) => {
+  if (e.target === detailDrawer) {
+    detailDrawer.close();
+  }
+});
+
+function openDetailDrawer(entry, triggerEl = null) {
+  state.lastDrawerTrigger = triggerEl || document.activeElement;
+  const cap = entry.capability || {};
+  const pkg = entry.package || '';
+  const capId = cap.id || '';
+  const latest = entry.versions?.latest || '—';
+  const graduated = entry.versions?.graduated || null;
+  const publisher = entry.provenance?.publisher || '';
+  const repoRaw = entry.provenance?.repository || '';
+  const repoUrl = repoBrowseUrl(repoRaw);
+  const pkUrl = packagistUrl(pkg);
+  const contracts = cap.contracts && typeof cap.contracts === 'object' ? Object.entries(cap.contracts) : [];
+  const provides = strings(cap.provides);
+  const unlocks = strings(cap.unlocks);
+  const plugins = strings(cap.plugins);
+  const operations = strings(cap.operations);
+  const scopes = strings(cap.operator_scopes);
+  const phpstanExt = strings(cap.phpstan_extensions);
+  const evidence = strings(entry.evidence);
+  const pkgCannotSay = state.cannotSay.filter((c) => c.package === pkg);
+
+  detailBadges.replaceChildren(...[
+    el('span', { className: 'mui-badge mui-badge--sm', text: pkg }),
+    el('span', { className: 'mui-badge mui-badge--accent mui-badge--sm', text: `id: ${capId}` }),
+    el('span', { className: 'mui-badge mui-badge--sm', text: latest }),
+    graduated
+      ? el('span', { className: 'mui-badge mui-badge--success mui-badge--sm', text: `graduated ${graduated}` })
+      : el('span', { className: 'mui-badge mui-badge--warning mui-badge--sm', text: 'ungraduated' }),
+    cap.dev === true ? el('span', { className: 'mui-badge mui-badge--info mui-badge--sm', text: 'dev' }) : null
+  ].filter(Boolean));
+  detailTitle.textContent = cap.title || pkg;
+
+  const enableById = installCommandFor(entry);
+  const composerCmd = cap.dev === true ? `composer require --dev ${pkg}` : `composer require ${pkg}`;
+
+  const cmdBox = el(
+    'div',
+    { className: 'mui-terminal' },
+    el('div', { className: 'mui-terminal__bar' }, el('span', { className: 'hq-terminal-title', text: 'Install commands' })),
+    el(
+      'div',
+      { className: 'mui-terminal__body' },
+      el(
+        'div',
+        { className: 'hq-detail-cmd-row' },
+        el('code', { text: `$ ${enableById}` }),
+        el('button', {
+          type: 'button',
+          className: 'mui-btn mui-btn--ghost mui-btn--sm',
+          text: 'Copy',
+          onClick: () => copyText(enableById, 'Enable command copied'),
+        })
+      ),
+      el(
+        'div',
+        { className: 'hq-detail-cmd-row' },
+        el('code', { text: `$ ${composerCmd}` }),
+        el('button', {
+          type: 'button',
+          className: 'mui-btn mui-btn--ghost mui-btn--sm',
+          text: 'Copy',
+          onClick: () => copyText(composerCmd, 'Composer command copied'),
+        })
+      )
+    )
+  );
+
+  const metaKv = el(
+    'dl',
+    { className: 'mui-kv' },
+    kvRow('Package', el('span', { className: 'hq-mono', text: pkg })),
+    kvRow('Capability ID', el('span', { className: 'hq-mono', text: capId })),
+    kvRow('Kind', el('span', { className: 'hq-mono', text: entry.kind || 'capability' })),
+    kvRow('Latest stable', el('span', { className: 'hq-mono', text: latest })),
+    kvRow('Graduated release', el('span', { className: 'hq-mono', text: graduated || 'none claimed' })),
+    kvRow('Dev dependency', el('span', { className: 'hq-mono', text: cap.dev === true ? 'yes (--dev)' : 'no (runtime)' })),
+    kvRow('Publisher', el('span', { className: 'hq-mono', text: publisher || 'unasserted' })),
+    kvRow(
+      'Repository',
+      repoUrl
+        ? el('a', { className: 'hq-link hq-mono', href: repoUrl, target: '_blank', rel: 'noopener noreferrer', text: repoUrl })
+        : el('code', { className: 'hq-mono', text: repoRaw || '—' })
+    )
+  );
+
+  const sections = [
+    enableById ? el('section', { className: 'hq-detail-section' }, el('h3', { className: 'hq-detail-heading', text: 'Install' }), cmdBox) : null,
+    cap.briefing
+      ? el(
+          'section',
+          { className: 'hq-detail-section' },
+          el('h3', { className: 'hq-detail-heading', text: 'Briefing' }),
+          el('p', { className: 'hq-detail-briefing', text: cap.briefing })
+        )
+      : null,
+    el('section', { className: 'hq-detail-section' }, el('h3', { className: 'hq-detail-heading', text: 'Metadata & provenance' }), metaKv),
+  ];
+
+  if (provides.length > 0 || contracts.length > 0) {
+    const contractRows = contracts.map(([k, v]) => kvRow(k, el('span', { className: 'hq-mono', text: String(v) })));
+    sections.push(
+      el(
+        'section',
+        { className: 'hq-detail-section' },
+        el('h3', { className: 'hq-detail-heading', text: 'Provides & contracts' }),
+        provides.length > 0
+          ? el('div', { className: 'hq-token-list' }, provides.map((p) => el('span', { className: 'mui-badge mui-badge--secondary mui-badge--sm', text: p })))
+          : null,
+        contractRows.length > 0 ? el('dl', { className: 'mui-kv', style: 'margin-top:var(--space-2)' }, contractRows) : null
+      )
+    );
+  }
+
+  function listSection(title, items) {
+    if (!items || items.length === 0) return null;
+    return el(
+      'section',
+      { className: 'hq-detail-section' },
+      el('h3', { className: 'hq-detail-heading', text: `${title} (${items.length})` }),
+      el('ul', { className: 'hq-detail-list' }, items.map((item) => el('li', { text: String(item) })))
+    );
+  }
+
+  sections.push(
+    listSection('Unlocks', unlocks),
+    listSection('Plugins', plugins),
+    listSection('Operations', operations),
+    listSection('Operator scopes', scopes),
+    listSection('PHPStan extensions', phpstanExt)
+  );
+
+  // Audit evidence + package-specific cannotSay
+  const evidenceContent =
+    evidence.length > 0
+      ? [
+          el(
+            'div',
+            { className: 'hq-token-list' },
+            evidence.map((ev) => el('span', { className: 'mui-badge mui-badge--sm hq-evidence-id', text: ev }))
+          ),
+          el('p', {
+            className: 'hq-detail-note',
+            text: 'Audit identifiers reference immutable decisions and evidence records in the Milpa Greenhouse house ledger (not public web URLs).',
+          }),
+        ]
+      : [
+          el('p', {
+            className: 'hq-detail-note',
+            text: 'No house graduation evidence is cited for this package in this build.',
+          }),
+        ];
+
+  for (const note of pkgCannotSay) {
+    evidenceContent.push(
+      el(
+        'div',
+        { className: 'mui-alert mui-alert--warning', style: 'margin-top:var(--space-3)' },
+        el(
+          'div',
+          { className: 'mui-alert__content' },
+          el('p', { className: 'mui-alert__title hq-mono', text: `cannotSay · ${note.field}` }),
+          el('p', { className: 'mui-alert__desc', text: note.why })
+        )
+      )
+    );
+  }
+
+  sections.push(
+    el('section', { className: 'hq-detail-section' }, el('h3', { className: 'hq-detail-heading', text: 'House audit evidence' }), ...evidenceContent)
+  );
+
+  detailBody.replaceChildren(...sections.filter(Boolean));
+
+  detailFooter.replaceChildren(...[
+    pkUrl
+      ? el('a', { className: 'mui-btn mui-btn--sm', href: pkUrl, target: '_blank', rel: 'noopener noreferrer', text: 'Packagist ↗' })
+      : null,
+    repoUrl
+      ? el('a', { className: 'mui-btn mui-btn--sm', href: repoUrl, target: '_blank', rel: 'noopener noreferrer', text: 'GitHub ↗' })
+      : null,
+    el('form', { method: 'dialog' }, el('button', { type: 'submit', className: 'mui-btn mui-btn--primary mui-btn--sm', text: 'Close' }))
+  ].filter(Boolean));
+
+  detailDrawer.showModal();
+}
+
+/* ---------- Cannot Say & Invisible Section ---------- */
+const cannotSayGrid = document.getElementById('cannotSayGrid');
+const invisibleHost = document.getElementById('invisibleHost');
+
+function renderHonestySection(cannotSay, invisible) {
+  cannotSayGrid.replaceChildren();
+  invisibleHost.replaceChildren();
+
+  if (cannotSay.length === 0) {
+    cannotSayGrid.append(
+      el('div', { className: 'mui-card' }, el('div', { className: 'mui-card__body', text: 'No cannotSay items reported in this index.' }))
+    );
+  } else {
+    for (const item of cannotSay) {
+      const pkg = String(item.package || '*');
+      const matchingEntry = pkg !== '*' ? state.entries.find((e) => e.package === pkg) : null;
+      const pkgNode = matchingEntry
+        ? el('button', {
+            type: 'button',
+            className: 'hq-pkg-jump',
+            text: pkg,
+            onClick: (e) => openDetailDrawer(matchingEntry, e.currentTarget),
+          })
+        : el('span', { className: 'mui-badge mui-badge--sm', text: pkg === '*' ? 'scope: all packages (*)' : pkg });
+
+      cannotSayGrid.append(
+        el(
+          'article',
+          { className: 'mui-card mui-card--compact' },
+          el(
+            'div',
+            { className: 'mui-card__body' },
+            el(
+              'div',
+              { className: 'hq-cannotsay-card__meta' },
+              el('span', { className: 'mui-badge mui-badge--warning mui-badge--sm', text: String(item.field || 'unknown') }),
+              pkgNode
+            ),
+            el('p', { className: 'hq-cannotsay-card__why', text: String(item.why || '') })
+          )
+        )
+      );
+    }
+  }
+
+  if (Array.isArray(invisible) && invisible.length > 0) {
+    const tbody = el(
+      'tbody',
+      {},
+      invisible.map((inv) =>
+        el(
+          'tr',
+          {},
+          el('td', { className: 'mui-table__lead hq-mono', text: String(inv.package || '') }),
+          el('td', { className: 'hq-mono', text: String(inv.capability || '—') }),
+          el('td', { className: 'hq-mono', text: String(inv.publishedType || '—') }),
+          el('td', { text: String(inv.why || '') })
+        )
+      )
+    );
+    invisibleHost.append(
+      el(
+        'div',
+        { className: 'mui-stack mui-stack--sm' },
+        el(
+          'div',
+          { className: 'mui-alert mui-alert--warning', role: 'status' },
+          el('span', { className: 'mui-alert__icon', 'aria-hidden': 'true', text: '!' }),
+          el(
+            'div',
+            { className: 'mui-alert__content' },
+            el('p', { className: 'mui-alert__title', text: `${invisible.length} capability package(s) invisible to the Packagist type listing` }),
+            el('p', { className: 'mui-alert__desc', text: 'These packages publish extra.milpa.capability under a different Composer package type.' })
+          )
+        ),
+        el(
+          'div',
+          { className: 'mui-table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Invisible capability packages' },
+          el(
+            'table',
+            { className: 'mui-table mui-table--compact' },
+            el(
+              'thead',
+              {},
+              el('tr', {},
+                el('th', { text: 'Package' }),
+                el('th', { text: 'Capability ID' }),
+                el('th', { text: 'Published type' }),
+                el('th', { text: 'Why invisible' })
+              )
+            ),
+            tbody
+          )
+        )
+      )
+    );
+  } else {
+    invisibleHost.append(
+      el(
+        'div',
+        { className: 'mui-alert', role: 'note' },
+        el('span', { className: 'mui-alert__icon hq-mono', 'aria-hidden': 'true', text: '[]' }),
+        el(
+          'div',
+          { className: 'mui-alert__content' },
+          el('p', { className: 'mui-alert__title', text: 'invisible: 0 detected among checked packages' }),
+          el('p', {
+            className: 'mui-alert__desc',
+            text: 'Zero checked packages published a capability manifest under a non-milpa-capability Composer type. Because Packagist cannot be queried for unchecked packages, this empty list is bounded by the scope named in cannotSay above.',
+          })
+        )
+      )
+    );
+  }
+}
+
+/* ---------- Boot: fetch index.json & keys.json, verify, render ---------- */
+async function boot() {
+  const result = await fetchAndVerifyIndex({
+    indexUrl: './index.json',
+    keysUrl: './keys.json',
+  });
+
+  renderVerification(result.verification);
+  state.document = result.document;
+  state.keysDocument = result.keysDocument;
+
+  if (!result.ok || !result.document || result.verification.state === 'failed') {
+    catalogGrid.removeAttribute('aria-busy');
+    catalogGrid.replaceChildren();
+    catalogGrid.hidden = true;
+    catalogEmpty.hidden = false;
+    document.getElementById('emptyTitle').textContent = result.ok ? 'Catalog verification failed' : 'Could not load ./index.json';
+    document.getElementById('emptyDesc').textContent = result.verification.message;
+    emptyResetBtn.hidden = true;
+    pinVerifyForm.hidden = !result.document;
+    resultCount.textContent = 'Catalog unavailable';
+    return;
+  }
+
+  const doc = result.document;
+  state.entries = (Array.isArray(doc.entries) ? doc.entries : []).map((entry) => ({
+    ...entry,
+    _haystack: entrySearchHaystack(entry),
+  }));
+  state.cannotSay = Array.isArray(doc.cannotSay) ? doc.cannotSay : [];
+  state.invisible = Array.isArray(doc.invisible) ? doc.invisible : [];
+
+  // Hero & KPI strip
+  const schemaText = typeof doc.schema === 'string' ? doc.schema : 'milpahq/index@1';
+  document.getElementById('schemaKicker').textContent = `${schemaText} · ${result.verification.state === 'verified' ? 'signed' : 'unsigned'} capability catalog`;
+
+  const total = state.entries.length;
+  const gradCount = state.entries.filter((e) => Boolean(e.versions?.graduated)).length;
+  const ungradCount = total - gradCount;
+
+  document.getElementById('statTotal').textContent = String(total);
+  document.getElementById('statGraduated').textContent = `${gradCount} / ${total}`;
+  document.getElementById('statCannotSay').textContent = String(state.cannotSay.length);
+  document.getElementById('statGenerated').textContent = formatUtcShort(doc.generatedAt);
+  document.getElementById('statGeneratedIso').textContent = typeof doc.generatedAt === 'string' ? doc.generatedAt : 'unknown';
+
+  const supplyHref = safeHttpUrl(doc.source?.supplyChain);
+  const supplyLink = document.getElementById('statSupplyLink');
+  if (supplyHref && supplyLink) {
+    supplyLink.href = supplyHref;
+    try { supplyLink.textContent = new URL(supplyHref).host; } catch {}
+  }
+
+  // Tab counts
+  document.getElementById('countAll').textContent = String(total);
+  document.getElementById('countGraduated').textContent = String(gradCount);
+  document.getElementById('countUngraduated').textContent = String(ungradCount);
+
+  // Dynamic kind selector (only shown when > 1 distinct kind exists)
+  const kinds = [...new Set(state.entries.map((e) => e.kind).filter(Boolean))].sort();
+  if (kinds.length > 1) {
+    kindFilterWrap.hidden = false;
+    kindFilter.replaceChildren(
+      el('option', { value: 'all', text: 'All kinds' }),
+      ...kinds.map((k) => el('option', { value: k, text: k }))
+    );
+  } else {
+    kindFilterWrap.hidden = true;
+  }
+
+  state.traitDefs = buildTraitDefs(state.entries);
+  renderTraitChips();
+  renderCatalog();
+  renderHonestySection(state.cannotSay, state.invisible);
+}
+
+boot();
 </script>
 
-<!-- GA4: eventos clave — delegación en document, guarded, nunca preventDefault -->
+<!-- GA4 outbound/CTA tracking — guarded, never preventDefault -->
 <script>
 (function () {
   function track(name, params) {
@@ -253,15 +2085,14 @@ btn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'li
     try {
       var t = e.target;
       if (!t || !t.closest) return;
-      var cta = t.closest('a.mui-btn--primary');
-      if (cta) track('cta_click', { cta: (cta.textContent || '').trim() });
       var a = t.closest('a[href]');
       if (a) {
-        var href = a.href, kind = null;
-        if (href.indexOf('academy.milpa.lat') > -1) kind = 'academy';
-        else if (href.indexOf('github.com/getmilpa') > -1) kind = 'package';
-        else if (href.indexOf('npmjs.com') > -1) kind = 'package';
-        if (kind) track('outbound_click', { href: href, kind: kind });
+        var url = new URL(a.href), kind = null;
+        if (url.protocol !== 'https:' || url.username || url.password) return;
+        if (url.host === 'academy.milpa.lat') kind = 'academy';
+        else if (url.host === 'github.com' && /^\/getmilpa(?:\/|$)/.test(url.pathname)) kind = 'package';
+        else if (url.host === 'packagist.org') kind = 'packagist';
+        if (kind) track('outbound_click', { kind: kind });
       }
     } catch (e) {}
   });

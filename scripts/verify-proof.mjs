@@ -528,11 +528,24 @@ async function components() {
       return getComputedStyle(grid).gridTemplateColumns.split(' ').length;
     });
     const progress = ['sm', 'lg'].map(size => el('mui-progress mui-progress--' + size).offsetHeight);
+    const badgeStack = el('mui-stack');
+    badgeStack.style.width = '320px';
+    badgeStack.innerHTML = '<span class="mui-badge">v1</span>';
+    const badgeEl = badgeStack.firstElementChild;
+    const badgeDefault = badgeEl.getBoundingClientRect().width < 160;
+    badgeStack.dataset.align = 'center';
+    const stackBox = badgeStack.getBoundingClientRect();
+    const centerBox = badgeEl.getBoundingClientRect();
+    const badgeCenter = Math.abs((centerBox.left + centerBox.right) / 2 - (stackBox.left + stackBox.right) / 2) < 2;
+    badgeStack.dataset.align = 'end';
+    const endBox = badgeEl.getBoundingClientRect();
+    const badgeEnd = Math.abs(endBox.right - stackBox.right) < 2;
+    const badge = [badgeDefault, badgeCenter, badgeEnd];
     holder.remove();
-    return { visible, shifts, borders, sizes, alignment, columns, progress };
+    return { visible, shifts, borders, sizes, alignment, columns, progress, badge };
   }, catalog.map(entry => entry.class));
   assert.deepEqual(result, { visible: [], shifts: [], borders: ['0px', '1px'],
-    alignment: ['baseline', 'space-evenly'], sizes: ['0px', '4px', '8px', '16px', '24px', '32px'], columns: [1, 2, 3, 4], progress: [4, 10] });
+    alignment: ['baseline', 'space-evenly'], sizes: ['0px', '4px', '8px', '16px', '24px', '32px'], columns: [1, 2, 3, 4], progress: [4, 10], badge: [true, true, true] });
 }
 
 async function liveWeb(directory) {
